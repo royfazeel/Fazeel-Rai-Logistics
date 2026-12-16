@@ -53,7 +53,7 @@ const iconComponents: Record<string, React.ElementType> = {
   Calendar,
 };
 
-const HOME_FAQS = [1, 9, 4, 11, 2, 5, 6, 8].flatMap(id => FAQS.filter(faq => faq.id === id));
+const HOME_FAQS = [1, 9, 4, 17, 11, 2, 5, 6, 8].flatMap(id => FAQS.filter(faq => faq.id === id));
 
 export default function HomePage() {
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
@@ -341,7 +341,7 @@ export default function HomePage() {
                         </li>
                       ))}
                     </ul>
-                    <Link prefetch={false} href={`/equipment/${equipment.id}`} className="inline-flex items-center gap-2 text-white font-semibold mt-5 py-2">Explore dispatch options<ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>
+                    <Link prefetch={false} href={`/equipment/${equipment.id}`} className="inline-flex items-center gap-2 text-white font-semibold mt-5 py-2">{equipment.name} dispatch details<ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>
                     </div>
                   </div>
                 </ScrollReveal>

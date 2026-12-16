@@ -9,8 +9,11 @@ export type PageSeoOverride = { title: string; description: string; h1: string }
 // docs/seo/implementation-handoff.md; fee-bearing copy uses the approved fee map.
 export const PAGE_SEO_OVERRIDES: Record<string, PageSeoOverride> = {
   "/": {
-    title: `Truck Dispatch for Owner Operators | ${DISPATCH_RATE_RANGE} | Rai Dispatch`,
-    description: `Truck dispatch services for owner operators and fleets, lower 48. Dedicated dispatcher, load search and ${DISPATCH_RATE_RANGE} fees. No other Rai Dispatch fees.`,
+    // December 16: lead with the head term "truck dispatch services" (the H1's
+    // wording) and name semi and box trucks. Google shows the site name
+    // "Rai Dispatch" above the title, so the brand suffix is left off to fit 60.
+    title: `Truck Dispatch Services for Owner Operators | ${DISPATCH_RATE_RANGE}`,
+    description: `Truck dispatch services for owner operators and fleets in the lower 48: semi, box truck, hotshot and more. Dedicated dispatcher, ${DISPATCH_RATE_RANGE} fees, no other fees.`,
     h1: "Truck dispatch services for owner operators and small fleets",
   },
   "/about": {
