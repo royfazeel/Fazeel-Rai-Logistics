@@ -535,8 +535,6 @@ export const GUIDES_QUOTING_FEES: ReadonlySet<string> = new Set([
   'fuel-surcharge-calculation-for-carriers', 'reefer-load-temperature-checklist', 'flatbed-load-tarping-checklist',
   'power-only-trailer-interchange-checklist', 'hotshot-load-planning-checklist', 'evaluate-freight-rate-per-mile',
   'truck-dispatch-fees', 'how-to-choose-a-truck-dispatcher', 'carrier-onboarding-checklist',
-  'how-to-find-reefer-loads', 'how-to-find-flatbed-loads', 'how-to-find-hotshot-loads', 'how-to-find-power-only-loads',
-  'how-to-find-cargo-van-loads', 'semi-truck-dispatch-for-owner-operators', 'independent-truck-dispatcher-vs-dispatch-company',
 ]);
 export const GUIDES: CarrierGuide[] = GUIDE_ENTRIES.map(guide => (
   GUIDES_QUOTING_FEES.has(guide.slug) && (guide.updated ?? guide.published) < DISPATCH_FEE_EFFECTIVE_DATE

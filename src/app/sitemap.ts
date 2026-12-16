@@ -74,6 +74,12 @@ const PAGE_REVISIONS: Record<string, string> = {
   // December 16: home title, description and equipment link text revised; a semi
   // truck question was added to the home, FAQ and owner operator pages.
   ...Object.fromEntries(['', '/faq', '/carriers/owner-operators', '/resources'].map(path => [path, '2026-12-16'])),
+  // December 16: these pages gained a link to a new load search guide. The seven new
+  // guides take their own published date from GUIDES; they are deliberately not in
+  // GUIDES_QUOTING_FEES, whose spread above would otherwise date them November 19.
+  ...Object.fromEntries(['reefer', 'flatbed', 'step-deck', 'hotshot', 'power-only', 'cargo-van', 'sprinter-van']
+    .map(slug => [`/equipment/${slug}`, '2026-12-16'])),
+  '/resources/how-to-choose-a-truck-dispatcher': '2026-12-16',
 };
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
