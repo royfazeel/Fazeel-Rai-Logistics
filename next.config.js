@@ -5,8 +5,19 @@ const nextConfig = {
   // Never advertise the framework in a response header.
   poweredByHeader: false,
 
+  // Preserve every path and query on the one canonical host. The old
+  // railogistics.us domain is under a Search Console Change of Address to
+  // raidispatch.com, which Google only honours while these permanent redirects
+  // stay in place (at least 180 days, ideally for good). Without them the old
+  // domain, www and the vercel.app alias each serve a full duplicate copy of
+  // the site and split ranking signals and old backlinks away from
+  // raidispatch.com. scripts/verify-indexing.mjs checks these hosts.
   async redirects() {
     return [
+      ...['railogistics.us', 'www.railogistics.us', 'www.raidispatch.com', 'fazeel-rai-logistics.vercel.app'].map((host) => ({
+        source: '/:path*', has: [{ type: 'host', value: host }],
+        destination: 'https://raidispatch.com/:path*', permanent: true,
+      })),
       // Next/Vercel also serves the homepage at /index. Consolidate that alias
       // with a permanent redirect instead of leaving another indexable copy.
       { source: '/index', destination: '/', permanent: true },

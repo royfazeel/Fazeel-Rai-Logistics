@@ -58,6 +58,7 @@ export const CARRIER_CONTENT: DispatchContent[] = [
     faqs: [
       { question: 'Does Rai Dispatch charge any fees besides the equipment percentage?', answer: DISPATCH_FEE_POLICY },
       { question: 'Can I use a dispatch service with just one truck?', answer: 'Yes. Owner operators can request dispatch support for a single truck. We review equipment, operating documents, lanes and availability before agreeing the service.' },
+      { question: 'Can I hire a truck dispatcher for one semi truck?', answer: `Yes. A single semi truck with a dry van, reefer, flatbed, step deck or Conestoga trailer, or a tractor running power only, can have its own dedicated dispatcher. Fees are ${DISPATCH_RATE_RANGE} of gross by equipment on loads we book, with no setup or monthly fee.` },
       { question: 'Do I give up control of my loads?', answer: 'No. You approve the load and its terms. Your dispatcher helps search, negotiate and coordinate; you keep the final decision and your carrier responsibilities.' },
       { question: 'Can I keep customers or loads I already book myself?', answer: 'Discuss existing customer commitments during onboarding so the search fits your availability. Confirm in the agreement how self booked freight and dispatch fees are handled.' },
     ],

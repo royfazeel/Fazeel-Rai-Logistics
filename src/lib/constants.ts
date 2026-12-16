@@ -239,6 +239,9 @@ export const FAQS = [
   { id: 14, question: 'Can I cancel dispatch services?', answer: 'Services are offered without a long term commitment. Follow the notice and outstanding payment requirements in your signed dispatch agreement. Review those terms before starting.' },
   { id: 15, question: 'Does Rai Dispatch work under its own authority or handle freight payments?', answer: `No. ${CARRIER_AUTHORITY_SENTENCE} Rai Dispatch is a dispatch service for motor carriers, not a freight broker or a carrier, and it is paid only by the carrier under the written dispatch agreement.` },
   { id: 16, question: 'When did the current dispatch fee schedule take effect?', answer: `${DISPATCH_FEE_EFFECTIVE_SENTENCE} ${DISPATCH_FEE_HISTORY_SENTENCE} The pricing page and each equipment page show the current percentage for that truck type.` },
+  // December 16: "semi truck" was not named anywhere on the site. Built only from
+  // the published equipment fees and service scope.
+  { id: 17, question: 'Do you dispatch semi trucks for owner operators?', answer: `Yes. We dispatch semi trucks pulling a dry van (${getDispatchRateLabel('dry-van')}), reefer (${getDispatchRateLabel('reefer')}), flatbed (${getDispatchRateLabel('flatbed')}), step deck (${getDispatchRateLabel('step-deck')}) or Conestoga (${getDispatchRateLabel('conestoga')}) trailer, or a tractor for power only loads (${getDispatchRateLabel('power-only')}). Each semi truck gets a dedicated dispatcher for load search, rate negotiation, broker calls and paperwork across the lower 48, and you approve every load.` },
 ] as const;
 
 export const STATS = [

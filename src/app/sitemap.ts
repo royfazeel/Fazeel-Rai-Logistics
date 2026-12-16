@@ -71,6 +71,9 @@ const PAGE_REVISIONS: Record<string, string> = {
     ...CARRIER_CONTENT.map(({ slug }) => `/carriers/${slug}`),
     ...GUIDES.filter(({ slug }) => GUIDES_QUOTING_FEES.has(slug)).map(({ slug }) => `/resources/${slug}`),
   ].map(path => [path, DISPATCH_FEE_EFFECTIVE_DATE])),
+  // December 16: home title, description and equipment link text revised; a semi
+  // truck question was added to the home, FAQ and owner operator pages.
+  ...Object.fromEntries(['', '/faq', '/carriers/owner-operators', '/resources'].map(path => [path, '2026-12-16'])),
 };
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
