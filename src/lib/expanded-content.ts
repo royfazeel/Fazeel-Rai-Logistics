@@ -344,7 +344,7 @@ export const ADDITIONAL_GUIDES: CarrierGuide[] = [
     metaTitle: 'Find Box Truck Loads | 26 Foot & Straight Trucks',
     description: 'Find and evaluate box truck loads using actual dimensions, payload, loading access and trip costs. A practical search worksheet for straight truck carriers.',
     eyebrow: 'Carrier guide · Better box truck load searches',
-    published: '2026-10-30', updated: '2026-10-30', readTime: '8 minute read',
+    published: '2026-10-30', updated: '2026-12-17', readTime: '8 minute read',
     intro: 'Finding box truck loads starts with a precise equipment profile and a workable search area. A 26 foot box truck, a shorter straight truck and a liftgate equipped delivery truck can qualify for different work. Use this worksheet to narrow the search, ask better booking questions and compare a load with the cost of the whole trip.',
     highlights: ['Copyable truck availability brief', 'Load search and booking questions', 'Two offer cost comparison'],
     sections: [
@@ -355,6 +355,7 @@ export const ADDITIONAL_GUIDES: CarrierGuide[] = [
       },
       {
         id: 'availability-brief', title: 'Send a clear availability brief to your dispatcher',
+        links: [{ label: 'See how Rai Dispatch matches straight trucks to loads', href: '/equipment/box-truck' }],
         paragraphs: ['Copy these fields into your agreed message channel and replace the blanks with current information. Keep the measured equipment sheet with the truck profile; use this shorter brief for each new search. It gives your dedicated dispatcher a specific starting point without resending your entire carrier packet.', 'State the time zone and whether readiness is confirmed or estimated. If unloading is still underway, mark the time as an estimate and update it when the truck is released. Keep private carrier documents in the submission process agreed with the team rather than attaching them to every load inquiry.'],
         table: { caption: 'Copyable box truck availability brief: complete for each truck', headers: ['Field', 'Text to complete'], rows: [['Truck and equipment', 'Truck ID: ___; box length/configuration: ___; equipment sheet last checked: ___'], ['Ready location and time', 'Empty ZIP: ___; ready date/time/time zone: ___; confirmed or estimated: ___'], ['Search area and destination', 'Pickup radius: ___; preferred destinations: ___; destinations to avoid: ___'], ['Schedule', 'Must be home by date/time: ___; overnight work accepted: ___'], ['Delivery work', 'Dock / liftgate / inside delivery accepted: ___; driver assist limits: ___'], ['Approval', 'Authorized carrier contact: ___; approval channel: ___; other load already under review: ___']] },
       },
@@ -385,6 +386,7 @@ export const ADDITIONAL_GUIDES: CarrierGuide[] = [
     checklistTitle: 'Before your next box truck search',
     checklist: ['Measured cargo space, door opening and payload', 'Loading equipment and driver assist preferences', 'Empty location, pickup radius and available dates', 'Complete trip costs, carrier approval and written load terms'],
     faqs: [
+      { question: 'How do I pick up a box truck load once it is booked?', answer: 'Before leaving for pickup, match the shipper address, appointment, time zone and pickup reference to the written rate confirmation. Ask where straight trucks check in and whether you need a dock or a liftgate. If the pallet count, weight or delivery instructions differ at the dock, contact the broker through your verified booking contact and resolve the change before loading.' },
       { question: 'Can I find loads for a 26 foot box truck?', answer: 'You can search for suitable freight using box truck or straight truck tools and broker contacts. Actual dimensions, payload, loading access, broker acceptance and timing determine whether a particular load fits.' },
       { question: 'Does every box truck load need a liftgate?', answer: 'No. The pickup and delivery arrangements determine what is needed. Confirm the loading method at each stop and provide the actual capabilities of your equipment.' },
       { question: 'Are local delivery routes guaranteed with box truck dispatch?', answer: 'No. Share the service area, schedule and delivery work you accept for a fit review. A recurring route or dedicated contract needs its own confirmed terms.' },

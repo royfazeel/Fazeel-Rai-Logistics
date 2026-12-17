@@ -25,7 +25,7 @@ export default function ServiceAreasPage() {
           <ContentBreadcrumbs dark items={[{ label: 'US service areas', href: '/service-areas' }]} />
           <p className="eyebrow">Nationwide dispatch. Your lane preferences.</p>
           <h1 className="max-w-4xl text-4xl leading-tight sm:text-6xl">Truck dispatch across the lower 48 states</h1>
-          <p id="answer-block" className="mt-6 max-w-3xl text-lg leading-8 text-navy-200">Rai Dispatch supports owner operators and small fleets running regional and over the road freight across the contiguous United States. Your dedicated dispatcher plans around your truck, your schedule and the lanes you choose.</p>
+          <p id="answer-block" className="mt-6 max-w-3xl text-lg leading-8 text-navy-200">Rai Dispatch provides remote box truck and dry van dispatch across the 48 contiguous states. Tell us where your truck will be empty, when it can load and where it needs to finish. We use those limits to search for local, regional or over-the-road freight you can approve.</p>
           <div className="mt-8 flex flex-wrap gap-4"><Link className="btn-primary" href="/contact">Discuss your lanes <ArrowRight size={18} aria-hidden="true" /></Link><Link className="btn-ghost-light" href="/equipment">Find your equipment type</Link></div>
         </div>
       </section>
@@ -36,6 +36,22 @@ export default function ServiceAreasPage() {
             <div><p className="eyebrow">Coverage that starts with a conversation</p><h2 id="coverage-heading" className="section-heading">A national service area is not a promise of a load in every ZIP code.</h2><p className="mt-5 max-w-3xl leading-8 text-navy-700">Location, equipment, broker requirements and freight availability determine which opportunities fit. Share your empty location, maximum pickup radius, preferred destinations and home time goal so we can assess a workable search. Local only or dedicated routes need a specific availability review.</p></div>
             <aside className="rounded-lg bg-surface-100 p-7"><p className="font-display text-5xl font-bold text-primary-600">{DISPATCH_RATE_RANGE}</p><p className="mt-3 leading-7 text-navy-700">Equipment based percentages of gross revenue on loads we book, with a dedicated dispatcher. Confirm your equipment category, billing base and service scope before you start.</p><p className="mt-3 text-sm leading-6 text-navy-700">{DISPATCH_FEE_POLICY}</p><Link href="/pricing" className="mt-5 inline-flex items-center gap-2 font-semibold text-primary-700 hover:underline">View pricing <ArrowRight size={17} aria-hidden="true" /></Link></aside>
           </div>
+          <section aria-labelledby="lane-request-examples" className="mt-10 rounded-lg border border-surface-300 p-6 sm:p-8">
+            <h2 id="lane-request-examples" className="text-3xl">What should I send for a regional load search?</h2>
+            <p className="mt-3 max-w-3xl leading-7 text-navy-700">These example requests show how to describe your lane. Replace the locations, times and equipment limits with your own.</p>
+            <div className="mt-6 grid gap-6 md:grid-cols-2">
+              <div>
+                <h3 className="text-xl">Box truck returning home each evening</h3>
+                <p className="mt-2 leading-7 text-navy-700">“Empty in Dallas, TX at 8 a.m. Central. I can pick up within 40 miles and need to be back in Dallas by 6 p.m. I have a liftgate and pallet jack. I accept curbside delivery.” Send your door opening and available payload so dispatch can check freight fit as well as the return trip.</p>
+                <Link href="/resources/how-to-find-box-truck-loads" className="mt-3 inline-block font-semibold text-accent-800 underline">Use the box truck availability worksheet</Link>
+              </div>
+              <div>
+                <h3 className="text-xl">Dry van finishing the week in a different city</h3>
+                <p className="mt-2 leading-7 text-navy-700">“53-foot dry van unloading in Indianapolis, IN on Thursday. Expected release is noon Eastern. I need to finish near Atlanta, GA by Friday evening.” Mark the release as estimated. Ask for the pickup cutoff, delivery appointment and empty miles to your final destination before approving the load.</p>
+                <Link href="/resources/how-to-find-dry-van-loads" className="mt-3 inline-block font-semibold text-accent-800 underline">Screen a dry van load and its next pickup</Link>
+              </div>
+            </div>
+          </section>
           <nav aria-label="Jump to region" className="mt-10 flex flex-wrap gap-3">{regions.map((region, index) => <a key={region.name} href={`#region-${index}`} className="rounded-full border border-surface-300 px-4 py-2 text-sm text-navy-700 hover:border-primary-600 hover:text-primary-700">{region.name}</a>)}</nav>
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
             {regions.map((region, index) => <section id={`region-${index}`} key={region.name} className="scroll-mt-28 rounded-lg border border-surface-300 p-7 sm:p-9">

@@ -1,5 +1,5 @@
 import type { ContentLink, ContentSection } from './dispatch-content';
-import { DISPATCH_FEE_EFFECTIVE_LABEL, getDispatchRate, getDispatchRateLabel, getEquipmentFeeStatement } from './dispatch-pricing';
+import { getDispatchRate, getDispatchRateLabel, getEquipmentFeeStatement } from './dispatch-pricing';
 import type { DispatchEquipment } from './dispatch-pricing';
 import { ACTIVE_CARRIER_SUPPORT, SETUP_DESK_HOURS } from './constants';
 
@@ -41,13 +41,15 @@ export const EQUIPMENT_SEARCH_ENHANCEMENTS: Record<string, {
     sections: [
       {
         id: 'straight-truck-service-fit', title: 'Box truck and straight truck dispatch for owner operators and fleets',
-        paragraphs: [`Rai Dispatch specializes in box truck dispatch for owner operators and small fleets across the lower 48 states. Our ${getDispatchRateLabel('box-truck')} dispatch service includes a dedicated dispatcher, free setup, load search, rate negotiation, booking coordination, broker communication, appointment follow ups and paperwork support within the agreed scope. You approve each load.`, 'We review 26 foot box trucks and other straight truck configurations using actual dimensions, available payload and delivery capabilities. Dock freight, liftgate delivery and inside delivery need different arrangements. For liftgate work, share the gate’s rated capability and usable platform, pallet jack availability and the work your driver accepts. We confirm shipment and facility requirements before presenting a booking for your decision.'],
+        paragraphs: ['A posting that says “26-foot box truck with liftgate” still leaves an important question. Where does the receiver expect the driver to leave the freight? Ask whether the handoff is at the dock, curb or inside the building, and who provides the equipment and labor at each stop.', 'For example, suppose a posting lists two pallets for a curbside delivery. The receiver then asks the driver to take both pallets through a doorway. Tell the dispatcher before accepting the change. We ask the broker to confirm access, handling responsibility and any added pay in writing. You decide whether the revised job fits your truck and driver.'],
         table: { caption: 'Choose the box truck work you are prepared to accept', headers: ['Delivery arrangement', 'Details to confirm'], rows: [['Dock to dock', 'Dock access, truck compatibility and who loads and unloads'], ['Liftgate delivery', 'Handling unit fit, gate capability and unloading responsibility'], ['Inside or multiple stop delivery', 'Driver tasks, access, stop sequence and agreed compensation']] },
+        links: [{ label: 'Review the rate confirmation before approving a change in delivery work', href: '/resources/rate-confirmation-checklist' }],
       },
       {
         id: '26-foot-booking-scenario', title: 'How box truck dispatch works and what it costs',
-        paragraphs: [`Pricing last reviewed ${DISPATCH_FEE_EFFECTIVE_LABEL}. ${getEquipmentFeeStatement('box-truck')}`, 'Start with your truck specifications, empty location, available time and preferred lanes. Your dispatcher searches suitable freight and clarifies dimensions, loading access, appointments, compensation and known empty miles. You review the complete proposal and approve or decline it. After approval, we coordinate the booking, agreed updates and delivery document follow ups.', `On a hypothetical $${boxTruckExampleBillingBase.toLocaleString('en-US')} agreed billing base, the ${getDispatchRateLabel('box-truck')} box truck dispatch fee is $${boxTruckExampleFee.toLocaleString('en-US')}. The remaining $${boxTruckExampleRemainder.toLocaleString('en-US')} is before fuel, maintenance, insurance, driver pay and other operating expenses; it is not profit or an earnings forecast. Confirm how fuel surcharge and accessorials are treated in your written billing terms.`],
+        paragraphs: ['Send your truck specifications, the ZIP code where you will be empty, your ready time and preferred lanes. We check freight dimensions, delivery work, appointments, compensation and empty miles, then send you the offer to approve. If your authority is new, ask which broker requirements apply before counting on that load.', `On a hypothetical $${boxTruckExampleBillingBase.toLocaleString('en-US')} agreed billing base, the ${getDispatchRateLabel('box-truck')} box truck dispatch fee is $${boxTruckExampleFee.toLocaleString('en-US')}. The remaining $${boxTruckExampleRemainder.toLocaleString('en-US')} is before fuel, maintenance, insurance, driver pay and other operating expenses. Confirm how fuel surcharge and accessorials are treated in your written billing terms.`],
         table: feeExampleTable('box-truck'),
+        links: [{ label: 'Check broker requirements for a new carrier authority', href: '/resources/new-authority-broker-approval' }],
       },
     ],
     faqs: [
@@ -57,6 +59,7 @@ export const EQUIPMENT_SEARCH_ENHANCEMENTS: Record<string, {
       { question: 'Is straight truck dispatch the same as box truck dispatch?', answer: `In freight listings the two terms usually describe the same equipment: a truck with an enclosed cargo box on the same chassis as the cab. “Straight truck” is the broader term, so tell us the body type, dimensions and payload. Rai Dispatch reviews enclosed straight trucks under the box truck category at the published ${getDispatchRateLabel('box-truck')} fee.` },
       { question: 'Can my box truck accept a load posted for a dry van?', answer: 'Only if the responsible party and carrier confirm that the actual truck meets every shipment requirement. Do not substitute a straight truck merely because the freight seems small enough; loading access, payload, appointments and equipment acceptance still matter.' },
       { question: 'Is liftgate or inside delivery automatically included in a box truck booking?', answer: 'No. Confirm the requested work, equipment capability, unloading responsibility and compensation before approving the load. Tell the dispatcher which delivery tasks your operation accepts.' },
+      { question: 'What if I can take only dock-to-dock box truck loads?', answer: 'Tell us which docks your truck can serve and whether the driver accepts any unloading work. We check the pickup and delivery facilities with the broker. If either stop requires a liftgate or driver handling outside your agreed scope, you can decline before booking.' },
     ],
     related: [{ label: 'Box truck load search worksheet', href: '/resources/how-to-find-box-truck-loads' }, { label: 'Dedicated dispatcher and 24/7 active carrier support', href: '/services/dedicated-dispatcher' }, { label: 'Regional or OTR dispatch planning', href: '/resources/local-vs-regional-vs-otr-trucking' }],
   },
@@ -66,6 +69,7 @@ export const EQUIPMENT_SEARCH_ENHANCEMENTS: Record<string, {
         id: '53-foot-ftl-dispatch', title: '53 foot dry van dispatch for full truckload freight',
         paragraphs: ['A full truckload search should describe both the freight and the trailer the carrier can provide. Tell us whether your operation uses a 53 foot dry van or another configuration, then share the actual interior space, door opening and handling restrictions. Manufacturer options and the individual trailer matter more than a generic capacity chart.', 'We clarify whether the shipment reserves the trailer exclusively and whether any floor, trailer condition or loading requirement applies. A load can require exclusive use even when it leaves empty space. The carrier decides whether the complete requirements fit its equipment before we coordinate a booking.'],
         table: { caption: 'Different questions within a dry van booking', headers: ['Term or request', 'Question for the load review'], rows: [['Full truckload / exclusive use', 'What space and equipment are reserved for this shipment?'], ['Live loading or unloading', 'What appointment and handling time should the carrier plan?'], ['Drop and hook', 'What trailer exchange, access and return terms apply?']] },
+        links: [{ label: 'Compare partial truckload and LTL before combining freight', href: '/resources/partial-truckload-vs-ltl' }],
       },
       {
         id: 'dry-van-load-search', title: 'How we search for dry van loads',
@@ -73,13 +77,18 @@ export const EQUIPMENT_SEARCH_ENHANCEMENTS: Record<string, {
       },
       {
         id: 'dry-van-next-pickup', title: 'Plan the next pickup from the actual trailer release',
-        paragraphs: ['A dry van delivery appointment is not the same as a confirmed empty time. When you are considering the next load, include unloading, paperwork, trailer preparation and the drive to pickup. We can review possible reloads while you are under a shipment, but your latest status determines whether a proposed sequence is workable.', 'For example, an attractive reload near the receiver may still conflict with an uncertain live unload finish. We seek a realistic pickup window and keep the carrier’s decision tied to that timing. If the release changes, tell the desk before another booking is confirmed.', `Dry van dispatch is ${getDispatchRateLabel('dry-van')} under the published equipment schedule. The agreed support includes freight search, rate discussion, booking coordination and follow ups. Review the total trip rate guide when comparing offers, and confirm how the billing base treats fuel surcharge and other separately stated items.`],
+        paragraphs: ['A dry van delivery appointment tells you when the receiver expects the truck. To plan a reload, send your dispatcher the actual release time, the drive to the next shipper and how early that shipper requires check-in.', 'In this scheduling example, both facilities use Central time. The receiver releases the truck at 11:30 a.m. Paperwork and a trailer check take 30 minutes, and the next shipper is an hour away. The earliest estimated arrival is 1:00 p.m. If a 1:00 p.m. pickup requires check-in at 12:45 p.m., ask for a later appointment before approving the load.', 'If the receiver is still unloading, mark the release time as an estimate. Record check-in and release, notify the broker within the agreed deadline, and keep any unloading receipt with the load number. The rate confirmation sets the terms for a detention or reimbursement request.'],
+        links: [
+          { label: 'Check pickup terms on the rate confirmation', href: '/resources/rate-confirmation-checklist' },
+          { label: 'Document waiting time, detention and unloading expenses', href: '/resources/detention-layover-tonu-documentation' },
+        ],
       },
     ],
     faqs: [
       { question: 'How do you find dry van loads for my truck?', answer: 'We search load boards and broker networks using your trailer profile, empty location, available time and preferred lanes, then screen each option before proposing it. You approve every load. Freight availability varies, so no lane or load count is guaranteed.' },
       { question: 'Does a full truckload have to fill all the space in my dry van?', answer: 'No. A shipment can reserve the trailer or require exclusive use without filling it. Check the written terms before considering any additional freight.' },
       { question: 'Can I request live load work and decline trailer drop arrangements?', answer: 'Yes. Tell us which arrangements your operation accepts. We use those preferences in the search, while the availability of suitable freight determines which loads can be proposed.' },
+      { question: 'Can I find my own dry van loads while using a dispatcher?', answer: 'Yes. Tell your dispatcher which load you are reviewing before either of you books the truck. Once you commit, send the pickup and delivery appointments and your next estimated availability. Rai Dispatch charges its fee on loads it books for you.' },
     ],
     related: [{ label: 'Full truckload and partial load booking', href: '/services/load-booking' }, { label: 'Reduce deadhead between loads', href: '/resources/reduce-deadhead-miles' }, { label: 'Fuel surcharge calculation guide', href: '/resources/fuel-surcharge-calculation-for-carriers' }],
   },

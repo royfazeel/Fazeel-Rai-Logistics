@@ -10,15 +10,15 @@ export type PageSeoOverride = { title: string; description: string; h1: string }
 export const PAGE_SEO_OVERRIDES: Record<string, PageSeoOverride> = {
   "/": {
     // December 16: lead with the head term "truck dispatch services" (the H1's
-    // wording) and name semi and box trucks. Google shows the site name
+    // wording). Google shows the site name
     // "Rai Dispatch" above the title, so the brand suffix is left off to fit 60.
     title: `Truck Dispatch Services for Owner Operators | ${DISPATCH_RATE_RANGE}`,
-    description: `Truck dispatch services for owner operators and fleets in the lower 48: semi, box truck, hotshot and more. Dedicated dispatcher, ${DISPATCH_RATE_RANGE} fees, no other fees.`,
+    description: `Truck dispatch services for owner-operators and fleets in the lower 48. We find loads for box trucks, dry vans and other equipment. You approve every booking.`,
     h1: "Truck dispatch services for owner operators and small fleets",
   },
   "/about": {
     title: "About Rai Dispatch | US Truck Dispatch Company",
-    description: "Rai Dispatch is a US truck dispatch company operated by Rai Technologies LLC. Learn how our dispatch service works for owner operators and small fleets.",
+    description: "Rai Technologies LLC operates Rai Dispatch for US owner-operators and small fleets. Meet the dispatch service for box trucks and dry vans across the lower 48.",
     h1: "About Rai Dispatch",
   },
   "/carriers": {
@@ -60,12 +60,12 @@ export const PAGE_SEO_OVERRIDES: Record<string, PageSeoOverride> = {
     // November 19: “straight truck dispatch” is this page’s largest visible Search
     // Console query, so the natural variant now appears beside “box truck”.
     title: `Box Truck & Straight Truck Dispatch: ${getDispatchRateLabel('box-truck')} Fee | Rai Dispatch`,
-    description: `Box truck and straight truck dispatch at ${getDispatchRateLabel('box-truck')} of gross on loads we book. No setup, monthly or other Rai Dispatch fees. Dedicated dispatcher and 24/7 support.`,
+    description: `Box truck dispatch for 26-foot and other straight trucks in the lower 48. We check payload, dock and liftgate needs. ${getDispatchRateLabel('box-truck')} of gross on loads we book. Free setup.`,
     h1: `Box truck and straight truck dispatch services: ${getDispatchRateLabel('box-truck')} fee`,
   },
   "/equipment/dry-van": {
-    title: `Dry Van Dispatch Service | ${getDispatchRateLabel('dry-van')} Fee, 48 States | Rai Dispatch`,
-    description: `Dry van dispatch at ${getDispatchRateLabel('dry-van')} of gross on loads we book. Dedicated dispatcher, 53 ft load search, rate negotiation and paperwork, lower 48. You approve every load.`,
+    title: `Dry Van Dispatch Services for Owner-Operators | ${getDispatchRateLabel('dry-van')} Fee`,
+    description: `Dry van dispatch for 53-foot trailers. We check empty miles, negotiate rates and book regional or OTR freight you approve. ${getDispatchRateLabel('dry-van')} of gross on loads we book.`,
     h1: "Dry van dispatch services for owner operators",
   },
   "/equipment/reefer": {

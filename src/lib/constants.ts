@@ -36,7 +36,7 @@ export const BUSINESS = {
   },
   serviceArea: 'All 48 contiguous United States',
   tagline: 'Professional Truck Dispatching Services',
-  description: `Truck dispatch for owner operators and fleets across the 48 contiguous states. A dedicated dispatcher for every truck, ${ACTIVE_CARRIER_SUPPORT}, free setup, and ${DISPATCH_RATE_RANGE} of gross revenue on loads we book. Support for 15 truck and trailer types.`,
+  description: `Truck dispatch for owner operators and fleets across the 48 contiguous states. A dedicated dispatcher for every truck, ${ACTIVE_CARRIER_SUPPORT}, free setup, and ${DISPATCH_RATE_RANGE} of gross revenue on loads we book. We handle box truck and dry van loads among 15 truck and trailer types.`,
 } as const;
 
 // These hours apply to new-carrier setup; active-carrier live support is 24/7.

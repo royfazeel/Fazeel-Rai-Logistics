@@ -18,6 +18,7 @@ export type ContentSection = {
   paragraphs: string[];
   bullets?: string[];
   table?: { headers: string[]; rows: string[][]; caption: string };
+  links?: ContentLink[];
 };
 export type DispatchContent = {
   slug: string;
@@ -455,7 +456,7 @@ const GUIDE_ENTRIES: CarrierGuide[] = [
   {
     slug: 'truck-dispatch-fees', title: 'Truck dispatch fees by equipment', metaTitle: `Truck Dispatch Fees by Equipment | ${DISPATCH_RATE_RANGE}`,
     description: `Compare ${DISPATCH_RATE_RANGE} truck dispatch fees by equipment. See dry van, reefer, flatbed, hotshot, box truck and cargo van pricing, with a dedicated dispatcher included.`,
-    eyebrow: 'Carrier guide · Dispatch pricing', readTime: '5 minute read', published: '2026-09-24', updated: '2026-10-31',
+    eyebrow: 'Carrier guide · Dispatch pricing', readTime: '5 minute read', published: '2026-09-24', updated: '2026-12-17',
     intro: `Rai Dispatch charges equipment specific percentage fees of ${DISPATCH_RATE_RANGE} on loads we book, with a dedicated dispatcher for each truck. ${DISPATCH_FEE_POLICY} Use the schedule below to find your rate, then confirm the billing base and service scope before starting.`,
     highlights: ['Exact rates by equipment', 'Dedicated dispatcher for each truck', 'Percentage only; no other Rai fees'],
     sections: [

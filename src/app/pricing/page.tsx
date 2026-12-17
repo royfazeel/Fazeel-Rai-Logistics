@@ -22,10 +22,10 @@ export default function PricingPage() {
           itemOffered: { '@type': 'Service', name: `${equipment.name} dispatch`, url: `${SITE_URL}/equipment/${equipment.id}` },
         })),
         {
-          '@type': 'Offer', name: 'All other truck types', url: `${SITE_URL}/pricing`,
+          '@type': 'Offer', name: 'Other truck types, subject to written confirmation', url: `${SITE_URL}/pricing`,
           description: OTHER_EQUIPMENT_NOTICE,
           seller: { '@id': `${SITE_URL}/#organization` },
-          itemOffered: { '@type': 'Service', name: 'Dispatch for all other truck types', url: `${SITE_URL}/pricing` },
+          itemOffered: { '@type': 'Service', name: 'Dispatch for approved unlisted equipment', url: `${SITE_URL}/pricing` },
         },
       ],
     }} />

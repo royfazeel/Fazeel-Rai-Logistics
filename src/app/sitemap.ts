@@ -1,6 +1,6 @@
 import { PAGE_SEO_OVERRIDES } from '@/lib/page-overrides';
 import type { MetadataRoute } from 'next';
-import { EQUIPMENT_CONTENT, SERVICE_CONTENT, GUIDES, GUIDES_QUOTING_FEES } from '@/lib/dispatch-content';
+import { EQUIPMENT_CONTENT, SERVICE_CONTENT, GUIDES } from '@/lib/dispatch-content';
 import { DISPATCH_FEE_EFFECTIVE_DATE } from '@/lib/dispatch-pricing';
 import { CARRIER_CONTENT } from '@/lib/carrier-content';
 import { HOME_HERO_IMAGE, SITE_URL } from '@/lib/seo';
@@ -21,7 +21,6 @@ const PAGE_REVISIONS: Record<string, string> = {
   ...Object.fromEntries(SERVICE_CONTENT.map(({ slug }) => [`/services/${slug}`, '2026-10-30'])),
   // Each carrier page's published fee range changed with the October 30 schedule.
   ...Object.fromEntries(CARRIER_CONTENT.map(({ slug }) => [`/carriers/${slug}`, '2026-10-30'])),
-  ...Object.fromEntries(GUIDES.map(guide => [`/resources/${guide.slug}`, guide.updated ?? guide.published])),
   '/equipment/reefer': '2026-10-30',
   '/equipment/flatbed': '2026-10-30',
   '/equipment/step-deck': '2026-10-30',
@@ -57,7 +56,7 @@ const PAGE_REVISIONS: Record<string, string> = {
   // November 19: dry van load guide published and listed on the resources hub.
   // The dry van and box truck pages were revised, and seven more equipment
   // pages gained a plain fee question.
-  '/resources/how-to-find-dry-van-loads': '2026-11-19', '/resources': '2026-11-19',
+  '/resources': '2026-11-19',
   // November 19: every published dispatch fee was lowered by one percentage point.
   // Each page below prints a fee or the fee range in its own content, which was
   // confirmed by comparing the rendered text of every page before and after the
@@ -69,19 +68,21 @@ const PAGE_REVISIONS: Record<string, string> = {
     ...EQUIPMENT_CONTENT.map(({ slug }) => `/equipment/${slug}`),
     ...SERVICE_CONTENT.map(({ slug }) => `/services/${slug}`),
     ...CARRIER_CONTENT.map(({ slug }) => `/carriers/${slug}`),
-    ...GUIDES.filter(({ slug }) => GUIDES_QUOTING_FEES.has(slug)).map(({ slug }) => `/resources/${slug}`),
   ].map(path => [path, DISPATCH_FEE_EFFECTIVE_DATE])),
   // December 16: home title, description and equipment link text revised; a semi
   // truck question was added to the home, FAQ and owner operator pages.
   ...Object.fromEntries(['', '/faq', '/carriers/owner-operators', '/resources'].map(path => [path, '2026-12-16'])),
-  // December 16: these pages gained a link to a new load search guide. The seven new
-  // guides take their own published date from GUIDES; they are deliberately not in
-  // GUIDES_QUOTING_FEES, whose spread above would otherwise date them November 19.
+  // December 16: these equipment pages gained links to new load search guides.
   ...Object.fromEntries(['reefer', 'flatbed', 'step-deck', 'hotshot', 'power-only', 'cargo-van', 'sprinter-van']
     .map(slug => [`/equipment/${slug}`, '2026-12-16'])),
   '/resources/how-to-choose-a-truck-dispatcher': '2026-12-16',
+  ...Object.fromEntries([
+    '', '/about', '/equipment', '/equipment/box-truck', '/equipment/dry-van',
+    '/pricing', '/service-areas',
+  ].map(path => [path, '2026-12-17'])),
 };
 export default function sitemap(): MetadataRoute.Sitemap {
+  const revisions = { ...PAGE_REVISIONS };
   const paths = [
     '', '/services', '/equipment', '/pricing', '/contact', '/about', '/faq',
     '/what-to-expect', '/privacy', '/terms', '/service-areas', '/resources', '/carriers',
@@ -91,9 +92,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...GUIDES.map(({ slug }) => `/resources/${slug}`),
     ...CARRIER_CONTENT.map(({ slug }) => `/carriers/${slug}`),
   ];
+  for (const guide of GUIDES) {
+    const path = `/resources/${guide.slug}`;
+    const guideDate = guide.updated ?? guide.published;
+    // ISO dates sort chronologically. Preserve a later metadata or guide revision.
+    if (guideDate > (revisions[path] ?? CONTENT_UPDATED)) revisions[path] = guideDate;
+  }
   return paths.map((path) => ({
     url: `${SITE_URL}${path}`,
-    lastModified: PAGE_REVISIONS[path] ?? CONTENT_UPDATED,
+    lastModified: revisions[path] ?? CONTENT_UPDATED,
     ...(path === '' ? { images: [`${SITE_URL}${HOME_HERO_IMAGE}`] } : {}),
     ...(path.startsWith('/equipment/') && EQUIPMENT_IMAGES[path.split('/').pop()!] ? {
       images: [`${SITE_URL}${EQUIPMENT_IMAGES[path.split('/').pop()!].src}`],

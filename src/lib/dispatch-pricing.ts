@@ -36,7 +36,7 @@ export const NO_FORCED_DISPATCH_SENTENCE = 'No forced dispatch: you approve ever
 export const CARRIER_AUTHORITY_SENTENCE = 'We dispatch under your MC authority and never collect freight payments; brokers pay you or your factoring company.';
 // Conditional published information only: never use this as a calculator fallback.
 export const OTHER_EQUIPMENT_PUBLISHED_RATE = 4;
-export const OTHER_EQUIPMENT_NOTICE = `Other truck types have a published ${OTHER_EQUIPMENT_PUBLISHED_RATE}% fee, subject to service availability and written rate confirmation. Select a listed type or request confirmation before calculating a fee.`;
+export const OTHER_EQUIPMENT_NOTICE = `For unlisted equipment, the ${OTHER_EQUIPMENT_PUBLISHED_RATE}% fee on gross revenue from loads we book applies only after we confirm service availability and give you written rate confirmation. Send your truck type and configuration for review.`;
 
 export function isDispatchEquipment(value: unknown): value is DispatchEquipment {
   return typeof value === 'string' && Object.prototype.hasOwnProperty.call(DISPATCH_RATES, value);

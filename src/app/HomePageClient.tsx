@@ -123,8 +123,8 @@ export default function HomePage() {
             <p id="answer-block"
               className="text-lg sm:text-xl text-white/85 mb-8 lg:mb-9 max-w-xl leading-relaxed"
             >
-              <span className="hidden sm:inline">We manage the loads. You drive the miles. A dedicated dispatcher for every truck, with load search, rate negotiation and paperwork across the lower 48. Active carriers receive 24/7 live dispatch support. Free setup; {DISPATCH_RATE_RANGE} of gross revenue on loads we book, based on equipment.</span>
-              <span className="sm:hidden">Dedicated truck dispatch across the lower 48, with 24/7 live support for active carriers. Free setup; {DISPATCH_RATE_RANGE} of gross on loads we book.</span>
+              <span className="hidden sm:inline">Run a box truck or a dry van? Your dispatcher searches the lower 48 for freight that fits your equipment and lanes, negotiates the rate and handles booking paperwork. You approve each load. Setup is free, with 24/7 live dispatch support for active carriers.</span>
+              <span className="sm:hidden">Box truck and dry van dispatch across the lower 48. We find loads and negotiate rates. You approve each booking. Free setup and 24/7 support for active carriers.</span>
             </p>
 
             <div
