@@ -36,6 +36,5 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: 'https://raidispatch.com/sitemap.xml',
-    host: 'https://raidispatch.com',
   };
 }
