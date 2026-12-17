@@ -12,7 +12,7 @@ import { track } from '@/lib/track';
 
 const exampleBaseCents = 200_000;
 const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
-const feeExamples = (['box-truck', 'cargo-van', 'sprinter-van'] as const).map(id => {
+const feeExamples = (['box-truck', 'dry-van', 'cargo-van', 'sprinter-van'] as const).map(id => {
   const rate = getDispatchRate(id);
   const feeCents = Math.round(exampleBaseCents * rate / 100);
   return { id, rate, equipment: EQUIPMENT_TYPES.find(equipment => equipment.id === id)?.name ?? id, feeCents, remainingCents: exampleBaseCents - feeCents };
@@ -53,7 +53,7 @@ export default function PricingPageClient() {
         <div className="min-w-0">
           <p className="eyebrow">Understand the numbers</p>
           <h2 className="section-heading mb-5">Calculate the fee for your truck.</h2>
-          <p className="text-surface-700 text-lg leading-relaxed mb-5">Multiply the agreed gross load revenue by your equipment percentage. Each example below uses one hypothetical load with a $2,000 billing base; the balance is before fuel, insurance, truck payments, factoring, taxes and other expenses.</p>
+          <p className="text-surface-700 text-lg leading-relaxed mb-5">Compare box truck, dry van, cargo van and Sprinter van dispatch on the same hypothetical $2,000 load. Multiply the agreed gross load revenue by your equipment percentage. The balance still has to cover fuel, insurance, truck payments, factoring, taxes and other expenses.</p>
           <div className="max-w-full overflow-x-auto rounded-lg border border-surface-300 bg-white mb-5" role="region" aria-label="Illustrative fee comparison" tabIndex={0}>
             <table className="w-full min-w-[32rem] text-left text-sm">
               <caption className="px-4 py-3 bg-surface-100 text-left font-semibold">Compare fees on one hypothetical $2,000 load</caption>

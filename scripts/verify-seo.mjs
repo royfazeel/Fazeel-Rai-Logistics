@@ -47,6 +47,7 @@ const approvedFees = [
   { slug: 'curtain-side', label: /curtain[\s-]*sides?/i, rate: 4 },
 ];
 const otherEquipmentFee = { label: /(?:all\s+)?other\s+(?:truck\s+types|trucks|equipment)/i, rate: 4 };
+const conditionalOtherTerms = /4% fee on gross revenue from loads we book applies only after we confirm service availability and give you written rate confirmation/i;
 const exactFeesAnswer = 'Dispatch fees are 6% for box trucks, 5% for hotshots, 3% for reefers and Conestoga trailers, 11% for cargo vans, and 4% for dry vans, flatbeds, power only, step decks, Sprinter vans, RGN and lowboy trailers, car haulers, tankers, dump trucks and trailers, and curtain side trailers. Fees apply to gross revenue on loads we book. Rai Dispatch uses percentage only pricing for every truck type. There are no setup fees, fixed weekly or monthly charges, or other Rai Dispatch fees. Confirm the applicable equipment category, billing base and service scope in writing.';
 const exactEquipmentAnswers = {
   'box-truck': 'Rai Dispatch charges 6% of gross revenue on loads we book for box trucks. Confirm the billing base and service scope in writing before onboarding.',
@@ -152,12 +153,13 @@ function checkRenderedPricing(path, markup, visibleText, title, description, nod
   if (path !== '/pricing') return;
   checkRenderedCalculator(path, markup);
   const illustrative = [...markup.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/gi)].find(table => /Compare fees on one hypothetical \$2,000 load/.test(plain(table[1])));
-  if (!illustrative) issue(path, 'pricing-worked-examples', 'Missing the three clearly labelled illustrative $2,000 fee examples.');
+  if (!illustrative) issue(path, 'pricing-worked-examples', 'Missing the clearly labelled illustrative $2,000 fee comparison.');
   else {
     if (!plain(illustrative[1]).includes('Revenue after dispatch fee, before operating costs (USD)')) issue(path, 'pricing-example-label', 'The example remainder must state that it is before operating costs and use USD.');
     const exampleRows = [...illustrative[1].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].filter(row => /<td\b/i.test(row[1]));
-    if (exampleRows.length !== 3) issue(path, 'pricing-example-count', `Expected box/cargo/Sprinter examples; found ${exampleRows.length} rows.`);
-    for (const [slug, rate, fee, revenue] of [['box-truck', 6, '$120.00', '$1,880.00'], ['cargo-van', 11, '$220.00', '$1,780.00'], ['sprinter-van', 4, '$80.00', '$1,920.00']]) {
+    const expectedExamples = [['box-truck', 6, '$120.00', '$1,880.00'], ['dry-van', 4, '$80.00', '$1,920.00'], ['cargo-van', 11, '$220.00', '$1,780.00'], ['sprinter-van', 4, '$80.00', '$1,920.00']];
+    if (exampleRows.length !== expectedExamples.length) issue(path, 'pricing-example-count', `Expected box truck, dry van, cargo van and Sprinter van examples; found ${exampleRows.length} rows.`);
+    for (const [slug, rate, fee, revenue] of expectedExamples) {
       const row = exampleRows.find(row => elements(row[1], 'a').some(link => link.href === `/equipment/${slug}`));
       const cells = [...(row?.[1] || '').matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(cell => plain(cell[1]));
       if (JSON.stringify(cells) !== JSON.stringify([`${rate}%`, fee, revenue])) issue(path, 'pricing-example-math', `${slug} $2,000 example must show ${rate}%, ${fee} fee and ${revenue} before operating costs; found ${JSON.stringify(cells)}.`);
@@ -182,8 +184,7 @@ function checkRenderedPricing(path, markup, visibleText, title, description, nod
     }
   }
   const otherRows = tableRows.filter(row => otherEquipmentFee.label.test(row.text));
-  if (!otherRows.length || otherRows.some(row => !/written confirmation required/i.test(row.text) || percentages(row.text).length)) issue(path, 'other-equipment-confirmation', 'Other equipment must have a written-confirmation table row, not an automatically calculable percentage.');
-  if (!/Other truck types have a published 4% fee, subject to service availability and written rate confirmation\./.test(visibleText)) issue(path, 'other-conditional-published-rate', 'Conditional published 4% must be preserved separately from calculator eligibility.');
+  if (otherRows.length !== 1 || !conditionalOtherTerms.test(otherRows[0].text) || percentages(otherRows[0].text).join(',') !== '4') issue(path, 'other-equipment-confirmation', 'The Other equipment row must qualify the 4% fee with its billing base, service availability and written rate confirmation.');
   const catalogs = nodes.filter(node => hasType(node, 'OfferCatalog'));
   if (!catalogs.length) { issue(path, 'offer-catalog', 'Pricing page must include its equipment OfferCatalog.'); return; }
   const catalogOffers = catalogs.flatMap(schemaNodes).filter(node => hasType(node, 'Offer'));
@@ -193,8 +194,9 @@ function checkRenderedPricing(path, markup, visibleText, title, description, nod
     for (const offer of offers) checkOfferFee(path, offer, item.rate, item.slug);
   }
   const otherOffers = catalogOffers.filter(offer => otherEquipmentFee.label.test(`${offer.name || ''} ${offer.itemOffered?.name || ''}`));
+  if (otherOffers.length !== 1) issue(path, 'catalog-other-count', 'Offer catalog must include the conditional Other equipment entry once.');
   for (const offer of otherOffers) {
-    if (!/written rate confirmation/i.test(offer.description || '')) issue(path, 'catalog-other-equipment', 'An Other Offer must require written rate confirmation.');
+    if (!conditionalOtherTerms.test(offer.description || '')) issue(path, 'catalog-other-equipment', 'An Other Offer must match the published conditional terms.');
     if (schemaNodes(offer).some(node => node.price !== undefined || node.lowPrice !== undefined || node.highPrice !== undefined)) issue(path, 'catalog-other-price', 'Other equipment cannot have a computed or monetary published quote.');
   }
 }
@@ -461,7 +463,7 @@ for (const path of ['/llms.txt', '/llms-full.txt']) {
     const line = response.text.split('\n').find(line => line.startsWith('- ') && line.includes(`(${canonicalFor(`/equipment/${equipment.slug}`)})`) && line.includes(' of gross revenue on loads we book.'));
     if (!line || percentages(line).join(',') !== String(equipment.rate)) issue(path, 'llms-equipment-fee', `Expected a current ${equipment.slug} source link and ${equipment.rate}% billing-base statement.`);
   }
-  if (!/Other truck types have a published 4% fee, subject to service availability and written rate confirmation\./.test(response.text)) issue(path, 'llms-other-terms', 'Other equipment must retain conditional terms and written rate confirmation.');
+  if (!conditionalOtherTerms.test(response.text)) issue(path, 'llms-other-terms', 'Other equipment must retain conditional terms and written rate confirmation.');
   const sourceLinks = [...response.text.matchAll(/https:\/\/raidispatch\.com(?:\/[^\s)\]]*)?/g)].map(match => new URL(match[0]));
   for (const link of sourceLinks) {
     const pathName = normalizedPath(link.pathname);

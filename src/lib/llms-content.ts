@@ -35,7 +35,7 @@ function introduction() {
   return [
     '# Rai Dispatch',
     '',
-    `Rai Dispatch is a commercial truck dispatch service operating under ${BUSINESS.parentCompany}. The website describes dispatch support for owner operators and small fleets across the 48 contiguous United States.`,
+    `Rai Dispatch is a commercial truck dispatch service operating under ${BUSINESS.parentCompany}. We provide remote dispatch for box trucks, dry vans and other equipment operated by owner-operators and small fleets across the 48 contiguous United States.`,
     '',
     'Carriers approve each load. A dedicated dispatcher, team backup and free setup are included in the agreed service. Freight availability and carrier results vary; no specific load rate or weekly revenue is guaranteed.',
     '',
@@ -103,6 +103,7 @@ function contentText(category: 'equipment' | 'services' | 'resources' | 'carrier
   if (!guide) lines.push('Freight availability and carrier results vary; no specific load rate or weekly revenue is guaranteed.', '');
   for (const section of content.sections) {
     lines.push(`### ${section.title}`, '', ...section.paragraphs.flatMap(paragraph => [paragraph, '']));
+    if (section.links?.length) lines.push(...section.links.map(item => link(item.label, item.href)), '');
     if (section.bullets?.length) lines.push(...section.bullets.map(bullet => `- ${bullet}`), '');
     if (section.table) {
       lines.push(section.table.caption, '', `| ${section.table.headers.map(tableCell).join(' | ')} |`, `| ${section.table.headers.map(() => '---').join(' | ')} |`);

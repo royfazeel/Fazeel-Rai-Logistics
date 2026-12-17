@@ -66,13 +66,18 @@ export default function PricingTable() {
         <thead className="bg-surface-50"><tr><th scope="col" className="px-6 py-4 font-semibold">Truck or trailer type</th><th scope="col" className="px-6 py-4 font-semibold text-right">Dispatch fee</th></tr></thead>
         <tbody>
           {EQUIPMENT_TYPES.map(equipment => <tr key={equipment.id} className="border-t border-surface-200 bg-white"><th scope="row" className="px-6 py-5"><Link href={`/equipment/${equipment.id}`} className="text-navy-900 font-semibold underline decoration-surface-300 underline-offset-4 hover:text-primary-600">{equipment.name}</Link></th><td className="px-6 py-5 font-display text-xl font-bold text-primary-700 text-right whitespace-nowrap">{equipment.percentage}</td></tr>)}
-          <tr className="border-t border-surface-200 bg-surface-50"><th scope="row" className="px-6 py-5 text-navy-900 font-semibold">Other truck types</th><td className="px-6 py-5 font-semibold text-primary-700 text-right">Written confirmation required</td></tr>
+          <tr className="border-t border-surface-200 bg-surface-50">
+            <th scope="row" className="px-6 py-5 text-navy-900 font-semibold">Other truck types</th>
+            <td className="px-6 py-5 text-sm leading-relaxed text-surface-700">
+              <p>{OTHER_EQUIPMENT_NOTICE}</p>
+              <Link href="/contact#contact-form" className="font-semibold text-primary-700 underline underline-offset-4">Request written rate confirmation</Link>
+            </td>
+          </tr>
         </tbody>
       </table>
       <div className="px-6 py-5 border-t border-surface-200 space-y-3 text-sm leading-relaxed text-surface-700">
         <p>{VAN_CATEGORY_NOTICE} <Link href="/equipment/cargo-van" className="font-semibold text-primary-700 underline underline-offset-4">Cargo van dispatch: {getDispatchRateLabel('cargo-van')}</Link> · <Link href="/equipment/sprinter-van" className="font-semibold text-primary-700 underline underline-offset-4">Sprinter van dispatch: {getDispatchRateLabel('sprinter-van')}</Link></p>
         <p>Percentages apply to gross revenue on loads we book. Confirm the billing base and scope in your agreement.</p>
-        <p>{OTHER_EQUIPMENT_NOTICE}</p>
       </div>
     </div>
   </div>;

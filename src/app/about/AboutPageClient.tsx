@@ -79,11 +79,10 @@ export default function AboutPageClient() {
               <p className="eyebrow">About us</p>
               <h1 className="font-display font-bold uppercase text-4xl sm:text-5xl leading-[1.02] tracking-tight mb-5">About Rai Dispatch</h1>
               <p id="answer-block" className="text-white/70 text-lg leading-relaxed max-w-2xl mb-8">
-                Rai Dispatch is a professional truck dispatch company operating
-                under Rai Technologies LLC. We are dedicated to helping
-                owner operators and small fleets plan loads with a dedicated dispatcher.
-                We specialize in box trucks and provide 24/7 live dispatch support
-                for active carriers across the lower 48 states.
+                Rai Technologies LLC operates Rai Dispatch for owner-operators and small fleets across the lower 48 states.
+                Our <Link href="/equipment/box-truck" className="text-white underline underline-offset-4">box truck dispatchers</Link> check payload, door clearance and delivery access.
+                For <Link href="/equipment/dry-van" className="text-white underline underline-offset-4">dry van dispatch</Link>, we check empty miles, appointment times and where your trailer will be ready next.
+                You approve each booking, with 24/7 live dispatch support for active carriers.
               </p>
               <p className="text-white/70 leading-relaxed max-w-2xl mb-8 -mt-4">
                 Rai Dispatch (raidispatch.com) is a United States dispatch service for

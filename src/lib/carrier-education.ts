@@ -205,7 +205,7 @@ export const CARRIER_EDUCATION_GUIDES: CarrierGuide[] = [
     metaTitle: 'How to Find Dry Van Loads | 53 Foot Trailers',
     description: 'Find and screen dry van loads using your trailer profile, scaled weight, appointment terms and whole trip costs. A practical search guide for owner operators.',
     eyebrow: 'Carrier guide · Better dry van load searches',
-    published: '2026-11-19', readTime: '9 minute read',
+    published: '2026-11-19', updated: '2026-12-17', readTime: '9 minute read',
     intro: 'Owner operators and small fleets find dry van loads through load boards, broker relationships, direct shipper freight and dispatch services. The search works best when it starts from a measured trailer profile, a scaled weight and a defined search area. Use this guide to choose where to look, screen each posting with the same questions and compare the whole trip before you approve a booking.',
     highlights: ['Trailer profile and weight check', 'Where van freight is offered', 'Two offer trip comparison'],
     sections: [
@@ -243,12 +243,14 @@ export const CARRIER_EDUCATION_GUIDES: CarrierGuide[] = [
       },
       {
         id: 'dispatch-support', title: 'When a dry van dispatcher makes sense',
+        links: [{ label: 'Compare dry van dispatch services, fees and booking terms', href: '/equipment/dry-van' }],
         paragraphs: [`If searching, calling and following up takes time away from driving, a dispatch service can carry that work under an agreed scope. Rai Dispatch searches dry van freight, discusses rates with brokers, coordinates the bookings you approve and follows up on appointments and paperwork. The published dry van fee is ${getDispatchRateLabel('dry-van')} of gross revenue on loads we book. No load volume, lane or weekly revenue is guaranteed.`],
       },
     ],
     checklistTitle: 'Before your next dry van search',
     checklist: ['Measured trailer profile and a current scale ticket', 'Search sources, broker approvals and one truck calendar', 'Screening answers, securement requests and appointment terms', 'Whole trip comparison, reload plan and written confirmation'],
     faqs: [
+      { question: 'What if two dry van postings look like the same load?', answer: 'Compare the pickup and delivery locations, appointment times, commodity, weight and load reference with your verified broker contact. Count it as one possible trip until the broker confirms the shipments are separate. Tell your dispatcher which offer you are reviewing so the same trailer is committed only once.' },
       { question: 'Where do owner operators find dry van loads?', answer: 'Most use a mix of load boards, broker relationships, direct shipper freight and, for some carriers, a dispatch service. Each source has its own setup requirements, and none guarantees freight in a particular lane or week.' },
       { question: 'How much weight can a 53 foot dry van haul?', answer: 'There is no single figure. On the Interstate System the standard federal limits are 80,000 pounds gross, 20,000 pounds on a single axle and 34,000 pounds on a tandem axle. Your available payload is what remains after the scaled weight of your tractor, trailer, fuel and gear, and the load still has to meet the axle limits for the route.' },
       { question: 'Do dry van loads need load bars or straps?', answer: 'Follow the written shipment instructions and the cargo securement rules. Federal rules require cargo to be immobilized or secured, and many rate confirmations specify load bars or straps. The carrier and driver decide how a specific load is secured.' },

@@ -56,6 +56,7 @@ export function ContentCTA({ contactHref = '/contact' }: { contactHref?: string 
 }
 
 function EquipmentHero({ content, feeLabel, path, heading, contactHref }: { content: DispatchContent; feeLabel: string; path: string; heading: string; contactHref: string }) {
+  const feeStatement = getEquipmentFeeStatement(content.slug);
   return (
     <header className="border-b border-surface-200 bg-surface-50 py-8 sm:py-12">
       <div className="container-custom">
@@ -85,7 +86,7 @@ function EquipmentHero({ content, feeLabel, path, heading, contactHref }: { cont
               <Link href={contactHref} className="btn-primary">Discuss your equipment <ArrowRight size={18} aria-hidden="true" /></Link>
               <Link href="/pricing" className="inline-flex items-center justify-center gap-2 px-3 py-3 text-sm font-semibold text-navy-800 underline underline-offset-4 hover:text-primary-700">View pricing details</Link>
             </div>
-            <p className="mt-4 max-w-xl text-xs leading-5 text-navy-600">{getEquipmentFeeStatement(content.slug)} {DISPATCH_FEE_EFFECTIVE_SENTENCE} {NO_FORCED_DISPATCH_SENTENCE} {CARRIER_AUTHORITY_SENTENCE} Carrier operating expenses are separate from our dispatch fee.</p>
+            <p className="mt-4 max-w-xl text-xs leading-5 text-navy-600">{content.intro !== feeStatement && `${feeStatement} `}{DISPATCH_FEE_EFFECTIVE_SENTENCE} {NO_FORCED_DISPATCH_SENTENCE} {CARRIER_AUTHORITY_SENTENCE} Carrier operating expenses are separate from our dispatch fee.</p>
           </div>
         </div>
       </div>
@@ -207,6 +208,9 @@ export default function ContentDetail({ content, category, guide }: { content: D
                       <tbody>{section.table.rows.map((row) => <tr key={row[0]} className="border-t border-surface-200">{row.map((cell, i) => i === 0 ? <th key={i} scope="row" className="px-4 py-3 font-medium text-navy-800">{cell}</th> : <td key={i} className="px-4 py-3 text-navy-700">{cell}</td>)}</tr>)}</tbody>
                     </table>
                   </div>}
+                  {section.links && <ul className="mt-4 space-y-2">
+                    {section.links.map(link => <li key={link.href}><Link href={link.href} className="font-medium text-accent-800 underline underline-offset-4 hover:text-accent-950">{link.label}</Link></li>)}
+                  </ul>}
                 </section>
               ))}
               <section id="questions" className="scroll-mt-28 border-t border-surface-300 pt-10" aria-labelledby="detail-faq-title">
