@@ -315,3 +315,168 @@ export const KEYWORD_GUIDES: CarrierGuide[] = [
     related: [{ label: 'How to choose a truck dispatcher', href: '/resources/how-to-choose-a-truck-dispatcher' }, { label: 'Dispatch agreement checklist', href: '/resources/truck-dispatch-service-agreement-checklist' }, { label: 'Dedicated dispatcher service', href: '/services/dedicated-dispatcher' }, { label: 'Self dispatch vs dispatch service', href: '/resources/self-dispatch-vs-dispatch-service' }, { label: 'Truck dispatch fees', href: '/resources/truck-dispatch-fees' }],
   },
 ];
+
+// December 18, 2026: box truck and dry van were the owner's priority categories. These four
+// guides answer distinct searches the two equipment pages and their load guides did not:
+// rate per mile, starting a box truck business, and dry van versus reefer.
+const BOX_DRY_VAN_PUBLISHED = '2026-12-18';
+const SOURCE_REGISTRATION = { label: 'FMCSA: registration', href: 'https://www.fmcsa.dot.gov/registration' };
+const SOURCE_INSURANCE_MIN = { label: 'eCFR: 49 CFR 387.9, minimum financial responsibility', href: 'https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-387/subpart-A/section-387.9' };
+const SOURCE_CDL_GROUPS = { label: 'eCFR: 49 CFR 383.91, commercial vehicle groups', href: 'https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-383/subpart-F/section-383.91' };
+const perMile = (amount: number, miles: number) => money(Math.round(amount / miles * 100) / 100);
+
+export const BOX_TRUCK_DRY_VAN_GUIDES: CarrierGuide[] = [
+  {
+    slug: 'box-truck-rate-per-mile',
+    title: 'Box truck rate per mile: how to judge a load before you book it',
+    metaTitle: 'Box Truck Rate Per Mile: How to Judge a Load',
+    description: 'Work out a box truck rate per mile on the whole trip: empty miles, your cost per mile, liftgate and stop pay, and the dispatch fee. With a worked example.',
+    eyebrow: 'Carrier guide · Box truck load pay',
+    published: BOX_DRY_VAN_PUBLISHED, readTime: '7 minute read',
+    intro: 'Box truck loads are often posted as a flat rate rather than a rate per mile, and short local runs can look strong or weak depending on how you count. The useful number is what the load pays per mile of the whole trip, compared with what your truck costs to run per mile. This guide shows how to calculate both and what to ask before you book a 26 foot box truck load.',
+    highlights: ['Whole trip rate per mile', 'Your own cost per mile', 'Liftgate, stop and wait pay'],
+    sections: [
+      {
+        id: 'whole-trip', title: 'Count every mile of the trip',
+        paragraphs: ['Divide the agreed pay by all the miles the load commits the truck to: the empty drive to pickup, the loaded miles and, for a local or one way run into a quiet area, the realistic drive to the next pickup or back home. A $600 load over 150 loaded miles is $4.00 per loaded mile, but with 60 empty miles to pickup and 90 miles back it is $2.00 per mile of the trip.', 'Box truck freight often includes multiple stops, appointment windows and unloading work. Time matters as much as miles: a short load with a three hour wait can block a second load that day.'],
+        table: { caption: 'Illustrative example, not a market rate', headers: ['Item', 'Load A', 'Load B'], rows: [['Agreed pay', '$600', '$900'], ['Empty miles to pickup', '60', '20'], ['Loaded miles', '150', '320'], ['Miles back or to next pickup', '90', '40'], ['Whole trip miles', '300', '380'], ['Pay per whole trip mile', perMile(600, 300), perMile(900, 380)]] },
+      },
+      {
+        id: 'cost-per-mile', title: 'Know your own cost per mile',
+        paragraphs: ['Add up a typical month: fuel, truck payment or lease, insurance, maintenance and tires, permits and registrations, phone and ELD, factoring, dispatch fees and the pay you need for yourself or your driver. Divide by the miles the truck ran that month. That is the floor below which a load loses money.', 'Fuel economy, insurance and truck payments differ widely between operators, so use your own records rather than an average from a forum or a load board. Recalculate when fuel prices or your insurance change.'],
+      },
+      {
+        id: 'extra-work', title: 'Ask about the work that changes the pay',
+        paragraphs: ['Before you accept, ask whether the load needs a liftgate, pallet jack, inside or residential delivery, multiple stops or driver unloading, and whether each is paid. Ask about detention after a stated free time, and how a cancelled load (TONU) is handled. Get the agreed amounts on the rate confirmation.'],
+        bullets: ['Liftgate or dock delivery?', 'Inside, residential or curbside delivery?', 'Number of stops and stop pay?', 'Driver assist or unloading?', 'Detention after how many free hours?', 'Fuel surcharge included or separate?'],
+      },
+      {
+        id: 'dispatch-fee', title: 'Include the dispatch fee',
+        paragraphs: [`Rai Dispatch’s published box truck fee is ${getDispatchRateLabel('box-truck')} of gross on loads we book. On Load B’s $900 that is ${money(feeOn('box-truck', 900))}, leaving ${money(900 - feeOn('box-truck', 900))}, or ${perMile(900 - feeOn('box-truck', 900), 380)} per whole trip mile before your costs. ${DISPATCH_FEE_POLICY} These figures are illustrative, not rates we promise.`],
+      },
+    ],
+    checklistTitle: 'Before you book a box truck load',
+    checklist: ['Whole trip miles counted, including the return', 'Your cost per mile from your own records', 'Liftgate, stop, assist and detention pay confirmed', 'Dispatch fee included in the comparison'],
+    faqs: [
+      { question: 'What is a good rate per mile for a box truck?', answer: 'There is no single number. A good rate is one that covers your own cost per mile on the whole trip, including empty miles and waiting time, with a margin. Calculate your cost per mile from your records and compare each load against it.' },
+      { question: 'Should I count empty miles in a box truck rate per mile?', answer: 'Yes. Count the drive to pickup and, for one way or local runs, the realistic drive to the next load or home. A rate per loaded mile alone can make a weak load look strong.' },
+      { question: 'Are liftgate and stop charges paid separately?', answer: 'Sometimes. Ask before booking and make sure any liftgate, stop, assist or detention pay is written on the rate confirmation.' },
+    ],
+    related: [{ label: 'Box truck dispatch services', href: '/equipment/box-truck' }, { label: 'How to find box truck loads', href: '/resources/how-to-find-box-truck-loads' }, { label: 'How to start a box truck business', href: '/resources/how-to-start-a-box-truck-business' }, { label: 'Evaluate any freight rate per mile', href: '/resources/evaluate-freight-rate-per-mile' }, { label: 'Calculate a box truck load', href: '/tools/load-profit-calculator?equipment=box-truck' }],
+  },
+  {
+    slug: 'how-to-start-a-box-truck-business',
+    title: 'How to start a box truck business: registration, insurance and first loads',
+    metaTitle: 'How to Start a Box Truck Business',
+    description: 'Start a box truck business step by step: USDOT and authority, insurance, CDL rules for 26 ft trucks, equipment choices and how to find your first loads.',
+    eyebrow: 'Carrier guide · Starting out',
+    published: BOX_DRY_VAN_PUBLISHED, readTime: '9 minute read',
+    intro: 'A box truck business can start with one truck and one driver, but it still needs the registrations, insurance and paperwork that brokers check before they give you a load. This guide walks through the steps in order, from choosing the truck to booking the first load. Rules change, so confirm each requirement with FMCSA, your state and your insurance agent before you rely on it.',
+    highlights: ['Registration and authority', 'Insurance brokers ask for', 'Truck choice and first loads'],
+    sections: [
+      {
+        id: 'business', title: '1. Set up the business',
+        paragraphs: ['Form the business entity your accountant recommends, get an EIN and open a business bank account. Keep business and personal money separate from the first load, because brokers, factoring companies and insurers will ask for business documents and a W-9.'],
+      },
+      {
+        id: 'truck', title: '2. Choose the truck',
+        paragraphs: ['Most box truck carriers run a 26 foot truck with a liftgate. Check the gross vehicle weight rating on the door label. A single truck rated 26,000 pounds or less does not need a CDL; one rated 26,001 pounds or more needs a Class B CDL. Many 26 foot trucks are rated at 26,000 pounds for this reason, which limits payload.', 'Record the interior length, width, height, door type, liftgate capacity and your scaled empty weight. Brokers will ask for them, and they decide which loads fit.'],
+        table: { caption: 'Truck details brokers and dispatchers ask for', headers: ['Detail', 'Why it matters'], rows: [['GVWR from the door label', 'CDL requirement and legal payload'], ['Interior dimensions and door type', 'Pallet count and loading method'], ['Liftgate and its capacity', 'Whether non dock deliveries are possible'], ['Scaled empty weight', 'Real payload'], ['Pallet jack, straps, blankets', 'Whether you can handle the freight']] },
+      },
+      {
+        id: 'registration', title: '3. Register with FMCSA and your state',
+        paragraphs: ['For interstate commerce, FMCSA generally requires a USDOT number when a vehicle is rated 10,001 pounds or more, which covers most box trucks. For hire carriers hauling other people’s freight across state lines also need operating authority (an MC number), which requires a process agent filing (BOC-3) and proof of insurance on file. Interstate carriers also register each year under the Unified Carrier Registration program.', 'Drivers of vehicles over 10,000 pounds in interstate commerce need a DOT medical certificate. Your state may have its own registration, fuel tax (IFTA) or intrastate rules. Check FMCSA’s registration pages and your state agency for the current steps.'],
+        bullets: ['USDOT number', 'Operating authority (MC) and BOC-3 process agent', 'Unified Carrier Registration (annual)', 'DOT medical certificate for drivers', 'State registration, plates and any fuel tax accounts'],
+      },
+      {
+        id: 'insurance', title: '4. Get the insurance brokers ask for',
+        paragraphs: ['The federal minimum public liability for for hire carriage of general freight in vehicles rated 10,001 pounds or more is $750,000. Many brokers ask for more, commonly $1,000,000 auto liability and a cargo policy, so ask your agent for quotes at the levels brokers in your lanes require. New authorities usually pay more for insurance in the first years.'],
+      },
+      {
+        id: 'first-loads', title: '5. Find your first loads',
+        paragraphs: ['Load boards, broker onboarding and local businesses are the usual sources. Some brokers will not work with a new authority until it is a few months old, so apply to many and keep your carrier packet ready: authority letter, certificate of insurance, W-9 and, if you factor, the notice of assignment.', `A dispatcher can apply to brokers, search loads and negotiate while you drive. Rai Dispatch’s published box truck fee is ${getDispatchRateLabel('box-truck')} of gross on loads we book, with a dedicated dispatcher. ${NO_FORCED_DISPATCH_SENTENCE} No load volume or income is guaranteed.`],
+      },
+    ],
+    checklistTitle: 'Box truck business startup checklist',
+    checklist: ['Business entity, EIN and bank account', 'Truck GVWR, dimensions and liftgate recorded', 'USDOT, MC authority, BOC-3 and UCR', 'Insurance at the levels brokers require', 'Carrier packet ready for broker onboarding'],
+    faqs: [
+      { question: 'Do I need a CDL for a 26 foot box truck?', answer: 'Not if the truck’s gross vehicle weight rating is 26,000 pounds or less. A single vehicle rated 26,001 pounds or more needs a Class B CDL. Check the rating on the door label, not the truck’s length.' },
+      { question: 'Do I need an MC number for a box truck?', answer: 'For hire carriers hauling freight across state lines need operating authority, and most brokers ask for an MC number. A USDOT number is generally required for interstate vehicles rated 10,001 pounds or more. Check FMCSA’s registration pages for your operation.' },
+      { question: 'How much insurance does a box truck business need?', answer: 'The federal minimum for general freight in vehicles rated 10,001 pounds or more is $750,000 public liability. Many brokers ask for $1,000,000 auto liability plus cargo coverage, so confirm what your target brokers require.' },
+      { question: 'Can a new box truck authority get dispatch help?', answer: `Yes. Rai Dispatch works with new authorities and applies to brokers that accept them. Some brokers set a minimum authority age, so early loads can be more limited. The published box truck fee is ${getDispatchRateLabel('box-truck')}.` },
+    ],
+    related: [{ label: 'Box truck dispatch services', href: '/equipment/box-truck' }, { label: 'New authority dispatch', href: '/carriers/new-authorities' }, { label: 'New authority broker approval checklist', href: '/resources/new-authority-broker-approval' }, { label: 'Carrier onboarding checklist', href: '/resources/carrier-onboarding-checklist' }, { label: 'Box truck rate per mile', href: '/resources/box-truck-rate-per-mile' }, { label: 'How to find box truck loads', href: '/resources/how-to-find-box-truck-loads' }],
+    sources: [SOURCE_REGISTRATION, SOURCE_USDOT, SOURCE_INSURANCE_MIN, SOURCE_CDL_GROUPS],
+  },
+  {
+    slug: 'dry-van-rate-per-mile',
+    title: 'Dry van rate per mile: how to judge a load before you book it',
+    metaTitle: 'Dry Van Rate Per Mile: How to Judge a Load',
+    description: 'Work out a dry van rate per mile on the whole trip: deadhead, your cost per mile, fuel surcharge, detention and the dispatch fee. With a worked example.',
+    eyebrow: 'Carrier guide · Dry van load pay',
+    published: BOX_DRY_VAN_PUBLISHED, readTime: '7 minute read',
+    intro: 'Dry van loads are usually posted with an all in rate or a linehaul rate plus fuel surcharge, and load boards show it per loaded mile. That figure leaves out the deadhead to pickup and where the trailer ends up. This guide shows how to compare dry van offers on the whole trip, against your own cost per mile.',
+    highlights: ['All in vs linehaul plus fuel', 'Deadhead and reload market', 'Your own cost per mile'],
+    sections: [
+      {
+        id: 'all-in', title: 'Know what the rate includes',
+        paragraphs: ['Ask whether the posted rate is all in or linehaul with a separate fuel surcharge. Compare offers on the same basis. Then add any agreed accessorials, such as detention after a stated free time, a lumper reimbursement or stop pay, only once they are on the rate confirmation.'],
+      },
+      {
+        id: 'whole-trip', title: 'Compare the whole trip',
+        paragraphs: ['Divide the total pay by the deadhead to pickup plus the loaded miles. Then look at the delivery market: a strong rate into an area with few outbound loads can mean a long empty drive or a cheap load out.'],
+        table: { caption: 'Illustrative example, not a market rate', headers: ['Item', 'Load A', 'Load B'], rows: [['All in pay', '$2,100', '$1,850'], ['Deadhead to pickup', '120', '25'], ['Loaded miles', '700', '650'], ['Whole trip miles', '820', '675'], ['Rate per loaded mile', perMile(2100, 700), perMile(1850, 650)], ['Rate per whole trip mile', perMile(2100, 820), perMile(1850, 675)]] },
+      },
+      {
+        id: 'cost-per-mile', title: 'Use your own cost per mile',
+        paragraphs: ['Take a typical month of fuel, truck and trailer payments, insurance, maintenance, tires, tolls, ELD, factoring, dispatch fees and the pay you need, and divide by the miles run. That is your break even. Every offer should be compared with it, not with an average posted online.'],
+      },
+      {
+        id: 'dispatch-fee', title: 'Include the dispatch fee',
+        paragraphs: [`Rai Dispatch’s published dry van fee is ${getDispatchRateLabel('dry-van')} of gross on loads we book. On Load B’s $1,850 that is ${money(feeOn('dry-van', 1850))}, leaving ${money(1850 - feeOn('dry-van', 1850))}, or ${perMile(1850 - feeOn('dry-van', 1850), 675)} per whole trip mile before your costs. ${DISPATCH_FEE_POLICY} These figures are illustrative, not rates we promise.`],
+      },
+    ],
+    checklistTitle: 'Before you book a dry van load',
+    checklist: ['All in or linehaul plus fuel confirmed', 'Deadhead and reload market checked', 'Your break even cost per mile', 'Detention and lumper terms on the rate confirmation'],
+    faqs: [
+      { question: 'What is a good dry van rate per mile?', answer: 'One that covers your own cost per mile on the whole trip, including deadhead, with a margin, and leaves the truck in a market with reloads. Rates change with season and lane, so compare each offer with your own break even.' },
+      { question: 'Is the posted dry van rate all in?', answer: 'Not always. Some postings show linehaul with a separate fuel surcharge. Ask, and compare offers on the same basis.' },
+      { question: 'Should deadhead be part of the rate per mile?', answer: 'Yes. Divide the pay by deadhead plus loaded miles. A high rate per loaded mile with a long deadhead can pay less than a lower rate close by.' },
+    ],
+    related: [{ label: 'Dry van dispatch services', href: '/equipment/dry-van' }, { label: 'How to find dry van loads', href: '/resources/how-to-find-dry-van-loads' }, { label: 'Dry van vs reefer', href: '/resources/dry-van-vs-reefer' }, { label: 'Reduce deadhead miles', href: '/resources/reduce-deadhead-miles' }, { label: 'Fuel surcharge calculation', href: '/resources/fuel-surcharge-calculation-for-carriers' }, { label: 'Calculate a dry van load', href: '/tools/load-profit-calculator?equipment=dry-van' }],
+  },
+  {
+    slug: 'dry-van-vs-reefer',
+    title: 'Dry van vs reefer: which trailer fits your trucking business',
+    metaTitle: 'Dry Van vs Reefer: Which Trailer Fits You?',
+    description: 'Compare dry van and reefer trucking for owner operators: freight, costs, appointments, food safety duties, seasonality and dispatch fees, side by side.',
+    eyebrow: 'Carrier guide · Choosing equipment',
+    published: BOX_DRY_VAN_PUBLISHED, readTime: '6 minute read',
+    intro: 'Dry vans and reefers both haul enclosed freight on 53 foot trailers, and a reefer can often haul dry freight too. The difference is in the freight, the cost of the equipment, the extra duties that come with temperature control and how the work fits your schedule. This guide compares the two for an owner operator deciding what to run.',
+    highlights: ['Freight and seasonality', 'Equipment and running costs', 'Appointments and food safety'],
+    sections: [
+      {
+        id: 'compare', title: 'Dry van and reefer side by side',
+        paragraphs: ['The table compares the typical differences. Your lanes, customers and equipment decide what applies to you.'],
+        table: { caption: 'Typical differences, not rules', headers: ['Question', 'Dry van', 'Reefer'], rows: [['Freight', 'Packaged consumer goods, paper, retail, manufacturing parts', 'Produce, meat, dairy, frozen food, some pharmaceuticals, plus dry freight'], ['Equipment cost', 'Lower', 'Higher: refrigeration unit, its fuel and maintenance'], ['Payload', 'Higher', 'Lower, because the trailer and unit weigh more'], ['Appointments', 'Often flexible or first come, first served', 'Often tight grocery and DC windows'], ['Extra duties', 'Securement and seal', 'Set point, pre-cool, washouts, temperature records, food safety rules'], ['Seasonality', 'Follows retail and manufacturing cycles', 'Follows harvests and holiday food demand'], [`Rai Dispatch fee`, getDispatchRateLabel('dry-van'), getDispatchRateLabel('reefer')]] },
+      },
+      {
+        id: 'duties', title: 'What comes with temperature control',
+        paragraphs: ['Reefer carriers hauling food are covered by FDA’s sanitary transportation rule, which calls for suitable and cleanable equipment, adequate temperature control and following the responsibilities agreed with the shipper. Drivers must set the unit to the written set point and mode, pre-cool when required and keep the records receivers ask for. A rejected load can be costly, so the extra attention is part of the job.'],
+      },
+      {
+        id: 'choose', title: 'How to choose',
+        paragraphs: ['A dry van is simpler and cheaper to run and suits carriers who want flexible schedules. A reefer costs more but can haul both refrigerated and dry freight, which gives more options when one market is slow. Look at the freight in your home region, the appointments you can meet and the running costs you can carry.'],
+      },
+    ],
+    checklistTitle: 'Before you choose',
+    checklist: ['Freight available in your home region', 'Equipment and running cost difference', 'Appointment windows you can meet', 'Food safety duties for reefer loads'],
+    faqs: [
+      { question: 'Does a reefer pay more than a dry van?', answer: 'Reefer loads often pay more per mile, but the trailer, unit fuel and maintenance cost more and payload is lower. Compare what is left after your own costs, not the posted rate.' },
+      { question: 'Can a reefer haul dry van freight?', answer: 'Often yes, with the unit off, if the shipper accepts a reefer trailer. That flexibility is one reason some owner operators choose a reefer.' },
+      { question: 'What does Rai Dispatch charge for dry van and reefer?', answer: `${getDispatchRateLabel('dry-van')} for dry van and ${getDispatchRateLabel('reefer')} for reefer, on the agreed revenue base for loads we book. ${DISPATCH_FEE_POLICY}` },
+    ],
+    related: [{ label: 'Dry van dispatch services', href: '/equipment/dry-van' }, { label: 'Reefer dispatch services', href: '/equipment/reefer' }, { label: 'How to find dry van loads', href: '/resources/how-to-find-dry-van-loads' }, { label: 'How to find reefer loads', href: '/resources/how-to-find-reefer-loads' }, { label: 'Dry van rate per mile', href: '/resources/dry-van-rate-per-mile' }],
+    sources: [{ label: 'FDA: sanitary transportation of human and animal food', href: 'https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-sanitary-transportation-human-and-animal-food' }],
+  },
+];
