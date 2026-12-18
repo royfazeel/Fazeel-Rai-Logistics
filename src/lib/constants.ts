@@ -17,10 +17,12 @@ export const BUSINESS = {
     { name: 'X', handle: '@RaiDispatchUS', url: 'https://x.com/RaiDispatchUS' },
     { name: 'Instagram', handle: '@raidispatchus', url: 'https://www.instagram.com/raidispatchus/' },
     { name: 'Facebook', handle: 'Rai Dispatch', url: 'https://www.facebook.com/profile.php?id=61596149968228' },
+    { name: 'LinkedIn', handle: 'Rai Dispatch', url: 'https://www.linkedin.com/company/rai-dispatch' },
   ],
   businessProfiles: [
     { name: 'Brownbook', url: 'https://www.brownbook.net/business/56063285/rai-dispatch' },
     { name: 'ensun', url: 'https://ensun.io/company/rai-dispatch-6ae8e8fff1a88c1fbea9616c-managed' },
+    { name: 'Crunchbase', url: 'https://www.crunchbase.com/organization/rai-dispatch' },
   ],
   address: {
     street: '312 W 2nd St, Ste 5083',

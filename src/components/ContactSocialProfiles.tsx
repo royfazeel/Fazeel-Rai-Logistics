@@ -5,7 +5,7 @@ export default function ContactSocialProfiles() {
   return (
     <section aria-labelledby="contact-social-profiles-title" className="rounded-lg border border-surface-200 bg-white p-5">
       <h3 id="contact-social-profiles-title" className="font-display text-xl font-bold text-navy-950">Follow Rai Dispatch</h3>
-      <p className="mt-2 text-sm leading-6 text-surface-700">Find our official profiles on X, Instagram and Facebook.</p>
+      <p className="mt-2 text-sm leading-6 text-surface-700">Find our official profiles on X, Instagram, Facebook and LinkedIn.</p>
       <ul className="mt-4 space-y-2">
         {BUSINESS.socialProfiles.map(profile => (
           <li key={profile.url}>
