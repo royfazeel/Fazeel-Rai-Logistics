@@ -13,6 +13,7 @@ const footerLinks = {
     { name: 'Route Strategy', href: '/services/route-strategy' },
     { name: 'Paperwork Support', href: '/services/paperwork-support' },
     { name: 'Load Scheduling', href: '/services/scheduling' },
+    { name: 'All Dispatch Services', href: '/services' },
   ],
   equipment: [
     ...EQUIPMENT_TYPES.map(equipment => ({ name: equipment.name, href: `/equipment/${equipment.id}` })),

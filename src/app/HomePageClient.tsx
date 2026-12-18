@@ -406,7 +406,7 @@ export default function HomePage() {
               { title: 'Small fleet dispatch', href: '/carriers/small-fleets', description: 'Coordinate truck availability, driver preferences, and paperwork across your equipment.' },
               { title: 'Regional truck dispatch', href: '/services/regional-dispatch', description: 'Set your pickup radius, preferred states and home time target before planning the next load.' },
               { title: 'New authority dispatch', href: '/carriers/new-authorities', description: 'Review insurance, authority age, and broker eligibility before setting expectations for available loads.' },
-            ].map(item => <Link prefetch={false} href={item.href} key={item.title} className="card p-6 hover:border-primary-300"><h3 className="font-display text-2xl font-bold text-navy-950 mb-3">{item.title}</h3><p className="text-surface-700 leading-relaxed">{item.description}</p><span className="mt-5 inline-flex items-center gap-2 font-semibold text-primary-700">Review service fit<ArrowRight className="w-4 h-4" aria-hidden="true" /></span></Link>)}
+            ].map(item => <div key={item.title} className="card relative p-6 hover:border-primary-300"><h3 className="font-display text-2xl font-bold text-navy-950 mb-3"><Link prefetch={false} href={item.href} className="card-link">{item.title}</Link></h3><p className="text-surface-700 leading-relaxed">{item.description}</p><span aria-hidden="true" className="mt-5 inline-flex items-center gap-2 font-semibold text-primary-700">Review service fit<ArrowRight className="w-4 h-4" /></span></div>)}
           </div>
         </div>
       </section>
@@ -698,7 +698,7 @@ export default function HomePage() {
               { title: 'Choose a truck dispatcher', href: 'how-to-choose-a-truck-dispatcher', text: 'Ask about load approval, communication, service scope, and cancellation.' },
               { title: 'Find and screen dry van loads', href: 'how-to-find-dry-van-loads', text: 'See where 53 foot van freight is posted, what to ask before booking, and how to compare whole trip pay.' },
               { title: 'Find and compare box truck loads', href: 'how-to-find-box-truck-loads', text: 'Check equipment fit, prepare your availability brief, and compare two offers using the worked example.' },
-            ].map(item => <Link prefetch={false} key={item.href} href={`/resources/${item.href}`} className="card p-6 hover:border-primary-300"><h3 className="font-display text-2xl font-bold text-navy-950 mb-3">{item.title}</h3><p className="text-surface-700 mb-5">{item.text}</p><span className="inline-flex items-center gap-2 font-semibold text-primary-700">Read the guide<ArrowRight className="w-4 h-4" aria-hidden="true" /></span></Link>)}
+            ].map(item => <div key={item.href} className="card relative p-6 hover:border-primary-300"><h3 className="font-display text-2xl font-bold text-navy-950 mb-3"><Link prefetch={false} href={`/resources/${item.href}`} className="card-link">{item.title}</Link></h3><p className="text-surface-700 mb-5">{item.text}</p><span aria-hidden="true" className="inline-flex items-center gap-2 font-semibold text-primary-700">Read the guide<ArrowRight className="w-4 h-4" /></span></div>)}
           </div>
           <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
             <Link prefetch={false} href="/resources" className="inline-flex items-center gap-2 py-2 font-semibold text-primary-700">All carrier resources<ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>
