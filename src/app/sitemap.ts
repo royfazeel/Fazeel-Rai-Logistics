@@ -80,6 +80,8 @@ const PAGE_REVISIONS: Record<string, string> = {
     '', '/about', '/equipment', '/equipment/box-truck', '/equipment/dry-van',
     '/pricing', '/service-areas',
   ].map(path => [path, '2026-12-17'])),
+  // December 18: box truck and dry van pages gained questions and guide links.
+  ...Object.fromEntries(['/equipment/box-truck', '/equipment/dry-van', '/resources'].map(path => [path, '2026-12-18'])),
 };
 export default function sitemap(): MetadataRoute.Sitemap {
   const revisions = { ...PAGE_REVISIONS };

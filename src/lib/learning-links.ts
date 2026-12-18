@@ -3,9 +3,9 @@ import { EQUIPMENT_TYPES } from './constants';
 
 // Contextual routes connect service decisions to the supporting carrier worksheet.
 const CURATED_LEARNING_LINKS: Record<string, ContentLink[]> = {
-  '/equipment/box-truck': [{ label: 'Calculate box truck trip costs', href: '/tools/load-profit-calculator?equipment=box-truck' }],
+  '/equipment/box-truck': [{ label: 'Box truck rate per mile', href: '/resources/box-truck-rate-per-mile' }, { label: 'How to start a box truck business', href: '/resources/how-to-start-a-box-truck-business' }, { label: 'Calculate box truck trip costs', href: '/tools/load-profit-calculator?equipment=box-truck' }],
   '/resources/how-to-find-box-truck-loads': [{ label: 'Compare your box truck load costs', href: '/tools/load-profit-calculator?equipment=box-truck' }],
-  '/equipment/dry-van': [{ label: 'How to find and screen dry van loads', href: '/resources/how-to-find-dry-van-loads' }],
+  '/equipment/dry-van': [{ label: 'How to find and screen dry van loads', href: '/resources/how-to-find-dry-van-loads' }, { label: 'Dry van rate per mile', href: '/resources/dry-van-rate-per-mile' }, { label: 'Dry van vs reefer', href: '/resources/dry-van-vs-reefer' }],
   '/resources/how-to-find-dry-van-loads': [{ label: 'Compare your dry van load costs', href: '/tools/load-profit-calculator?equipment=dry-van' }],
   '/carriers/owner-operators': [{ label: 'How semi truck dispatch works', href: '/resources/semi-truck-dispatch-for-owner-operators' }, { label: 'Box truck dispatch for owner operators', href: '/equipment/box-truck' }],
   '/carriers/new-authorities': [{ label: 'Box truck dispatch and equipment review', href: '/equipment/box-truck' }],

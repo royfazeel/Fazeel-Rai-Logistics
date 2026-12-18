@@ -1,7 +1,7 @@
 import { OTHER_EQUIPMENT_NOTICE, DISPATCH_FEE_EFFECTIVE_DATE, DISPATCH_FEE_EFFECTIVE_LABEL, DISPATCH_FEE_POLICY, DISPATCH_FEE_REDUCTION_SENTENCE, DISPATCH_RATE_RANGE, DISPATCH_PRICING_SUMMARY, getDispatchRate, getDispatchRateLabel, getEquipmentFeeStatement } from './dispatch-pricing';
 import { ADDITIONAL_GUIDES, ADDITIONAL_SERVICES } from './expanded-content';
 import { CARRIER_EDUCATION_GUIDES } from './carrier-education';
-import { KEYWORD_GUIDES } from './keyword-guides';
+import { BOX_TRUCK_DRY_VAN_GUIDES, KEYWORD_GUIDES } from './keyword-guides';
 import { ADDITIONAL_EQUIPMENT_CONTENT } from './additional-equipment-content';
 import { EQUIPMENT_SEARCH_ENHANCEMENTS } from './equipment-search-content';
 import { ACTIVE_CARRIER_SUPPORT, SETUP_DESK_HOURS } from './constants';
@@ -431,6 +431,7 @@ const GUIDE_ENTRIES: CarrierGuide[] = [
   ...ADDITIONAL_GUIDES,
   ...CARRIER_EDUCATION_GUIDES,
   ...KEYWORD_GUIDES,
+  ...BOX_TRUCK_DRY_VAN_GUIDES,
   {
     slug: 'evaluate-freight-rate-per-mile', title: 'How to evaluate a freight rate before booking', metaTitle: 'Freight Rate Per Mile: How to Evaluate a Load',
     description: 'Compare loaded miles, deadhead, dispatch fees and trip time with a worked example. A practical rate per mile checklist for owner operators.',
