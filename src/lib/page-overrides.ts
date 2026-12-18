@@ -9,11 +9,15 @@ export type PageSeoOverride = { title: string; description: string; h1: string }
 // docs/seo/implementation-handoff.md; fee-bearing copy uses the approved fee map.
 export const PAGE_SEO_OVERRIDES: Record<string, PageSeoOverride> = {
   "/": {
-    // December 16: lead with the head term "truck dispatch services" (the H1's
-    // wording). Google shows the site name
-    // "Rai Dispatch" above the title, so the brand suffix is left off to fit 60.
-    title: `Truck Dispatch Services for Owner Operators | ${DISPATCH_RATE_RANGE}`,
-    description: `Truck dispatch services for owner-operators and fleets in the lower 48. We find loads for box trucks, dry vans and other equipment. You approve every booking.`,
+    // December 18: the brand leads the home title. A check of US results that day
+    // showed Google printing "raidispatch.com" as the site name (another site is
+    // shown as "Rai Dispatch") and replacing the earlier brand-less title with
+    // "Rai Dispatch: Truck Dispatch Services", while Bing showed the title as
+    // written and ranked the other site first for the brand name. The head term
+    // "truck dispatch services" (the H1's wording) stays, and the fee range moved
+    // to the description, where verify-seo requires it for this page.
+    title: "Rai Dispatch: Truck Dispatch Services for Owner Operators",
+    description: `Truck dispatch services for owner-operators and fleets in the lower 48. We find box truck, dry van and other loads. You approve every booking. Fees ${DISPATCH_RATE_RANGE}.`,
     h1: "Truck dispatch services for owner operators and small fleets",
   },
   "/about": {
