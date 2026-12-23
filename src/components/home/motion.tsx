@@ -9,14 +9,16 @@ import {
   useScroll,
   useSpring,
   useTransform,
-  type Variants,
 } from "framer-motion";
 import {
+  createContext,
   Fragment,
+  useContext,
   useEffect,
   useRef,
   useState,
   useSyncExternalStore,
+  type CSSProperties,
   type RefObject,
 } from "react";
 import { cn } from "./cn";
@@ -25,6 +27,43 @@ export const EASE = [0.16, 1, 0.3, 1] as const;
 
 const MARGIN = "0px 0px -12% 0px";
 const INSTANT = { duration: 0 } as const;
+
+/** `EASE`, as the browser's own transitions take it. */
+const EASE_CSS = `cubic-bezier(${EASE.join(", ")})`;
+const SHOWN: CSSProperties = { opacity: 1, transform: "none" };
+const PLACED: CSSProperties = { transform: "none" };
+
+/**
+ * The entrances below are plain CSS transitions, switched by `useReveal`. The
+ * page carries a few hundred of them, and a framer-motion component for each
+ * made the browser set them all up in one long stretch while the page loaded,
+ * which is the stretch a visitor's first tap had to wait behind.
+ *
+ * `server` is the style the server sends (and what stays if nothing ever
+ * animates), `hidden` the "before" state, applied at once, and `seen` the
+ * resting state again with the transition that carries the element to it.
+ */
+function entrance(
+  state: RevealState,
+  resting: CSSProperties,
+  before: CSSProperties,
+  transition: string,
+): CSSProperties {
+  if (state === "server") return resting;
+  if (state === "hidden") return { ...before, transition: "none" };
+  return { ...resting, transition };
+}
+
+/** `"opacity, transform"` with one timing, written out as a `transition` value. */
+function timed(properties: string[], duration: number, delay: number | string) {
+  const wait = typeof delay === "number" ? `${secs(delay)}s` : delay;
+  return properties.map((name) => `${name} ${secs(duration)}s ${EASE_CSS} ${wait}`).join(", ");
+}
+
+/** Seconds without floating point dust (0.41000000000000003 becomes 0.41). */
+function secs(value: number) {
+  return Number(value.toFixed(3));
+}
 
 /*
  * Everything on this page is visible in the HTML the server sends. Search
@@ -71,11 +110,13 @@ function observe(el: Element, margin: string, listener: Listener) {
 }
 
 /**
- * The opening curtain (`.intro` in globals.css) covers the whole page for 0.7s
- * after first paint. An entrance may only be set up while there is still time
- * to hide the content behind it.
+ * The opening curtain (`.rh-intro` in globals.css) covers the whole page for
+ * 0.25s after first paint, and its lift starts too slowly to show anything for
+ * a moment longer. An entrance may only be set up while there is still time to
+ * hide the content behind it. A page that wakes up later than this keeps the
+ * first screen as the server sent it, already in place when the curtain lifts.
  */
-const CURTAIN_MS = 550;
+const CURTAIN_MS = 240;
 /** Long enough for the hidden "before" state to be painted before the entrance starts. */
 const SETTLE_MS = 90;
 
@@ -184,31 +225,37 @@ export function Reveal({
   "data-slug"?: string;
 }) {
   const ref = useRef<HTMLElement>(null);
-  const seen = useSeen(anchor ?? ref, margin);
-  const Tag = motion[as] as typeof motion.div;
+  const state = useReveal(anchor ?? ref, margin);
+  const Tag = as as "div";
+  const from = [
+    x ? `translateX(${x}px)` : "",
+    y ? `translateY(${y}px)` : "",
+    scale !== 1 ? `scale(${scale})` : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
   return (
     <Tag
       ref={ref as RefObject<HTMLDivElement>}
       className={className}
       data-slug={dataSlug}
-      initial={false}
-      animate={seen ? { opacity: 1, y: 0, x: 0, scale: 1 } : { opacity: 0, y, x, scale }}
-      transition={seen ? { duration, ease: EASE, delay } : INSTANT}
+      style={entrance(
+        state,
+        SHOWN,
+        { opacity: 0, transform: from || "none" },
+        timed(["opacity", "transform"], duration, delay),
+      )}
     >
       {children}
     </Tag>
   );
 }
 
-const staggerParent: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.07, delayChildren: 0.05 } },
-};
+/** What a `Stagger` tells the `StaggerItem`s inside it. */
+const StaggerState = createContext<RevealState>("server");
 
-const staggerChild: Variants = {
-  hidden: { opacity: 0, y: 22, transition: INSTANT },
-  show: { opacity: 1, y: 0, transition: { duration: 0.75, ease: EASE } },
-};
+/** Each item starts 0.07s after the one before it, the first after 0.05s. */
+const STAGGER_DELAY = "calc(0.05s + var(--rh-stagger, 0) * 0.07s)";
 
 /** Parent that reveals its `StaggerItem` children one after another. */
 export function Stagger({
@@ -221,17 +268,23 @@ export function Stagger({
   as?: "div" | "ul" | "ol";
 }) {
   const ref = useRef<HTMLElement>(null);
-  const seen = useSeen(ref);
-  const Tag = motion[as] as typeof motion.div;
+  const state = useReveal(ref);
+  const Tag = as as "div";
+
+  // Number the items in page order, so each one knows how long to wait its turn
+  useEffect(() => {
+    const parent = ref.current;
+    if (!parent) return;
+    let turn = 0;
+    parent.querySelectorAll<HTMLElement>("[data-rh-stagger-item]").forEach((item) => {
+      if (item.parentElement?.closest("[data-rh-stagger]") !== parent) return;
+      item.style.setProperty("--rh-stagger", String(turn++));
+    });
+  }, []);
+
   return (
-    <Tag
-      ref={ref as RefObject<HTMLDivElement>}
-      className={className}
-      variants={staggerParent}
-      initial={false}
-      animate={seen ? "show" : "hidden"}
-    >
-      {children}
+    <Tag ref={ref as RefObject<HTMLDivElement>} className={className} data-rh-stagger="">
+      <StaggerState.Provider value={state}>{children}</StaggerState.Provider>
     </Tag>
   );
 }
@@ -245,9 +298,19 @@ export function StaggerItem({
   className?: string;
   as?: "div" | "li";
 }) {
-  const Tag = motion[as];
+  const state = useContext(StaggerState);
+  const Tag = as;
   return (
-    <Tag className={className} variants={staggerChild}>
+    <Tag
+      className={className}
+      data-rh-stagger-item=""
+      style={entrance(
+        state,
+        SHOWN,
+        { opacity: 0, transform: "translateY(22px)" },
+        timed(["opacity", "transform"], 0.75, STAGGER_DELAY),
+      )}
+    >
       {children}
     </Tag>
   );
@@ -264,35 +327,26 @@ export function MaskLine({
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const seen = useSeen(ref);
+  const state = useReveal(ref);
   return (
     <span ref={ref} className={`block overflow-hidden pb-[0.08em] ${className ?? ""}`}>
-      <motion.span
+      <span
         className="block will-change-transform"
-        initial={false}
-        animate={{ y: seen ? 0 : "108%" }}
-        transition={seen ? { duration: 1, ease: EASE, delay } : INSTANT}
+        style={entrance(
+          state,
+          PLACED,
+          { transform: "translateY(108%)" },
+          timed(["transform"], 1, delay),
+        )}
       >
         {children}
-      </motion.span>
+      </span>
     </span>
   );
 }
 
 /** A headline in pieces: plain strings, or `{ accent }` for the highlighted run. */
 export type TextPart = string | { accent: string };
-
-const wordsParent: Variants = {
-  hidden: {},
-  show: ({ delay, stagger }: { delay: number; stagger: number }) => ({
-    transition: { staggerChildren: stagger, delayChildren: delay },
-  }),
-};
-
-const wordChild: Variants = {
-  hidden: { y: "112%", transition: INSTANT },
-  show: { y: 0, transition: { duration: 0.95, ease: EASE } },
-};
 
 /**
  * Reveals a headline word by word, each rising from behind its own mask.
@@ -323,31 +377,29 @@ export function SplitText({
   });
 
   const ref = useRef<HTMLSpanElement>(null);
-  const seen = useSeen(ref);
+  const state = useReveal(ref);
 
   return (
-    <motion.span
-      ref={ref}
-      className={className}
-      variants={wordsParent}
-      custom={{ delay, stagger }}
-      initial={false}
-      animate={seen ? "show" : "hidden"}
-    >
+    <span ref={ref} className={className}>
       {words.map((item, i) => (
         <Fragment key={i}>
           <span className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom">
-            <motion.span
+            <span
               className={cn("inline-block will-change-transform", item.accent && accentClassName)}
-              variants={wordChild}
+              style={entrance(
+                state,
+                PLACED,
+                { transform: "translateY(112%)" },
+                timed(["transform"], 0.95, delay + i * stagger),
+              )}
             >
               {item.word}
-            </motion.span>
+            </span>
           </span>
           {i < words.length - 1 ? " " : null}
         </Fragment>
       ))}
-    </motion.span>
+    </span>
   );
 }
 
@@ -362,17 +414,20 @@ export function FadeText({
   delay?: number;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const seen = useSeen(ref);
+  const state = useReveal(ref);
   return (
-    <motion.span
+    <span
       ref={ref}
       className={cn("inline-block", className)}
-      initial={false}
-      animate={seen ? { opacity: 1, x: 0 } : { opacity: 0, x: -10 }}
-      transition={seen ? { duration: 0.8, ease: EASE, delay } : INSTANT}
+      style={entrance(
+        state,
+        SHOWN,
+        { opacity: 0, transform: "translateX(-10px)" },
+        timed(["opacity", "transform"], 0.8, delay),
+      )}
     >
       {children}
-    </motion.span>
+    </span>
   );
 }
 
@@ -391,17 +446,21 @@ export function GrowLine({
   style?: React.CSSProperties;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const seen = useSeen(ref);
-  const size = seen ? 1 : 0;
+  const state = useReveal(ref);
   return (
-    <motion.span
+    <span
       ref={ref}
       aria-hidden
       className={cn(axis === "x" ? "origin-left" : "origin-bottom", className)}
-      style={style}
-      initial={false}
-      animate={axis === "x" ? { scaleX: size } : { scaleY: size }}
-      transition={seen ? { duration, ease: EASE, delay } : INSTANT}
+      style={{
+        ...style,
+        ...entrance(
+          state,
+          PLACED,
+          { transform: axis === "x" ? "scaleX(0)" : "scaleY(0)" },
+          timed(["transform"], duration, delay),
+        ),
+      }}
     />
   );
 }
@@ -489,7 +548,7 @@ export function Odometer({
   delay?: number;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const seen = useSeen(ref, "0px 0px -10% 0px");
+  const state = useReveal(ref, "0px 0px -10% 0px");
   const digits = String(value).split("").map(Number);
 
   return (
@@ -500,22 +559,21 @@ export function Odometer({
           // The hidden digit sets the width and baseline; the reel rolls over it
           <span key={i} className="relative inline-block [clip-path:inset(0_-0.25em)]">
             <span className="invisible">{digit}</span>
-            <motion.span
+            <span
               className="absolute inset-x-0 top-0 flex flex-col items-center"
-              initial={false}
-              animate={{ y: seen ? `${-(digit / REEL.length) * 100}%` : "0%" }}
-              transition={
-                seen
-                  ? { duration: 1.4 + i * 0.2, ease: EASE, delay: delay + i * 0.06 }
-                  : INSTANT
-              }
+              style={entrance(
+                state,
+                { transform: `translateY(${-(digit / REEL.length) * 100}%)` },
+                { transform: "translateY(0%)" },
+                timed(["transform"], 1.4 + i * 0.2, delay + i * 0.06),
+              )}
             >
               {REEL.map((n, k) => (
                 <span key={k} className="block">
                   {n}
                 </span>
               ))}
-            </motion.span>
+            </span>
           </span>
         ))}
       </span>
@@ -548,9 +606,16 @@ export function DrawIcon({
   );
 }
 
-const DRAW = { duration: 0.55, ease: EASE } as const;
-const DRAWN = { pathLength: 1, opacity: 1 } as const;
-const UNDRAWN = { pathLength: 0, opacity: 0 } as const;
+/**
+ * A stroke measured as one unit long (`pathLength={1}` on the path), so a dash
+ * of one unit covers it and sliding that dash by one unit hides it.
+ */
+const DRAWN: CSSProperties = { strokeDasharray: "1px 1px", strokeDashoffset: "0px", opacity: 1 };
+const UNDRAWN: CSSProperties = { strokeDasharray: "1px 1px", strokeDashoffset: "1px", opacity: 0 };
+
+function drawing(state: RevealState, duration: number, delay: number) {
+  return entrance(state, DRAWN, UNDRAWN, timed(["stroke-dashoffset", "opacity"], duration, delay));
+}
 
 /** A tick that draws itself when it scrolls into view. */
 export function DrawCheck({
@@ -563,7 +628,7 @@ export function DrawCheck({
   strokeWidth?: number;
 }) {
   const ref = useRef<SVGSVGElement>(null);
-  const seen = useSeen(ref);
+  const state = useReveal(ref);
   return (
     <svg
       ref={ref}
@@ -576,12 +641,7 @@ export function DrawCheck({
       strokeLinejoin="round"
       className={className}
     >
-      <motion.path
-        d="M5 12.5l4.5 4.5L19 7.5"
-        initial={false}
-        animate={seen ? DRAWN : UNDRAWN}
-        transition={seen ? { ...DRAW, delay } : INSTANT}
-      />
+      <path d="M5 12.5l4.5 4.5L19 7.5" pathLength={1} style={drawing(state, 0.55, delay)} />
     </svg>
   );
 }
@@ -597,7 +657,7 @@ export function DrawCross({
   strokeWidth?: number;
 }) {
   const ref = useRef<SVGSVGElement>(null);
-  const seen = useSeen(ref);
+  const state = useReveal(ref);
   return (
     <svg
       ref={ref}
@@ -610,13 +670,7 @@ export function DrawCross({
       className={className}
     >
       {["M6.5 6.5l11 11", "M17.5 6.5l-11 11"].map((d, i) => (
-        <motion.path
-          key={d}
-          d={d}
-          initial={false}
-          animate={seen ? DRAWN : UNDRAWN}
-          transition={seen ? { ...DRAW, duration: 0.35, delay: delay + i * 0.16 } : INSTANT}
-        />
+        <path key={d} d={d} pathLength={1} style={drawing(state, 0.35, delay + i * 0.16)} />
       ))}
     </svg>
   );

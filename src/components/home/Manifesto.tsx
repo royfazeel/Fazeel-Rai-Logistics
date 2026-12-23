@@ -20,6 +20,15 @@ const WORDS = [
   ...ACCENT.split(" ").map((word) => ({ word, accent: true })),
 ];
 
+/**
+ * How faint a word is before the scroll reaches it. These are the lowest
+ * strengths that still give large text a 3:1 contrast against this section's
+ * background (#111318): white reaches 3.3:1 at 0.36, the red 3.25:1 at 0.7.
+ * Any fainter and the waiting words fail an accessibility contrast check.
+ */
+const FAINT = 0.36;
+const FAINT_ACCENT = 0.7;
+
 /** One word of the statement. It comes up to full strength when the scroll reaches its turn. */
 function Word({
   children,
@@ -36,7 +45,7 @@ function Word({
 }) {
   const start = index / (WORDS.length + 2);
   const end = (index + 3) / (WORDS.length + 2);
-  const opacity = useTransform(progress, [start, end], [0.16, 1]);
+  const opacity = useTransform(progress, [start, end], [accent ? FAINT_ACCENT : FAINT, 1]);
 
   return (
     <motion.span

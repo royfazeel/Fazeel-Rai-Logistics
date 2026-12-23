@@ -9,7 +9,7 @@ import { DrawCheck, EASE, MaskLine, Odometer, Reveal } from "./motion";
 import { Arrow, Btn, Eyebrow, QuoteBtn } from "./ui";
 
 /** Roughly how long the opening curtain covers the hero; entrances wait for it. */
-const INTRO = 0.7;
+const INTRO = 0.25;
 
 /**
  * The site's own hero crops, widest first. The pixel sizes let the browser

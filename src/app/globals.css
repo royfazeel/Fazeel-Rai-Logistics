@@ -481,13 +481,15 @@ html:not(:has(.rh-root)) ::-webkit-scrollbar-thumb:hover {
   place-items: center;
   background: #0a0b0e;
   pointer-events: none;
-  animation: rh-intro-out 0.75s cubic-bezier(0.76, 0, 0.24, 1) 0.7s forwards;
+  /* Held for 0.25s, then lifted in 0.5s. `INTRO` in Hero.tsx and `CURTAIN_MS`
+     in motion.tsx are set from the hold, so change the three together. */
+  animation: rh-intro-out 0.5s cubic-bezier(0.76, 0, 0.24, 1) 0.25s forwards;
 }
 .rh-intro-inner {
   display: grid;
   justify-items: center;
   gap: 1.5rem;
-  animation: rh-intro-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: rh-intro-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .rh-intro-line {
   display: block;
@@ -502,7 +504,7 @@ html:not(:has(.rh-root)) ::-webkit-scrollbar-thumb:hover {
   height: 100%;
   background: #c8202a;
   transform-origin: left;
-  animation: rh-intro-load 0.7s cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: rh-intro-load 0.25s cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 @keyframes rh-intro-in {
   from {
