@@ -1,4 +1,5 @@
 import type { Config } from 'tailwindcss'
+import plugin from 'tailwindcss/plugin'
 
 /**
  * Rai Logistics design tokens.
@@ -76,11 +77,43 @@ const config: Config = {
           800: '#565C67',
           900: '#484D55',
           950: '#2E3138',
-        }
+        },
+        // Homepage (src/components/home): its own dark and paper surfaces.
+        // Kept under separate names so no other page changes colour.
+        ink: { DEFAULT: '#0a0b0e', 2: '#111318', 3: '#181b22', 4: '#232731' },
+        paper: { DEFAULT: '#f5f3ee', 2: '#ebe7de', 3: '#ddd8cc' },
+        brand: { DEFAULT: '#c8202a', bright: '#f4545e', deep: '#a51a23' },
+        go: '#35c27b',
       },
       fontFamily: {
         display: ['var(--font-display)', 'system-ui', 'sans-serif'],
         body: ['var(--font-body)', 'system-ui', 'sans-serif'],
+        // Set by next/font in src/components/home/fonts.ts; homepage only
+        data: ['var(--font-data)', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+      },
+      // The few things on the homepage that are allowed to loop
+      keyframes: {
+        'rh-pulse-ring': {
+          '0%': { transform: 'scale(0.6)', opacity: '0.9' },
+          '80%, 100%': { transform: 'scale(2.6)', opacity: '0' },
+        },
+        'rh-cue': {
+          '0%': { transform: 'translateY(-100%)' },
+          '60%, 100%': { transform: 'translateY(100%)' },
+        },
+        'rh-aurora': {
+          '0%, 100%': { translate: '0 0', scale: '1' },
+          '33%': { translate: '6% 8%', scale: '1.12' },
+          '66%': { translate: '-8% -4%', scale: '0.92' },
+        },
+        // The ticker holds four copies of its text, so a quarter turn loops cleanly
+        'rh-marquee': { to: { translate: '-25% 0' } },
+      },
+      animation: {
+        'rh-pulse-ring': 'rh-pulse-ring 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite',
+        'rh-cue': 'rh-cue 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite',
+        'rh-aurora': 'rh-aurora 22s ease-in-out infinite',
+        'rh-marquee': 'rh-marquee 55s linear infinite',
       },
       boxShadow: {
         'soft': '0 1px 3px rgba(20, 22, 28, 0.06), 0 4px 14px rgba(20, 22, 28, 0.05)',
@@ -89,7 +122,20 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // Homepage only (src/components/home).
+    plugin(({ addVariant }) => {
+      // Hover styles that apply only where a pointer can really hover, so
+      // nothing stays "hovered" after a tap on a phone.
+      addVariant('rh-hover', '@media (hover: hover) { &:hover }');
+      addVariant('rh-group-hover', '@media (hover: hover) { :merge(.group):hover & }');
+      addVariant('rh-btn-hover', '@media (hover: hover) { :merge(.group\\/btn):hover & }');
+      // Declared after the hover variants so a press wins over a hover.
+      addVariant('rh-active', '&:active');
+      // An open FAQ answer, until its closing animation starts.
+      addVariant('rh-open', ':merge(.group\\/faq)[open]:not([data-closing]) &');
+    }),
+  ],
 }
 
 export default config
