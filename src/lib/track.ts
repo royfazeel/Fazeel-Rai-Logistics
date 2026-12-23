@@ -21,6 +21,7 @@ const sources = new Set(['contact_page', 'quote_modal', 'exit_intent_popup']);
 // Only code-owned placements can be sent. Drop arbitrary strings and all form data.
 const locations = new Set([
   'home_dispatcher_card', 'home_final_cta', 'home_hero', 'home_how_it_works', 'home_ratecheck_card', 'home_services_cta',
+  'home_equipment_cta', 'home_faq', 'home_pricing',
   'about_dispatcher_card', 'about_final_cta', 'about_hero', 'contact_faq_cta', 'contact_final_cta', 'contact_form_error',
   'contact_form_intro', 'contact_hero', 'contact_method_card', 'equipment_final_cta', 'equipment_hero', 'faq_final_cta',
   'faq_help_section', 'faq_top_bar', 'pricing_final_cta', 'pricing_hero', 'services_detail_call', 'services_final_cta',

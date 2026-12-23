@@ -141,21 +141,26 @@
   }
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
+/* Custom scrollbar. The homepage (.rh-root) keeps the browser's own scrollbar:
+   this light one would sit beside a dark page and take 10px from its layout. */
+html:not(:has(.rh-root))::-webkit-scrollbar,
+html:not(:has(.rh-root)) ::-webkit-scrollbar {
   width: 10px;
 }
 
-::-webkit-scrollbar-track {
+html:not(:has(.rh-root))::-webkit-scrollbar-track,
+html:not(:has(.rh-root)) ::-webkit-scrollbar-track {
   background: #F1F3F6;
 }
 
-::-webkit-scrollbar-thumb {
+html:not(:has(.rh-root))::-webkit-scrollbar-thumb,
+html:not(:has(.rh-root)) ::-webkit-scrollbar-thumb {
   background: #B4BBC7;
   border-radius: 5px;
 }
 
-::-webkit-scrollbar-thumb:hover {
+html:not(:has(.rh-root))::-webkit-scrollbar-thumb:hover,
+html:not(:has(.rh-root)) ::-webkit-scrollbar-thumb:hover {
   background: #79828F;
 }
 
@@ -251,81 +256,305 @@
 }
 
 
-/* Original visual identity with a responsive photographic hero. */
-.photo-hero { isolation: isolate; }
-.hero-photo-desktop { position: absolute; inset: 0 2vw 0 -2vw; }
-.hero-photo-desktop::after { content: ''; position: absolute; inset-block: 0; right: 0; width: 7vw; background: linear-gradient(90deg, transparent, #14161c); }
-.hero-photo-image { object-fit: contain; object-position: center 62%; }
-.photo-hero-scrim { position: absolute; inset: 0; background:
-  linear-gradient(180deg, #14161c 0%, rgba(20,22,28,.82) 14%, transparent 34%, transparent 75%, rgba(20,22,28,.88)),
-  linear-gradient(90deg, #14161c 0%, rgba(20,22,28,.95) 18%, rgba(20,22,28,.82) 32%, rgba(20,22,28,.5) 43%, rgba(20,22,28,.08) 60%, rgba(20,22,28,.02) 100%); }
-.hero-photo-mobile { display: none; position: relative; }
-.photo-hero-copy { max-width: min(38rem, 43vw); }
-.photo-hero-title { font-size: clamp(3rem, 4vw, 4.65rem); }
-.photo-hero-copy > p:not(:first-child) { max-width: min(29rem, 33vw); }
-@media (min-width: 1024px) {
-  .photo-hero { min-height: 100svh; }
-  .photo-hero-content.container-custom { max-width: none; padding-left: clamp(32px, 5vw, 110px); padding-right: clamp(32px, 5vw, 110px); padding-top: 10rem; padding-bottom: 2.5rem; min-height: 0; }
-  .photo-hero-frame { left: clamp(32px, 5vw, 110px); right: clamp(32px, 5vw, 110px); }
-  .photo-hero-copy > p:first-child { margin-bottom: 1.35rem; }
-  .photo-hero-copy h1 { margin-bottom: 1.5rem; }
-  .photo-hero-copy > p:not(:first-child) { font-size: 1.1rem; line-height: 1.6; margin-bottom: 1.75rem; }
-  .photo-hero-actions { margin-bottom: 1.75rem; }
-  .photo-hero-stats dl > div { padding-block: 1.05rem; }
-  .photo-hero-stats dd { font-size: 2rem; }
-  .photo-hero-stats dt { font-size: .75rem; }
-}
-@media (min-width: 1024px) and (max-height: 800px) {
-  .photo-hero-content.container-custom { padding-top: 9.5rem; padding-bottom: 1.75rem; }
-  .photo-hero-title { font-size: clamp(3rem, 4vw, 4.1rem); }
-  .photo-hero-copy > p:first-child { margin-bottom: 1.1rem; font-size: .8125rem; }
-  .photo-hero-copy h1 { margin-bottom: 1.15rem; }
-  .photo-hero-copy > p:not(:first-child) { font-size: 1rem; line-height: 1.55; margin-bottom: 1.4rem; }
-  .photo-hero-actions { margin-bottom: 1.4rem; }
-  .photo-hero-actions > * { height: 3.125rem; font-size: 1rem; padding-inline: 1.35rem; }
-}
-@media (max-width: 1023px) {
-  .hero-photo-desktop, .photo-hero-scrim { display: none; }
-  .photo-hero-content { flex: initial; padding-top: 7rem; padding-bottom: 2rem; }
-  .photo-hero-copy { max-width: none; }
-  .photo-hero-title { font-size: clamp(2.8rem, 6.5vw, 4.5rem); position: relative; z-index: 2; margin-bottom: 0; }
-  .photo-hero-copy > p:not(:first-child) { max-width: 39rem; }
-  .hero-photo-mobile { display: block; width: calc(100% + 48px); margin: -1rem -24px .8rem; aspect-ratio: 1.8; max-height: 470px; }
-  .hero-photo-mobile .hero-photo-image { object-fit: cover; object-position: right center; }
-  .hero-photo-mobile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #14161c 0%, rgba(20,22,28,.35) 10%, transparent 26%, transparent 78%, #14161c 100%); }
-  .photo-hero-actions { margin-bottom: 1.4rem; }
-}
-@media (max-width: 639px) {
-  .photo-hero-content { padding-top: 6.4rem; padding-bottom: 1.5rem; }
-  .photo-hero-title { font-size: clamp(2.6rem, 10.7vw, 3.6rem); }
-  .photo-hero-copy > p:first-child { font-size: .7rem; letter-spacing: .15em; margin-bottom: 1rem; }
-  .hero-photo-mobile { width: calc(100% + 32px); margin: -.9rem -16px .5rem; aspect-ratio: 1.45; }
-  .photo-hero-copy > p:not(:first-child) { font-size: .9375rem; line-height: 1.6; margin-bottom: 1.1rem; }
-  .photo-hero-actions { flex-direction: row; gap: .625rem; margin-bottom: 1.3rem; }
-  .photo-hero-actions > * { flex: 1; min-width: 0; height: 3.125rem; padding-inline: .5rem; font-size: .8125rem; gap: .375rem; }
-  .photo-hero-actions svg { width: 1rem; height: 1rem; flex-shrink: 0; }
-  .photo-hero-copy > ul { font-size: .6875rem; column-gap: .8rem; row-gap: .5rem; }
-}
-@media (max-width: 359px) {
-  .photo-hero-actions > * { font-size: .72rem; gap: .25rem; }
-  .photo-hero-title { font-size: 2.2rem; }
-}
-
-@media (min-width: 1024px) { .photo-home-header.container-custom { max-width: none; padding-inline: clamp(32px, 5vw, 110px); } }
-
-@media (min-width: 1024px) and (max-height: 700px) {
-  .photo-hero-content.container-custom { padding-top: 9rem; padding-bottom: 1rem; }
-  .photo-hero-title { font-size: clamp(2.8rem, 3.9vw, 3.6rem); }
-  .photo-hero-copy > p:not(:first-child) { line-height: 1.5; margin-bottom: 1.1rem; }
-  .photo-hero-actions { margin-bottom: 1.1rem; }
-  .photo-hero-stats dl > div { padding-block: .85rem; }
-}
-
-.photo-hero-title > span { display: inline-block; font-size: .82em; line-height: 1.08; white-space: nowrap; }
-@media (max-width: 639px) { .photo-hero-title > span { font-size: clamp(1.6rem, 8.2vw, 2.05rem); } }
-
 /* Navigation links stay comfortably tappable on narrow screens. */
 @media (max-width: 639px) {
   header nav a, footer a { min-height: 44px; display: inline-flex; align-items: center; }
   footer a { overflow-wrap: anywhere; }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Homepage (src/components/home)
+
+   Everything below is scoped to `.rh-scope` (the homepage and its header) or
+   uses an `rh-` class name, so no other page is affected.
+   ─────────────────────────────────────────────────────────────────────────── */
+@layer base {
+  /* The page behind the homepage is dark, so overscroll never flashes white */
+  body:has(.rh-root) {
+    background-color: #0a0b0e;
+  }
+
+  .rh-scope {
+    /* Read by a few gradients and SVG strokes; the same values as tailwind.config.ts */
+    --color-ink: #0a0b0e;
+    --color-paper: #f5f3ee;
+    --color-brand: #c8202a;
+    --color-brand-bright: #f4545e;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* `:where()` keeps these at the weight of a browser default, so any utility
+     class on an element still wins. */
+  :where(.rh-scope) *,
+  :where(.rh-scope) ::before,
+  :where(.rh-scope) ::after {
+    border-color: rgb(255 255 255 / 0.1);
+  }
+  /* Headings here take their face and weight from their own classes */
+  :where(.rh-scope) :is(h1, h2, h3, h4, h5, h6) {
+    font-family: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+  }
+  :where(.rh-scope) :is(summary, select, input[type="range"]) {
+    cursor: pointer;
+  }
+  :where(.rh-scope) ::selection {
+    background: #c8202a;
+    color: #fff;
+  }
+  :where(.rh-scope) :focus-visible {
+    outline: 2px solid #f4545e;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .rh-wrap {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 82rem;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .rh-wrap {
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .rh-wrap {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .rh-display {
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 0.92;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+
+  .rh-eyebrow {
+    font-family: var(--font-data), ui-monospace, monospace;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* Film grain so the large dark fields don't look flat */
+  .rh-grain {
+    position: relative;
+  }
+  .rh-grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  /* Fine blueprint grid for dark sections */
+  .rh-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  /* Hide scrollbars on horizontal chip rails without removing scroll */
+  .rh-no-scrollbar {
+    scrollbar-width: none;
+  }
+  .rh-no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Sections with rounded top corners, like sheets laid on the desk */
+  .rh-sheet {
+    border-top-left-radius: 2rem;
+    border-top-right-radius: 2rem;
+  }
+  @media (min-width: 640px) {
+    .rh-sheet {
+      border-top-left-radius: 3rem;
+      border-top-right-radius: 3rem;
+    }
+  }
+}
+
+/* The site-wide phone rule for header-nav and footer links (44px, centred,
+   break anywhere) is written for the standard header and footer. The homepage
+   has its own, so those links keep the layout their classes give them. */
+@media (max-width: 639px) {
+  header:where(.rh-scope) nav a,
+  :where(.rh-scope) footer a {
+    min-height: auto;
+    align-items: normal;
+    overflow-wrap: normal;
+  }
+}
+
+/* Range slider for the fee calculator */
+.rh-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2.75rem; /* 44px touch target */
+  background: transparent;
+}
+.rh-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c8202a 0 var(--fill, 50%), rgb(255 255 255 / 0.14) var(--fill, 50%) 100%);
+}
+.rh-range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.14);
+}
+.rh-range::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: #c8202a;
+}
+.rh-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -11px;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: #fff;
+  border: 6px solid #c8202a;
+  box-shadow: 0 6px 18px -4px rgb(0 0 0 / 0.6);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.rh-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #fff;
+  border: 6px solid #c8202a;
+  box-shadow: 0 6px 18px -4px rgb(0 0 0 / 0.6);
+}
+.rh-range:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+/* Cursor-following glow. `PointerGlow` writes --mx / --my on the hovered element. */
+.rh-scope [data-spot]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  background: radial-gradient(24rem circle at var(--mx, 50%) var(--my, 50%), var(--spot, rgb(244 84 94 / 0.2)), transparent 62%);
+}
+@media (hover: hover) {
+  .rh-scope [data-spot]:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Giant outlined wordmark in the footer */
+.rh-wordmark-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.16);
+}
+
+/* Opening curtain. CSS only, so it lifts even if scripts are slow or blocked. */
+.rh-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  background: #0a0b0e;
+  pointer-events: none;
+  animation: rh-intro-out 0.75s cubic-bezier(0.76, 0, 0.24, 1) 0.7s forwards;
+}
+.rh-intro-inner {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  animation: rh-intro-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.rh-intro-line {
+  display: block;
+  width: 11rem;
+  height: 2px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.14);
+}
+.rh-intro-line::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: #c8202a;
+  transform-origin: left;
+  animation: rh-intro-load 0.7s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes rh-intro-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes rh-intro-load {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes rh-intro-out {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+
+/* Line icons that draw themselves when they scroll into view (see `DrawIcon`) */
+.rh-icon-draw[data-drawn="false"] svg :is(path, circle, rect, line, polyline, polygon, ellipse) {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+.rh-icon-draw[data-drawn="true"] svg :is(path, circle, rect, line, polyline, polygon, ellipse) {
+  stroke-dasharray: 100;
+  animation: rh-icon-draw 1.5s cubic-bezier(0.16, 1, 0.3, 1) var(--draw-delay, 0s) both;
+}
+@keyframes rh-icon-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* FAQ: the red bar beside the open question. It follows its <details> in the markup. */
+.rh-faq-mark {
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+details[open]:not([data-closing]) + .rh-faq-mark {
+  transform: scaleY(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rh-intro {
+    display: none;
+  }
+  html:has(.rh-root) {
+    scroll-behavior: auto;
+  }
 }

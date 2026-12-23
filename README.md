@@ -95,7 +95,8 @@ Environment changes require a new deployment. Public `NEXT_PUBLIC_*` values are 
 | `src/lib/dispatch-content.ts` | Distinct equipment/service detail content and carrier guides; slugs feed the corresponding dynamic routes |
 | `src/lib/expanded-content.ts`, `carrier-content.ts` | Operating-pattern services, additional educational guides, and carrier audience content |
 | `src/lib/seo.ts` | Canonical origin, site name, share image, and the shared page-metadata helper |
-| `src/app/page.tsx` / `HomePageClient.tsx` | Server homepage metadata and interactive homepage presentation |
+| `src/app/page.tsx`, `src/components/home/` | Homepage metadata and structured data; the homepage sections plus its own header and footer. Their styles are scoped with `.rh-scope` and `rh-` class names (see the last section of `globals.css` and the `rh-*` variants in `tailwind.config.ts`), so no other page is affected |
+| `src/lib/home-content.ts`, `home-faqs.ts` | Homepage wording, built from `constants.ts`, `dispatch-pricing.ts` and `dispatch-content.ts`; the homepage questions reuse existing site answers word for word |
 | `src/app/equipment/[slug]`, `services/[slug]`, `resources/[slug]`, `carriers/[slug]` | Static detail pages generated from content data |
 | `src/app/service-areas/page.tsx` | Actual nationwide service boundaries and lane-planning considerations |
 | `src/app/layout.tsx` | Shared layout, organization/website schema, and global UI |
