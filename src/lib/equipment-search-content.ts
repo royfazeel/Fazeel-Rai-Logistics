@@ -1,11 +1,20 @@
 import type { ContentLink, ContentSection } from './dispatch-content';
-import { getDispatchRate, getDispatchRateLabel, getEquipmentFeeStatement } from './dispatch-pricing';
+import { HYPOTHETICAL_FLAT_WEEKLY_FEE, getDispatchRate, getDispatchRateLabel, getEquipmentFeeStatement, getFlatFeeBreakEven } from './dispatch-pricing';
 import type { DispatchEquipment } from './dispatch-pricing';
 import { ACTIVE_CARRIER_SUPPORT, SETUP_DESK_HOURS } from './constants';
 
 const boxTruckExampleBillingBase = 2_000;
 const boxTruckExampleFee = boxTruckExampleBillingBase * getDispatchRate('box-truck') / 100;
 const boxTruckExampleRemainder = boxTruckExampleBillingBase - boxTruckExampleFee;
+const dryVanExampleBillingBase = 2_000;
+const dryVanExampleFee = dryVanExampleBillingBase * getDispatchRate('dry-van') / 100;
+// Hypothetical trucks used only to show the payload arithmetic; they are not specifications.
+const boxTruckExampleGvwr = 26_000;
+const boxTruckExampleScaledWeight = 16_400;
+const boxTruckExamplePayload = boxTruckExampleGvwr - boxTruckExampleScaledWeight;
+const dryVanExampleEmptyWeight = 34_500;
+// 23 CFR 658.17: Interstate gross weight limit, with 20,000 lb single axle and 34,000 lb tandem limits.
+const FEDERAL_INTERSTATE_GROSS_LIMIT = 80_000;
 
 function feeExampleTable(equipment: DispatchEquipment): NonNullable<ContentSection['table']> {
   const baseCents = 200_000;
@@ -31,6 +40,10 @@ function feeExampleTable(equipment: DispatchEquipment): NonNullable<ContentSecti
 // https://www.fromtheroad.ford.com/content/dam/fordmediasite/us/en/library/2026/specs/2026_Ford_Transit_Specs.pdf
 // https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-sanitary-transportation-human-and-animal-food
 // https://www.fmcsa.dot.gov/regulations/cargo-securement/cargo-securement-rules
+// https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-383/subpart-A/section-383.5
+//   (CDL vehicle groups: rating or actual weight, whichever is greater; placarded hazardous materials)
+// https://www.ecfr.gov/current/title-23/chapter-I/subchapter-G/part-658/section-658.17
+//   (Interstate gross, single axle and tandem axle weight limits)
 // Examples below are dispatch review scenarios, not equipment specifications.
 export const EQUIPMENT_SEARCH_ENHANCEMENTS: Record<string, {
   sections: ContentSection[];
@@ -47,9 +60,49 @@ export const EQUIPMENT_SEARCH_ENHANCEMENTS: Record<string, {
       },
       {
         id: '26-foot-booking-scenario', title: 'How box truck dispatch works and what it costs',
-        paragraphs: ['Send your truck specifications, the ZIP code where you will be empty, your ready time and preferred lanes. We check freight dimensions, delivery work, appointments, compensation and empty miles, then send you the offer to approve. If your authority is new, ask which broker requirements apply before counting on that load.', `On a hypothetical $${boxTruckExampleBillingBase.toLocaleString('en-US')} agreed billing base, the ${getDispatchRateLabel('box-truck')} box truck dispatch fee is $${boxTruckExampleFee.toLocaleString('en-US')}. The remaining $${boxTruckExampleRemainder.toLocaleString('en-US')} is before fuel, maintenance, insurance, driver pay and other operating expenses. Confirm how fuel surcharge and accessorials are treated in your written billing terms.`],
+        paragraphs: ['Send your truck specifications, the ZIP code where you will be empty, your ready time and preferred lanes. We check freight dimensions, delivery work, appointments, compensation and empty miles, then send you the offer to approve. If your authority is new, ask which broker requirements apply before counting on that load.', `On a hypothetical $${boxTruckExampleBillingBase.toLocaleString('en-US')} agreed billing base, the ${getDispatchRateLabel('box-truck')} box truck dispatch fee is $${boxTruckExampleFee.toLocaleString('en-US')}. The remaining $${boxTruckExampleRemainder.toLocaleString('en-US')} is before fuel, maintenance, insurance, driver pay and other operating expenses. Confirm how fuel surcharge and accessorials are treated in your written billing terms.`, `Comparing with a flat weekly plan? Divide the weekly amount by the percentage. A hypothetical plan at $${HYPOTHETICAL_FLAT_WEEKLY_FEE} a week costs the same as our ${getDispatchRateLabel('box-truck')} fee at $${getFlatFeeBreakEven('box-truck').toLocaleString('en-US')} of weekly gross on loads we book. Below that figure the percentage costs less; above it the flat plan does. This is arithmetic for comparison, not a forecast of what a truck will gross.`],
         table: feeExampleTable('box-truck'),
-        links: [{ label: 'Check broker requirements for a new carrier authority', href: '/resources/new-authority-broker-approval' }],
+        links: [{ label: 'Check broker requirements for a new carrier authority', href: '/resources/new-authority-broker-approval' }, { label: 'Truck dispatch fees: percentage and flat weekly pricing compared', href: '/resources/truck-dispatch-fees' }],
+      },
+      {
+        id: 'box-truck-load-fit', title: 'Box truck load fit: nine checks before you approve a load',
+        paragraphs: [
+          'A posting can be the right weight and still not fit the truck. Before a load reaches you for approval, your dispatcher compares it with the measurements and equipment on your truck profile and asks the broker about anything the posting leaves out.',
+          `Legal payload is the gross vehicle weight rating (GVWR) on the door label minus the truck’s scaled weight with the driver, fuel and equipment on board. In a hypothetical case, a truck rated ${boxTruckExampleGvwr.toLocaleString('en-US')} pounds that scales ${boxTruckExampleScaledWeight.toLocaleString('en-US')} pounds ready to work has ${boxTruckExamplePayload.toLocaleString('en-US')} pounds of payload. A 10,500 pound shipment does not fit that truck, even if it is only six pallets.`,
+          'For pallet count, use the floor you measured. The most common pallet in US freight is 48 by 40 inches. In a hypothetical box with 24 feet (288 inches) of usable floor, turning the 48 inch side along the wall gives 6 rows of two, or 12 positions, and needs 80 inches of clear width. Turning the 40 inch side along the wall gives 7 rows of two, or 14 positions, and needs 96 inches. Weight, stacking limits and the door opening can reduce either count.',
+        ],
+        table: { caption: 'Load fit checks for a box truck or straight truck', headers: ['Check', 'What your dispatcher compares'], rows: [
+          ['Inside dimensions', 'Usable length, width and height of the box against the freight’s piece dimensions'],
+          ['Rear door clearance', 'Door opening width and height against the tallest and widest piece; a roll up door opens lower than the box ceiling'],
+          ['Payload', 'GVWR on the door label minus scaled weight with driver, fuel and equipment'],
+          ['Pallet dimensions', 'Pallet footprint, height and weight, and whether pallets can be stacked or turned'],
+          ['Dock height', 'Whether the bed lines up with the pickup and delivery docks, or a ramp or liftgate is needed'],
+          ['Liftgate', 'Rated capacity and platform size against the heaviest handling unit'],
+          ['Pallet jack', 'Whether one is required, who supplies it and whether the liftgate can carry it loaded'],
+          ['Delivery location', 'Dock, curbside, residential or inside delivery, with access limits and the appointment'],
+          ['Driver assist', 'Loading, unloading or inside work asked of the driver, and the pay agreed in writing'],
+        ] },
+        links: [{ label: 'Box truck load search worksheet and availability brief', href: '/resources/how-to-find-box-truck-loads' }],
+      },
+      {
+        id: 'non-cdl-box-truck-dispatch', title: 'Non CDL box truck dispatch: check the 26,000 pound rating',
+        paragraphs: [
+          `Rai Dispatch dispatches non CDL box trucks at the same published ${getDispatchRateLabel('box-truck')} fee. Whether the driver needs a commercial driver’s license depends on the gross vehicle weight rating on the door label, not the length of the box. A single truck rated 26,000 pounds or less does not need a CDL; one rated 26,001 pounds or more needs a Class B CDL. Hazardous materials that require placards need a CDL at any weight.`,
+          'The federal rule looks at the rating or the actual weight, whichever is greater. A truck rated 26,000 pounds that is loaded past that weight is no longer a non CDL vehicle, so the liftgate, fuel and equipment all come out of the payload. Send the rating and a scale ticket and we search within the real number.',
+          'A USDOT number, operating authority for interstate for hire freight, insurance and a DOT medical certificate can still apply without a CDL. The box truck startup guide lists the federal references.',
+        ],
+        links: [{ label: 'How to start a box truck business: registration, insurance and CDL rules', href: '/resources/how-to-start-a-box-truck-business' }],
+      },
+      {
+        id: 'box-truck-detention-accessorials', title: 'Detention, layover and cancelled box truck loads',
+        paragraphs: [
+          'Box truck stops often mean waiting at a dock, a liftgate unload or a receiver who is not ready. Before you approve a load, we ask the broker which free time, detention, layover and truck order not used (TONU) terms apply, and check that they are written on the rate confirmation.',
+          'If a delay happens, send your dispatcher the check in and release times. We help document arrival and departure times and request eligible detention or layover pay under the agreed load terms. Payment depends on those terms and the records, so we cannot promise that a request will be approved.',
+        ],
+        links: [
+          { label: 'Detention, layover and TONU: the records to keep', href: '/resources/detention-layover-tonu-documentation' },
+          { label: 'Verify a freight broker’s identity before sending documents', href: '/resources/verify-freight-broker-identity' },
+        ],
       },
     ],
     faqs: [
@@ -60,6 +113,8 @@ export const EQUIPMENT_SEARCH_ENHANCEMENTS: Record<string, {
       { question: 'Can my box truck accept a load posted for a dry van?', answer: 'Only if the responsible party and carrier confirm that the actual truck meets every shipment requirement. Do not substitute a straight truck merely because the freight seems small enough; loading access, payload, appointments and equipment acceptance still matter.' },
       { question: 'Is liftgate or inside delivery automatically included in a box truck booking?', answer: 'No. Confirm the requested work, equipment capability, unloading responsibility and compensation before approving the load. Tell the dispatcher which delivery tasks your operation accepts.' },
       { question: 'Do you dispatch non CDL box trucks?', answer: `Yes. Many 26 foot box trucks are rated at 26,000 pounds or less, so the driver does not need a CDL. We record the rating from the door label and search loads that fit the truck’s legal payload. The published box truck fee is ${getDispatchRateLabel('box-truck')}.` },
+      { question: 'How many pallets fit in a 26 foot box truck?', answer: 'It depends on the floor you can use and the weight you can carry, so measure your own box. The most common pallet is 48 by 40 inches. With 24 feet of usable floor, 12 pallets fit with the 48 inch side along the wall, or 14 with the 40 inch side along the wall if the box is at least 96 inches wide inside. Payload often limits the load before floor space does.' },
+      { question: 'Is a percentage fee or a flat weekly fee cheaper for a box truck?', answer: `It depends on what the truck grosses. Divide the weekly flat fee by the percentage to find the break even. Against a hypothetical flat plan of $${HYPOTHETICAL_FLAT_WEEKLY_FEE} a week, the ${getDispatchRateLabel('box-truck')} box truck fee costs less in any week with under $${getFlatFeeBreakEven('box-truck').toLocaleString('en-US')} of gross on loads we book, and more above it. Also compare what each fee is charged on and what it includes.` },
       { question: 'What if I can take only dock-to-dock box truck loads?', answer: 'Tell us which docks your truck can serve and whether the driver accepts any unloading work. We check the pickup and delivery facilities with the broker. If either stop requires a liftgate or driver handling outside your agreed scope, you can decline before booking.' },
     ],
     related: [{ label: 'Box truck load search worksheet', href: '/resources/how-to-find-box-truck-loads' }, { label: 'Dedicated dispatcher and 24/7 active carrier support', href: '/services/dedicated-dispatcher' }, { label: 'Regional or OTR dispatch planning', href: '/resources/local-vs-regional-vs-otr-trucking' }],
@@ -84,15 +139,69 @@ export const EQUIPMENT_SEARCH_ENHANCEMENTS: Record<string, {
           { label: 'Document waiting time, detention and unloading expenses', href: '/resources/detention-layover-tonu-documentation' },
         ],
       },
+      {
+        id: '53-foot-dry-van-load-fit', title: '53 foot dry van load fit: pallet positions and weight',
+        paragraphs: [
+          'Use your own trailer’s numbers. Send the interior length, width and height, the door type and opening, the floor condition and the scaled empty weight of the tractor and trailer with fuel and driver.',
+          'Pallet positions are arithmetic on the floor. The most common pallet in US freight is 48 by 40 inches. Loaded two across with the 48 inch side along the wall, 13 rows take 624 inches (52 feet). A trailer with at least that much usable length and 80 inches of clear width holds 26 single stacked positions. Whether freight can be double stacked or turned is for the shipper’s instructions to say.',
+          `Weight is a separate limit. Federal rules generally cap gross weight on the Interstate system at ${FEDERAL_INTERSTATE_GROSS_LIMIT.toLocaleString('en-US')} pounds, with 34,000 pounds on a tandem axle group and 20,000 pounds on a single axle. States can set other limits on their own roads. In a hypothetical case, a tractor and trailer that scale ${dryVanExampleEmptyWeight.toLocaleString('en-US')} pounds empty can carry ${(FEDERAL_INTERSTATE_GROSS_LIMIT - dryVanExampleEmptyWeight).toLocaleString('en-US')} pounds, if the axle weights also work.`,
+        ],
+        table: { caption: 'Load fit checks for a dry van', headers: ['Check', 'What your dispatcher compares'], rows: [
+          ['Trailer length and door', 'Usable interior length and the swing or roll up door opening against the freight'],
+          ['Pallet positions', 'Pallet footprint and count, and whether the freight can be stacked'],
+          ['Weight', 'Shipment weight against the gross limit minus your scaled empty weight, and the axle limits'],
+          ['Freight compatibility', 'Food grade, odor free, dry floor or trailer age requirements'],
+          ['Securement', 'Straps, load bars or dunnage the shipper expects the carrier to supply'],
+        ] },
+      },
+      {
+        id: 'regional-vs-otr-dry-van', title: 'Regional or OTR dry van dispatch: what changes',
+        paragraphs: ['Tell your dispatcher which pattern you run, because the search is different for each. Neither pattern comes with a promised lane or number of loads; the table shows what we plan around.'],
+        table: { caption: 'How a regional and an OTR dry van search differ', headers: ['Planning point', 'Regional dry van', 'OTR dry van'], rows: [
+          ['Search area', 'Loads that start and end inside the region you name', 'Lanes across several regions, planned one leg at a time'],
+          ['Home time', 'Planned around the days you want the truck home', 'Planned around the date and place you want to return to'],
+          ['Reloads', 'Shorter trips, so appointment times decide how many fit in a week', 'The delivery market matters more: check outbound freight before approving the load in'],
+          ['Empty miles', 'Short deadheads repeat often, so add them up over the week', 'One long deadhead out of a weak market can change the whole trip rate'],
+          ['What to tell us', 'Region boundary, daily start and finish limits and home days', 'States or lanes you do not run, time out and return date'],
+        ] },
+        links: [
+          { label: 'Regional truck dispatch service', href: '/services/regional-dispatch' },
+          { label: 'OTR and long haul dispatch service', href: '/services/otr-dispatch' },
+        ],
+      },
+      {
+        id: 'dry-van-dispatch-cost', title: 'How dry van dispatch works and what it costs',
+        paragraphs: [
+          'Send your trailer profile, the ZIP code where you will be empty, your ready time and preferred lanes. We check weight, pallet count, appointment type, compensation and empty miles, then send you the offer to approve. If your authority is new, ask which broker requirements apply before counting on that load.',
+          `On a hypothetical $${dryVanExampleBillingBase.toLocaleString('en-US')} agreed billing base, the ${getDispatchRateLabel('dry-van')} dry van dispatch fee is $${dryVanExampleFee.toLocaleString('en-US')}. The remaining $${(dryVanExampleBillingBase - dryVanExampleFee).toLocaleString('en-US')} is before fuel, maintenance, insurance, driver pay and other operating expenses. Confirm how fuel surcharge and accessorials are treated in your written billing terms.`,
+          `Comparing with a flat weekly plan? Divide the weekly amount by the percentage. A hypothetical plan at $${HYPOTHETICAL_FLAT_WEEKLY_FEE} a week costs the same as our ${getDispatchRateLabel('dry-van')} fee at $${getFlatFeeBreakEven('dry-van').toLocaleString('en-US')} of weekly gross on loads we book. Below that figure the percentage costs less; above it the flat plan does. This is arithmetic for comparison, not a forecast of what a truck will gross.`,
+        ],
+        table: feeExampleTable('dry-van'),
+        links: [
+          { label: 'Dispatch support for new authorities: documents and first loads', href: '/carriers/new-authorities' },
+          { label: 'Truck dispatch fees: percentage and flat weekly pricing compared', href: '/resources/truck-dispatch-fees' },
+          { label: 'Dry van rate per mile: compare two offers on the whole trip', href: '/resources/dry-van-rate-per-mile' },
+        ],
+      },
+      {
+        id: 'dry-van-detention-lumpers', title: 'Detention and lumper fees: settle the terms before booking',
+        paragraphs: [
+          'Dry van delays usually come from live loading, a missed appointment window or a receiver that uses a lumper service to unload. Before you approve a load, we ask the broker for the free time, the detention rate, the lumper arrangement and how a reschedule is handled, and check that they are written on the rate confirmation.',
+          'If the receiver requires a lumper, ask who pays and how the driver receives the payment or reimbursement, then keep the receipt with the load number. We help document arrival and departure times and request eligible detention or layover pay under the agreed load terms. Payment depends on those terms and the records, so we cannot promise that a request will be approved.',
+        ],
+      },
     ],
     faqs: [
       { question: 'How do you find dry van loads for my truck?', answer: 'We search load boards and broker networks using your trailer profile, empty location, available time and preferred lanes, then screen each option before proposing it. You approve every load. Freight availability varies, so no lane or load count is guaranteed.' },
       { question: 'Does a full truckload have to fill all the space in my dry van?', answer: 'No. A shipment can reserve the trailer or require exclusive use without filling it. Check the written terms before considering any additional freight.' },
       { question: 'Can I request live load work and decline trailer drop arrangements?', answer: 'Yes. Tell us which arrangements your operation accepts. We use those preferences in the search, while the availability of suitable freight determines which loads can be proposed.' },
       { question: 'Can a new authority get dry van dispatch?', answer: `Yes. We apply to brokers that accept new authorities and search loads for your 53 foot dry van while your authority builds history. Some brokers set a minimum authority age, so early options can be narrower. The published dry van fee is ${getDispatchRateLabel('dry-van')}.` },
+      { question: 'How many pallets fit in a 53 foot dry van?', answer: 'Twenty six standard 48 by 40 inch pallets fit single stacked when they are loaded two across in 13 rows, which takes 52 feet of usable floor. Measure your own trailer, and check the shipment weight against your scaled empty weight and the axle limits, because weight can limit the load before floor space does.' },
+      { question: 'Do you help with detention and lumper fees on dry van loads?', answer: 'Yes, within the load terms. Before booking we ask the broker for the free time, detention rate and lumper arrangement and check they are on the rate confirmation. After a delay we help document arrival and departure times and request eligible detention or layover pay. Payment depends on the agreed terms and records and is not guaranteed.' },
+      { question: 'Is a percentage fee or a flat weekly fee cheaper for a dry van?', answer: `It depends on what the truck grosses. Divide the weekly flat fee by the percentage to find the break even. Against a hypothetical flat plan of $${HYPOTHETICAL_FLAT_WEEKLY_FEE} a week, the ${getDispatchRateLabel('dry-van')} dry van fee costs less in any week with under $${getFlatFeeBreakEven('dry-van').toLocaleString('en-US')} of gross on loads we book, and more above it. Also compare what each fee is charged on and what it includes.` },
       { question: 'Can I find my own dry van loads while using a dispatcher?', answer: 'Yes. Tell your dispatcher which load you are reviewing before either of you books the truck. Once you commit, send the pickup and delivery appointments and your next estimated availability. Rai Dispatch charges its fee on loads it books for you.' },
     ],
-    related: [{ label: 'Full truckload and partial load booking', href: '/services/load-booking' }, { label: 'Reduce deadhead between loads', href: '/resources/reduce-deadhead-miles' }, { label: 'Fuel surcharge calculation guide', href: '/resources/fuel-surcharge-calculation-for-carriers' }],
+    related: [{ label: 'Full truckload and partial load booking', href: '/services/load-booking' }, { label: 'Reduce deadhead between loads', href: '/resources/reduce-deadhead-miles' }, { label: 'Fuel surcharge calculation guide', href: '/resources/fuel-surcharge-calculation-for-carriers' }, { label: 'How to choose a truck dispatcher', href: '/resources/how-to-choose-a-truck-dispatcher' }, { label: 'How semi truck dispatch works for owner operators', href: '/resources/semi-truck-dispatch-for-owner-operators' }],
   },
   reefer: {
     sections: [

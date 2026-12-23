@@ -82,6 +82,14 @@ const PAGE_REVISIONS: Record<string, string> = {
   ].map(path => [path, '2026-12-17'])),
   // December 18: box truck and dry van pages gained questions and guide links.
   ...Object.fromEntries(['/equipment/box-truck', '/equipment/dry-van', '/resources'].map(path => [path, '2026-12-18'])),
+  // December 23: the box truck and dry van pages gained load fit checks, non CDL and
+  // regional or OTR sections, detention terms and a flat fee comparison; the box truck
+  // title and description were revised. The pricing description now names dry van, and
+  // the dedicated dispatcher page covers dry van. The fee guide carries its own date.
+  // Set this to the day the change is published if that is later, so the dates stay true.
+  ...Object.fromEntries([
+    '/equipment/box-truck', '/equipment/dry-van', '/pricing', '/services/dedicated-dispatcher',
+  ].map(path => [path, '2026-12-23'])),
 };
 export default function sitemap(): MetadataRoute.Sitemap {
   const revisions = { ...PAGE_REVISIONS };

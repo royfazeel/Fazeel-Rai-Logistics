@@ -59,8 +59,12 @@ export const PAGE_SEO_OVERRIDES: Record<string, PageSeoOverride> = {
   "/equipment/box-truck": {
     // November 19: “straight truck dispatch” is this page’s largest visible Search
     // Console query, so the natural variant now appears beside “box truck”.
-    title: `Box Truck & Straight Truck Dispatch: ${getDispatchRateLabel('box-truck')} Fee | Rai Dispatch`,
-    description: `Box truck dispatch for 26-foot and other straight trucks in the lower 48. We check payload, dock and liftgate needs. ${getDispatchRateLabel('box-truck')} of gross on loads we book. Free setup.`,
+    // December 23: US result pages for "box truck dispatch services" are led by titles
+    // that open with that exact phrase, and autocomplete returns "26 ft box truck
+    // dispatch" and non CDL variants. The title now opens with the head term and keeps
+    // "straight trucks"; the H1 below still carries "straight truck dispatch services".
+    title: `Box Truck Dispatch Services: 26 ft & Straight Trucks | ${getDispatchRateLabel('box-truck')}`,
+    description: `Box truck dispatch for 26 ft, non CDL and straight trucks in the lower 48. We check payload, dock and liftgate fit. ${getDispatchRateLabel('box-truck')} of gross on loads we book. Free setup.`,
     h1: `Box truck and straight truck dispatch services: ${getDispatchRateLabel('box-truck')} fee`,
   },
   "/equipment/dry-van": {
@@ -140,7 +144,8 @@ export const PAGE_SEO_OVERRIDES: Record<string, PageSeoOverride> = {
   },
   "/pricing": {
     title: `Truck Dispatch Fees by Equipment: ${DISPATCH_RATE_RANGE} | Rai Dispatch`,
-    description: `Box truck dispatch: ${getDispatchRateLabel('box-truck')} of gross revenue on loads we book. Equipment rates ${DISPATCH_RATE_RANGE}. No setup, fixed weekly/monthly or other Rai Dispatch fees.`,
+    // December 23: dry van, the second priority category, is named beside box truck.
+    description: `Box truck dispatch ${getDispatchRateLabel('box-truck')} and dry van ${getDispatchRateLabel('dry-van')} of gross revenue on loads we book. Equipment rates ${DISPATCH_RATE_RANGE}. No setup, fixed weekly/monthly or other Rai Dispatch fees.`,
     h1: "Truck dispatch fees by equipment",
   },
   "/privacy": {
@@ -245,7 +250,7 @@ export const PAGE_SEO_OVERRIDES: Record<string, PageSeoOverride> = {
   },
   "/resources/truck-dispatch-fees": {
     title: `Truck Dispatch Fees by Equipment (${DISPATCH_RATE_RANGE}) | Rai Dispatch`,
-    description: `Truck dispatch fees by equipment: box trucks ${getDispatchRateLabel('box-truck')}, cargo vans ${getDispatchRateLabel('cargo-van')} and Sprinter vans ${getDispatchRateLabel('sprinter-van')}. No setup, fixed weekly/monthly or other Rai Dispatch fees.`,
+    description: `Truck dispatch fees by equipment: box trucks ${getDispatchRateLabel('box-truck')}, dry vans ${getDispatchRateLabel('dry-van')}, cargo vans ${getDispatchRateLabel('cargo-van')} and Sprinter vans ${getDispatchRateLabel('sprinter-van')}. No setup, fixed weekly/monthly or other Rai Dispatch fees.`,
     h1: "Truck dispatch fees by equipment",
   },
   "/resources/truck-dispatch-service-agreement-checklist": {

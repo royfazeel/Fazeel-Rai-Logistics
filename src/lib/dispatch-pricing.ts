@@ -80,6 +80,16 @@ export function getEquipmentFeeStatement(equipment: string): string {
   return `${opening} Confirm the billing base and service scope in writing before onboarding.`;
 }
 
+// A flat weekly plan is not a Rai Dispatch price. This hypothetical amount exists only so
+// carriers can see how to compare a percentage fee with flat weekly pricing; change the
+// amount here and every worked comparison on the site follows.
+export const HYPOTHETICAL_FLAT_WEEKLY_FEE = 300;
+
+/** Weekly gross on loads we book at which the hypothetical flat plan and the percentage fee cost the same. */
+export function getFlatFeeBreakEven(equipment: DispatchEquipment): number {
+  return Math.round(HYPOTHETICAL_FLAT_WEEKLY_FEE * 100 / DISPATCH_RATES[equipment]);
+}
+
 export function getEquipmentOfferDescription(equipment: string): string {
   if (!isDispatchEquipment(equipment)) return OTHER_EQUIPMENT_NOTICE;
   const opening = `${getDispatchRateLabel(equipment)} of gross revenue on loads Rai Dispatch books for ${equipmentNouns[equipment]}.`;
