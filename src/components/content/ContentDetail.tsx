@@ -55,6 +55,10 @@ export function ContentCTA({ contactHref = '/contact' }: { contactHref?: string 
   );
 }
 
+// December 23: the two priority hire pages name the next step and say it is free.
+// Other equipment pages keep the earlier label until this wording has been measured.
+const FREE_REVIEW_CTA_SLUGS = ['box-truck', 'dry-van'];
+
 function EquipmentHero({ content, feeLabel, path, heading, contactHref }: { content: DispatchContent; feeLabel: string; path: string; heading: string; contactHref: string }) {
   const feeStatement = getEquipmentFeeStatement(content.slug);
   return (
@@ -83,7 +87,7 @@ function EquipmentHero({ content, feeLabel, path, heading, contactHref }: { cont
               {content.highlights.map((highlight) => <li key={highlight} className="flex items-start gap-2"><Check size={17} className="mt-0.5 shrink-0 text-primary-600" aria-hidden="true" />{highlight}</li>)}
             </ul>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Link href={contactHref} className="btn-primary">Discuss your equipment <ArrowRight size={18} aria-hidden="true" /></Link>
+              <Link href={contactHref} className="btn-primary">{FREE_REVIEW_CTA_SLUGS.includes(content.slug) ? 'Request a free dispatch review' : 'Discuss your equipment'} <ArrowRight size={18} aria-hidden="true" /></Link>
               <Link href="/pricing" className="inline-flex items-center justify-center gap-2 px-3 py-3 text-sm font-semibold text-navy-800 underline underline-offset-4 hover:text-primary-700">View pricing details</Link>
             </div>
             <p className="mt-4 max-w-xl text-xs leading-5 text-navy-600">{content.intro !== feeStatement && `${feeStatement} `}{DISPATCH_FEE_EFFECTIVE_SENTENCE} {NO_FORCED_DISPATCH_SENTENCE} {CARRIER_AUTHORITY_SENTENCE} Carrier operating expenses are separate from our dispatch fee.</p>
