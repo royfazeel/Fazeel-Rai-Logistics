@@ -60,7 +60,7 @@ export function Pricing() {
               index="07"
               eyebrow="Transparent pricing"
               title={[pricingCopy.title, { accent: "Dispatcher included." }]}
-              lead={`Keep your dispatch costs clear from the first conversation. Other equipment is ${pricingCopy.range}. ${pricingCopy.reduction} Confirm your percentage, included services, and billing terms in writing before the first load.`}
+              lead={`We charge a percentage of gross revenue on loads we book. Rates range from ${pricingCopy.range} by equipment. ${pricingCopy.effective}`}
             />
 
             <Reveal delay={0.05} className="mt-10">
@@ -273,9 +273,14 @@ export function Pricing() {
         </Reveal>
 
         <Reveal className="mt-8 grid gap-5 text-xs leading-relaxed text-white/60 md:grid-cols-2 md:gap-10">
-          {/* The site's own fee policy and schedule history, word for word */}
           <p>{pricingCopy.policy}</p>
-          <p>{pricingCopy.history}</p>
+          <p>
+            Your agreement sets invoice timing and how fuel surcharges, detention, layover,
+            reimbursements and cancelled loads affect the fee.{" "}
+            <a href="/pricing#billing" className="text-white underline underline-offset-4">
+              Check billing and TONU terms
+            </a>
+          </p>
         </Reveal>
       </div>
     </section>

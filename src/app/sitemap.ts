@@ -90,6 +90,10 @@ const PAGE_REVISIONS: Record<string, string> = {
   ...Object.fromEntries([
     '/equipment/box-truck', '/equipment/dry-van', '/pricing', '/services/dedicated-dispatcher',
   ].map(path => [path, '2026-12-23'])),
+  // Carrier verification, broker checks, agreement-specific billing and review profiles.
+  ...Object.fromEntries([
+    '', '/about', '/what-to-expect', '/pricing', '/faq', '/equipment/box-truck', '/equipment/dry-van',
+  ].map(path => [path, '2026-12-25'])),
 };
 export default function sitemap(): MetadataRoute.Sitemap {
   const revisions = { ...PAGE_REVISIONS };
