@@ -2,12 +2,13 @@
 
 import Link from 'next/link';
 import { ArrowRight, CheckCircle, Phone } from 'lucide-react';
+import { carrierQuestions } from '@/lib/carrier-terms';
 import FAQAccordion from '@/components/FAQAccordion';
 import PricingTable from '@/components/PricingTable';
 import FeeCalculator from '@/components/FeeCalculator';
 import StaticPhoto from '@/components/StaticPhoto';
 import { BUSINESS, EQUIPMENT_TYPES, MEDIA } from '@/lib/constants';
-import { DISPATCH_FEES_ANSWER, DISPATCH_FEE_EFFECTIVE_DATE, DISPATCH_FEE_EFFECTIVE_LABEL, DISPATCH_FEE_POLICY, getDispatchRate, getDispatchRateLabel, getEquipmentFeeStatement, OTHER_EQUIPMENT_NOTICE, VAN_CATEGORY_NOTICE } from '@/lib/dispatch-pricing';
+import { DISPATCH_FEES_ANSWER, DISPATCH_FEE_EFFECTIVE_DATE, DISPATCH_FEE_EFFECTIVE_LABEL, DISPATCH_FEE_HISTORY_SENTENCE, DISPATCH_FEE_POLICY, getDispatchRate, getDispatchRateLabel, getEquipmentFeeStatement, OTHER_EQUIPMENT_NOTICE, VAN_CATEGORY_NOTICE } from '@/lib/dispatch-pricing';
 import { track } from '@/lib/track';
 
 const exampleBaseCents = 200_000;
@@ -24,6 +25,9 @@ const pricingFaqs = [
   { id: 3, question: 'What is the rate for a truck type not listed?', answer: OTHER_EQUIPMENT_NOTICE },
   { id: 4, question: 'Do you offer a fixed weekly or monthly plan?', answer: `No. ${DISPATCH_FEE_POLICY}` },
   { id: 5, question: 'Do I pay on loads I book myself?', answer: 'The advertised percentage applies to loads we book for you. Confirm how self booked freight, cancelled loads, detention, layover, and other accessorial payments are treated in your signed agreement.' },
+  { id: 8, ...carrierQuestions.billing },
+  { id: 9, ...carrierQuestions.cancellations },
+  { id: 10, question: 'Why might an older listing show a different fee?', answer: DISPATCH_FEE_HISTORY_SENTENCE },
   { id: 6, question: 'Does a dispatch fee guarantee profit or a certain number of loads?', answer: 'No. Freight rates, available loads, operating costs, and your weekly revenue vary. You decide which loads to accept and remain responsible for evaluating the costs of your trucking operation.' },
   { id: 7, question: 'Is a dedicated truck dispatcher included?', answer: 'Yes. Every truck type includes a dedicated truck dispatcher at its published percentage, with no separate charge. Your dispatcher handles the agreed load search, rate negotiation, booking coordination and broker communication. Active carriers receive 24/7 live dispatch support. Confirm your assigned contact, team coverage and escalation process during onboarding.' },
 ];
@@ -42,7 +46,7 @@ export default function PricingPageClient() {
           <h3 id="box-truck-pricing-heading" className="text-2xl text-navy-950"><Link href="/equipment/box-truck" className="underline decoration-primary-300 underline-offset-4 hover:text-primary-700">Box truck dispatch</Link>: {getDispatchRateLabel('box-truck')} fee</h3>
           <p className="mt-3 max-w-3xl leading-7 text-surface-700">{getEquipmentFeeStatement('box-truck')}</p>
           <p className="mt-2 max-w-3xl text-sm leading-7 text-surface-700">{DISPATCH_FEE_POLICY}</p>
-          <p className="mt-2 max-w-3xl text-sm leading-7 text-surface-700">Last reviewed <time dateTime={DISPATCH_FEE_EFFECTIVE_DATE}>{DISPATCH_FEE_EFFECTIVE_LABEL}</time>.</p>
+          <p className="mt-2 max-w-3xl text-sm leading-7 text-surface-700">Current rates effective <time dateTime={DISPATCH_FEE_EFFECTIVE_DATE}>{DISPATCH_FEE_EFFECTIVE_LABEL}</time>.</p>
         </div>
         <PricingTable />
       </div>
@@ -65,7 +69,19 @@ export default function PricingPageClient() {
           <p className="text-surface-700 mb-5">These are fee calculations, not load offers or earnings forecasts.</p>
           <Link href="/resources/truck-dispatch-fees" className="inline-flex items-center gap-2 text-primary-700 font-semibold py-2">Read the dispatch fee guide<ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>
         </div>
-        <div className="card min-w-0 p-7"><h3 className="font-display text-3xl font-bold text-navy-950 mb-5">Confirm these details in writing.</h3><ul className="space-y-4">{['Your equipment percentage and what revenue it applies to.', 'Your dedicated dispatcher, included services and operating lanes.', 'Invoice timing and payment arrangements.', 'How accessorial payments and cancelled loads are treated.', 'Notice requirements and any outstanding balances.'].map(item => <li key={item} className="flex gap-3 text-surface-700"><CheckCircle className="w-5 h-5 shrink-0 text-primary-600 mt-0.5" aria-hidden="true" />{item}</li>)}</ul></div>
+        <div id="billing" className="card min-w-0 scroll-mt-28 p-7">
+          <h3 className="font-display text-3xl font-bold text-navy-950 mb-5">Before you sign</h3>
+          <ul className="space-y-4">
+            {[
+              'Confirm your equipment rate, dispatcher, lanes and services in writing.',
+              'Check what triggers an invoice, how often we bill and when payment is due. These terms vary by agreement.',
+              'Ask which fuel surcharges, detention, layover and reimbursements count toward the fee.',
+              'Check both cancellation cases in your agreement. What happens if the broker pays nothing? What if the broker pays truck order not used (TONU)?',
+              'Review the notice period and how to settle any outstanding balance.',
+            ].map(item => <li key={item} className="flex gap-3 text-surface-700"><CheckCircle className="w-5 h-5 shrink-0 text-primary-600 mt-0.5" aria-hidden="true" />{item}</li>)}
+          </ul>
+          <Link href="/what-to-expect" className="mt-5 inline-flex items-center gap-2 font-semibold text-primary-700 underline underline-offset-4">Broker checks and carrier review profiles<ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>
+        </div>
       </div>
     </section>
     <section className="section-padding bg-white"><div className="container-custom"><p className="eyebrow">Pricing questions</p><h2 className="section-heading mb-10">Dispatch costs, explained.</h2><FAQAccordion faqs={pricingFaqs} columns={2} /></div></section>

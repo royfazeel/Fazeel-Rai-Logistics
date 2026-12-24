@@ -354,8 +354,8 @@ export const PAGE_SEO_OVERRIDES: Record<string, PageSeoOverride> = {
     h1: "Truck load profit and break even calculator",
   },
   "/what-to-expect": {
-    title: "What to Expect from Rai Dispatch | Carrier Commitments",
-    description: "Our commitments to carriers: you approve every load, review published fees and work with a dedicated dispatcher. Understand the service before onboarding.",
+    title: "Rai Dispatch | Broker Checks, Billing & Review Profiles",
+    description: "See how Rai Dispatch finds freight on DAT and Truckstop, checks broker credit and handles billing. Find our US carrier profiles on Trustpilot and Brownbook.",
     h1: "What to expect from Rai Dispatch",
   },
 };

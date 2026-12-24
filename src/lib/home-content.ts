@@ -16,9 +16,7 @@ import {
 import {
   CARRIER_AUTHORITY_SENTENCE,
   DISPATCH_FEE_EFFECTIVE_SENTENCE,
-  DISPATCH_FEE_HISTORY_SENTENCE,
   DISPATCH_FEE_POLICY,
-  DISPATCH_FEE_REDUCTION_SENTENCE,
   DISPATCH_RATE_RANGE,
   DISPATCH_RATES,
   NO_FORCED_DISPATCH_SENTENCE,
@@ -386,7 +384,7 @@ export const footerColumns = [
       { label: "About Us", href: "/about" },
       { label: "Pricing", href: "/pricing" },
       { label: "Carrier Support", href: "/carriers" },
-      { label: "What to expect", href: "/what-to-expect" },
+      { label: "Carrier terms and reviews", href: "/what-to-expect" },
       { label: "Service Areas", href: "/service-areas" },
       { label: "FAQ", href: "/faq" },
       { label: "Contact", href: "/contact" },
@@ -404,9 +402,8 @@ export const socials = BUSINESS.socialProfiles.map((profile) => ({
 export const pricingCopy = {
   title: `${DISPATCH_RATES["box-truck"]}% for box trucks. ${DISPATCH_RATES["dry-van"]}% for dry vans.`,
   range: DISPATCH_RATE_RANGE,
-  reduction: DISPATCH_FEE_REDUCTION_SENTENCE,
   policy: `${DISPATCH_FEE_POLICY} ${NO_FORCED_DISPATCH_SENTENCE} ${CARRIER_AUTHORITY_SENTENCE}`,
-  history: `${DISPATCH_FEE_EFFECTIVE_SENTENCE} ${DISPATCH_FEE_HISTORY_SENTENCE}`,
+  effective: DISPATCH_FEE_EFFECTIVE_SENTENCE,
 };
 
 export const usd = (n: number) =>

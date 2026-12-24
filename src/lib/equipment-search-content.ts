@@ -1,3 +1,4 @@
+import { carrierQuestions } from './carrier-terms';
 import type { ContentLink, ContentSection } from './dispatch-content';
 import { HYPOTHETICAL_FLAT_WEEKLY_FEE, getDispatchRate, getDispatchRateLabel, getEquipmentFeeStatement, getFlatFeeBreakEven } from './dispatch-pricing';
 import type { DispatchEquipment } from './dispatch-pricing';
@@ -62,7 +63,7 @@ export const EQUIPMENT_SEARCH_ENHANCEMENTS: Record<string, {
         id: '26-foot-booking-scenario', title: 'How box truck dispatch works and what it costs',
         paragraphs: ['Send your truck specifications, the ZIP code where you will be empty, your ready time and preferred lanes. We check freight dimensions, delivery work, appointments, compensation and empty miles, then send you the offer to approve. If your authority is new, ask which broker requirements apply before counting on that load.', `On a hypothetical $${boxTruckExampleBillingBase.toLocaleString('en-US')} agreed billing base, the ${getDispatchRateLabel('box-truck')} box truck dispatch fee is $${boxTruckExampleFee.toLocaleString('en-US')}. The remaining $${boxTruckExampleRemainder.toLocaleString('en-US')} is before fuel, maintenance, insurance, driver pay and other operating expenses. Confirm how fuel surcharge and accessorials are treated in your written billing terms.`, `Comparing with a flat weekly plan? Divide the weekly amount by the percentage. A hypothetical plan at $${HYPOTHETICAL_FLAT_WEEKLY_FEE} a week costs the same as our ${getDispatchRateLabel('box-truck')} fee at $${getFlatFeeBreakEven('box-truck').toLocaleString('en-US')} of weekly gross on loads we book. Below that figure the percentage costs less; above it the flat plan does. This is arithmetic for comparison, not a forecast of what a truck will gross.`],
         table: feeExampleTable('box-truck'),
-        links: [{ label: 'Check broker requirements for a new carrier authority', href: '/resources/new-authority-broker-approval' }, { label: 'Truck dispatch fees: percentage and flat weekly pricing compared', href: '/resources/truck-dispatch-fees' }],
+        links: [{ label: 'Check broker requirements for a new carrier authority', href: '/resources/new-authority-broker-approval' }, { label: 'Check our broker screening and carrier review profiles', href: '/what-to-expect' }, { label: 'Truck dispatch fees: percentage and flat weekly pricing compared', href: '/resources/truck-dispatch-fees' }],
       },
       {
         id: 'box-truck-load-fit', title: 'Box truck load fit: nine checks before you approve a load',
@@ -108,7 +109,10 @@ export const EQUIPMENT_SEARCH_ENHANCEMENTS: Record<string, {
     faqs: [
       { question: 'Does Rai Dispatch specialize in box truck dispatch?', answer: `Yes. Rai Dispatch specializes in box truck dispatch for owner operators and small fleets, including 26 foot and other straight truck configurations. The published fee is ${getDispatchRateLabel('box-truck')}, with a dedicated dispatcher and free setup. Equipment fit, lanes and service scope are reviewed before starting.` },
       { question: 'Does Rai Dispatch offer 24/7 box truck dispatch support?', answer: `Yes. Rai Dispatch provides ${ACTIVE_CARRIER_SUPPORT}, including box truck owner operators and fleets. Your assigned dispatcher works with team backup coverage, and you receive the active load contact and escalation process during onboarding. New carrier setup desk hours are ${SETUP_DESK_HOURS}. Support availability does not guarantee loads, routes or revenue.` },
-      { question: 'How do you find box truck loads for my truck?', answer: 'We search load boards and broker networks using your actual box dimensions, payload, liftgate and delivery capabilities, empty location and preferred area, then check each option before proposing it. You approve every load. Freight availability varies, so no route or load count is guaranteed.' },
+      { question: 'How do you find box truck loads for my truck?', answer: 'We search DAT, Truckstop and broker networks using your actual box dimensions, payload, liftgate and delivery capabilities, empty location and preferred area, then check each option before proposing it. You approve every load. Freight availability varies, so no route or load count is guaranteed.' },
+      carrierQuestions.brokers,
+      carrierQuestions.billing,
+      carrierQuestions.cancellations,
       { question: 'Is straight truck dispatch the same as box truck dispatch?', answer: `In freight listings the two terms usually describe the same equipment: a truck with an enclosed cargo box on the same chassis as the cab. “Straight truck” is the broader term, so tell us the body type, dimensions and payload. Rai Dispatch reviews enclosed straight trucks under the box truck category at the published ${getDispatchRateLabel('box-truck')} fee.` },
       { question: 'Can my box truck accept a load posted for a dry van?', answer: 'Only if the responsible party and carrier confirm that the actual truck meets every shipment requirement. Do not substitute a straight truck merely because the freight seems small enough; loading access, payload, appointments and equipment acceptance still matter.' },
       { question: 'Is liftgate or inside delivery automatically included in a box truck booking?', answer: 'No. Confirm the requested work, equipment capability, unloading responsibility and compensation before approving the load. Tell the dispatcher which delivery tasks your operation accepts.' },
@@ -179,6 +183,7 @@ export const EQUIPMENT_SEARCH_ENHANCEMENTS: Record<string, {
         table: feeExampleTable('dry-van'),
         links: [
           { label: 'Dispatch support for new authorities: documents and first loads', href: '/carriers/new-authorities' },
+          { label: 'Check our broker screening and carrier review profiles', href: '/what-to-expect' },
           { label: 'Truck dispatch fees: percentage and flat weekly pricing compared', href: '/resources/truck-dispatch-fees' },
           { label: 'Dry van rate per mile: compare two offers on the whole trip', href: '/resources/dry-van-rate-per-mile' },
         ],
@@ -192,7 +197,10 @@ export const EQUIPMENT_SEARCH_ENHANCEMENTS: Record<string, {
       },
     ],
     faqs: [
-      { question: 'How do you find dry van loads for my truck?', answer: 'We search load boards and broker networks using your trailer profile, empty location, available time and preferred lanes, then screen each option before proposing it. You approve every load. Freight availability varies, so no lane or load count is guaranteed.' },
+      { question: 'How do you find dry van loads for my truck?', answer: 'We search DAT, Truckstop and broker networks using your trailer profile, empty location, available time and preferred lanes, then screen each option before proposing it. You approve every load. Freight availability varies, so no lane or load count is guaranteed.' },
+      carrierQuestions.brokers,
+      carrierQuestions.billing,
+      carrierQuestions.cancellations,
       { question: 'Does a full truckload have to fill all the space in my dry van?', answer: 'No. A shipment can reserve the trailer or require exclusive use without filling it. Check the written terms before considering any additional freight.' },
       { question: 'Can I request live load work and decline trailer drop arrangements?', answer: 'Yes. Tell us which arrangements your operation accepts. We use those preferences in the search, while the availability of suitable freight determines which loads can be proposed.' },
       { question: 'Can a new authority get dry van dispatch?', answer: `Yes. We apply to brokers that accept new authorities and search loads for your 53 foot dry van while your authority builds history. Some brokers set a minimum authority age, so early options can be narrower. The published dry van fee is ${getDispatchRateLabel('dry-van')}.` },

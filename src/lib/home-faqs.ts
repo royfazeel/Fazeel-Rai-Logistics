@@ -29,6 +29,10 @@ export const HOME_FAQS: readonly FaqAnswer[] = [
   fromEquipmentPage('box-truck', 'Do you dispatch non CDL box trucks?'),
   fromEquipmentPage('dry-van', 'Do you dispatch 53 foot dry vans?'),
   fromEquipmentPage('dry-van', 'Can a new authority get dry van dispatch?'),
+  fromSiteFaq(7), // Load boards
+  fromSiteFaq(18), // Broker checks
+  fromSiteFaq(19), // Invoice terms
+  fromSiteFaq(20), // Cancellations and TONU
   fromSiteFaq(9),
   fromSiteFaq(5),
   fromSiteFaq(4),
