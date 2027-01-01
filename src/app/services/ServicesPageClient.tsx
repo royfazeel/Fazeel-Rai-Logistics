@@ -214,10 +214,7 @@ export default function ServicesPageClient() {
               const Icon = iconComponents[service.icon] || Package;
               return (
                 <ScrollReveal key={service.id} delay={idx * 0.07}>
-                  <Link
-                    href={`/services/${service.id}`}
-                    className="group card flex flex-col p-6 h-full hover:border-primary-300"
-                  >
+                  <div className="group card relative flex flex-col p-6 h-full hover:border-primary-300">
                     <div className="w-12 h-12 bg-primary-50 border border-primary-100 rounded-md flex items-center justify-center mb-5 group-hover:bg-primary-600 transition-colors">
                       <Icon
                         className="w-6 h-6 text-primary-600 group-hover:text-white transition-colors"
@@ -225,16 +222,16 @@ export default function ServicesPageClient() {
                       />
                     </div>
                     <h3 className="font-display text-2xl font-bold text-navy-950 mb-2">
-                      {service.title}
+                      <Link href={`/services/${service.id}`} className="card-link">{service.title}</Link>
                     </h3>
                     <p className="text-surface-700 leading-relaxed mb-5">
                       {service.description}
                     </p>
-                    <span className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-primary-600">
+                    <span aria-hidden="true" className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-primary-600">
                       Explore this service
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      <ArrowRight className="w-4 h-4" />
                     </span>
-                  </Link>
+                  </div>
                 </ScrollReveal>
               );
             })}
@@ -257,11 +254,11 @@ export default function ServicesPageClient() {
               { slug: 'expedited-dispatch', title: 'Expedited freight dispatch', description: 'Coordinate time sensitive freight around actual equipment, pickup readiness and achievable appointments.' },
               { slug: 'backhaul-dispatch', title: 'Backhaul and reload dispatch', description: 'Review return load options, destination freight and empty miles before committing to the next trip.' },
             ].map(plan => (
-              <Link key={plan.slug} href={`/services/${plan.slug}`} className="rounded-lg border border-navy-600 bg-navy-900 p-7 hover:border-primary-400">
-                <h3 className="font-display text-2xl font-bold">{plan.title}</h3>
+              <div key={plan.slug} className="relative rounded-lg border border-navy-600 bg-navy-900 p-7 hover:border-primary-400">
+                <h3 className="font-display text-2xl font-bold"><Link href={`/services/${plan.slug}`} className="card-link">{plan.title}</Link></h3>
                 <p className="mt-4 leading-7 text-navy-200">{plan.description}</p>
-                <span className="mt-6 inline-flex items-center gap-2 font-semibold">Explore this plan <ArrowRight size={18} aria-hidden="true" /></span>
-              </Link>
+                <span aria-hidden="true" className="mt-6 inline-flex items-center gap-2 font-semibold">Explore this plan <ArrowRight size={18} /></span>
+              </div>
             ))}
           </div>
         </div>

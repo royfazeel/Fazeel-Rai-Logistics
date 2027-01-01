@@ -94,6 +94,9 @@ const PAGE_REVISIONS: Record<string, string> = {
   ...Object.fromEntries([
     '', '/about', '/what-to-expect', '/pricing', '/faq', '/equipment/box-truck', '/equipment/dry-van',
   ].map(path => [path, '2026-12-25'])),
+  // January 1, 2027: the home page title now opens with the brand name and its
+  // description was rewritten. Set this to the publishing day if that is later.
+  '': '2027-01-01',
 };
 export default function sitemap(): MetadataRoute.Sitemap {
   const revisions = { ...PAGE_REVISIONS };

@@ -59,7 +59,7 @@ export default async function LoadProfitCalculatorPage({ searchParams }: { searc
           { href: '/resources/evaluate-freight-rate-per-mile', title: 'Evaluate a freight rate', text: 'Compare the whole trip, the delivery appointment and the next realistic pickup before accepting.' },
           { href: '/resources/reduce-deadhead-miles', title: 'Review empty miles', text: 'Plan pickup distance and reload options without treating an unbooked backhaul as confirmed revenue.' },
           { href: '/pricing', title: 'Confirm the dispatch fee', text: 'Check the published equipment rate and agree the billing base and service scope before starting.' },
-        ].map(item => <Link prefetch={false} href={item.href} key={item.href} className="rounded-lg border border-surface-300 p-7 hover:border-primary-500"><h3 className="text-2xl">{item.title}</h3><p className="mt-4 leading-7 text-navy-700">{item.text}</p><span className="mt-5 inline-flex items-center gap-2 font-semibold text-primary-700">Read the details <ArrowRight size={18} aria-hidden="true" /></span></Link>)}
+        ].map(item => <div key={item.href} className="relative rounded-lg border border-surface-300 p-7 hover:border-primary-500"><h3 className="text-2xl"><Link prefetch={false} href={item.href} className="card-link">{item.title}</Link></h3><p className="mt-4 leading-7 text-navy-700">{item.text}</p><span aria-hidden="true" className="mt-5 inline-flex items-center gap-2 font-semibold text-primary-700">Read the details <ArrowRight size={18} /></span></div>)}
       </div>
     </section>
     <ContentCTA />
