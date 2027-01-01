@@ -58,6 +58,31 @@ const dumpExampleTons = dumpExamplePayload / 2_000;
 const dumpExampleTonRate = 9;
 const dumpExampleDayGross = 1_000;
 const dumpExampleDayFee = dumpExampleDayGross * getDispatchRate('dump-truck') / 100;
+// Step deck height and weight checks. The deck heights, freight height and empty weight are
+// made up for the arithmetic; the height limit is the low end of the range most states use.
+const FEDERAL_WIDTH_LIMIT_INCHES = 102;
+const stepDeckExampleHeightLimit = 13 * 12 + 6;
+const stepDeckExampleFlatbedDeckHeight = 60;
+const stepDeckExampleLowerDeckHeight = 40;
+const stepDeckExampleFreightHeight = 118;
+const stepDeckExampleDunnage = 4;
+const stepDeckExampleOnFlatbed = stepDeckExampleFlatbedDeckHeight + stepDeckExampleFreightHeight;
+const stepDeckExampleOnLowerDeck = stepDeckExampleLowerDeckHeight + stepDeckExampleFreightHeight;
+const stepDeckExampleOnDunnage = stepDeckExampleOnLowerDeck + stepDeckExampleDunnage;
+const stepDeckExampleRoomAboveLowerDeck = stepDeckExampleHeightLimit - stepDeckExampleLowerDeckHeight;
+const stepDeckExampleEmptyWeight = 32_000;
+const stepDeckExamplePayload = FEDERAL_INTERSTATE_GROSS_LIMIT - stepDeckExampleEmptyWeight;
+const feetAndInches = (inches: number) => {
+  const feet = Math.floor(inches / 12);
+  const rest = inches % 12;
+  return rest ? `${feet} feet ${rest} inches` : `${feet} feet`;
+};
+/** "Over by 16 inches", "Under by 4 inches" or "No margin left" against the example height limit. */
+const againstHeightLimit = (loadedHeight: number) => {
+  const difference = loadedHeight - stepDeckExampleHeightLimit;
+  if (difference > 0) return `Over by ${difference} inches`;
+  return difference < 0 ? `Under by ${-difference} inches` : 'No margin left';
+};
 
 /** The same comparison the box truck and dry van pages make, for any equipment type. */
 function flatFeeComparison(equipment: DispatchEquipment, vehicle: string) {
@@ -104,6 +129,9 @@ function feeExampleTable(equipment: DispatchEquipment): NonNullable<ContentSecti
 // https://www.fmcsa.dot.gov/registration/do-i-need-usdot-number
 //   (USDOT number for interstate commerce at 10,001 lb rating or more; some states also
 //   require one for commercial vehicles that stay in state)
+// https://ops.fhwa.dot.gov/Freight/publications/size_regs_final_rpt/index.htm
+//   (no federal height requirement: states set height limits, most between 13 feet 6 inches
+//   and 14 feet, with lower clearances on particular roads; 102 inch width on the National Network)
 // The licence and registration wording on the van, hotshot and dump truck pages repeats the
 // wording already used in the load guides (keyword-guides.ts), which carry these references.
 // Examples below are dispatch review scenarios, not equipment specifications.
@@ -329,7 +357,61 @@ export const EQUIPMENT_SEARCH_ENHANCEMENTS: Record<string, {
     related: [{ label: 'Power only trailer handoff checklist', href: '/resources/power-only-trailer-interchange-checklist' }, { label: 'Backhaul and reload dispatch', href: '/services/backhaul-dispatch' }],
   },
   'step-deck': {
+    leadSections: [
+      {
+        id: 'how-step-deck-dispatch-works', title: 'How step deck dispatch works, step by step',
+        paragraphs: ['Step deck dispatch starts with the trailer, because two deck lengths and two deck heights decide which freight can be proposed at all. Each load we book then follows the same steps, and you approve it before anything is confirmed.'],
+        table: { caption: 'Step deck dispatch from trailer profile to delivery', headers: ['Step', 'What happens'], rows: [
+          ['1. Trailer profile', 'You send the upper and lower deck lengths and heights, the scaled empty weight, any ramps or load levelers, and the chains, straps and tarps you carry.'],
+          ['2. Scope and lanes', 'You tell us the commodities you accept, the states you run and whether you take permit loads. We confirm whether we can support the operation before you sign an agreement.'],
+          ['3. Search and screening', 'We look for step deck and drop deck freight and ask for the dimensions and weight of each piece, how it loads, and the tarp and securement requirements.'],
+          ['4. Your decision', 'You see the rate, every stop, known empty miles and requirements, then accept or decline. The carrier and driver decide how the load is secured.'],
+          ['5. Booking and follow up', 'We confirm the rate confirmation, keep the broker updated through delivery and help with the paperwork for your invoice.'],
+        ] },
+        links: [{ label: 'How to find flatbed and step deck loads', href: '/resources/how-to-find-flatbed-loads' }],
+      },
+    ],
     sections: [
+      {
+        id: 'step-deck-loaded-height', title: 'Will it clear? Add the deck height to the freight height',
+        paragraphs: [
+          'The reason to send a step deck is height. The lower deck sits closer to the ground than a flatbed deck, so the same machine rides lower. Whether that is enough is a sum: the deck height, plus any dunnage under the freight, plus the freight height, compared with the height limit in every state on the route and the clearances along it.',
+          `Height limits are set by the states, not by a federal rule. Most fall between 13 feet 6 inches and 14 feet, and particular roads have lower clearances. The example below uses ${feetAndInches(stepDeckExampleHeightLimit)}, the low end of that range, in place of a real route limit.`,
+          `Take a made up machine ${stepDeckExampleFreightHeight} inches tall (${feetAndInches(stepDeckExampleFreightHeight)}). On a hypothetical flatbed deck ${stepDeckExampleFlatbedDeckHeight} inches off the ground, the load stands ${stepDeckExampleOnFlatbed} inches, or ${feetAndInches(stepDeckExampleOnFlatbed)}. That is over the limit by ${stepDeckExampleOnFlatbed - stepDeckExampleHeightLimit} inches. On a hypothetical lower deck ${stepDeckExampleLowerDeckHeight} inches off the ground, it stands ${stepDeckExampleOnLowerDeck} inches, or ${feetAndInches(stepDeckExampleOnLowerDeck)}, which is under by ${stepDeckExampleHeightLimit - stepDeckExampleOnLowerDeck} inches.`,
+          `That margin is small: ${countWord(stepDeckExampleDunnage)} inches of dunnage under the machine would use all of it (${stepDeckExampleLowerDeckHeight} + ${stepDeckExampleDunnage} + ${stepDeckExampleFreightHeight} = ${stepDeckExampleOnDunnage} inches). So ask for the height of the freight as it will ride, measure your own decks, and measure the loaded height before leaving the shipper. These deck heights are invented for the arithmetic. They are not trailer specifications.`,
+          `The lower deck only helps a piece that fits on it. On this made up trailer, a limit of ${feetAndInches(stepDeckExampleHeightLimit)} leaves ${stepDeckExampleRoomAboveLowerDeck} inches (${feetAndInches(stepDeckExampleRoomAboveLowerDeck)}) above the lower deck for freight and dunnage, and only along the length of that deck. A piece that has to sit on the upper deck gains nothing.`,
+        ],
+        table: { caption: `The same hypothetical machine on two decks, against a limit of ${feetAndInches(stepDeckExampleHeightLimit)}`, headers: ['Where the machine sits', 'Loaded height', 'Result'], rows: [
+          ['Flatbed deck', `${stepDeckExampleFlatbedDeckHeight} + ${stepDeckExampleFreightHeight} = ${stepDeckExampleOnFlatbed} inches (${feetAndInches(stepDeckExampleOnFlatbed)})`, againstHeightLimit(stepDeckExampleOnFlatbed)],
+          ['Step deck, lower deck', `${stepDeckExampleLowerDeckHeight} + ${stepDeckExampleFreightHeight} = ${stepDeckExampleOnLowerDeck} inches (${feetAndInches(stepDeckExampleOnLowerDeck)})`, againstHeightLimit(stepDeckExampleOnLowerDeck)],
+          [`Lower deck with ${stepDeckExampleDunnage} inches of dunnage`, `${stepDeckExampleLowerDeckHeight} + ${stepDeckExampleDunnage} + ${stepDeckExampleFreightHeight} = ${stepDeckExampleOnDunnage} inches (${feetAndInches(stepDeckExampleOnDunnage)})`, againstHeightLimit(stepDeckExampleOnDunnage)],
+        ] },
+        links: [{ label: 'How to find flatbed and step deck loads: height, width and permit questions', href: '/resources/how-to-find-flatbed-loads' }],
+      },
+      {
+        id: 'step-deck-width-and-weight', title: 'Width and weight: the other two checks before a load is called legal',
+        paragraphs: [
+          `Height is one of three checks. The federal width limit on the National Network is ${FEDERAL_WIDTH_LIMIT_INCHES} inches (8.5 feet), so ask for the widest point of the freight, not the width of its base. Wider freight needs oversize permits and may need escorts.`,
+          `For weight, start with the gross figure. Federal rules generally cap weight on the Interstate system at ${pounds(FEDERAL_INTERSTATE_GROSS_LIMIT)} pounds gross, ${pounds(FEDERAL_TANDEM_AXLE_LIMIT)} pounds on a tandem axle group and ${pounds(FEDERAL_SINGLE_AXLE_LIMIT)} pounds on a single axle, and states can set other limits on their own roads. In a hypothetical case, a tractor and step deck that scale ${pounds(stepDeckExampleEmptyWeight)} pounds empty have ${pounds(stepDeckExamplePayload)} pounds left under that gross limit.`,
+          'Gross weight is not the whole answer for one heavy piece. Where the machine sits on the deck decides how much of its weight each axle group carries, so a load can be legal on gross weight and still be over on one axle group. Ask for the weight of the heaviest piece and where it has to sit, and scale the loaded truck.',
+          'A load that fails any of the three checks is a permit load. Permits and escorts are a separate cost and a separate decision, and they are not automatically included in dispatch. Tell us in your trailer profile whether you take permit loads at all.',
+        ],
+        table: { caption: 'Three checks before a step deck load is treated as legal', headers: ['Check', 'Compare'], rows: [
+          ['Height', 'Deck height plus dunnage plus freight height, against each state limit and the clearances on the route'],
+          ['Width', `The widest point of the freight, against ${FEDERAL_WIDTH_LIMIT_INCHES} inches`],
+          ['Weight', 'Scaled gross and axle weights, against the limits for the roads on the route'],
+        ] },
+        links: [{ label: 'Open deck load preparation checklist', href: '/resources/flatbed-load-tarping-checklist' }],
+      },
+      {
+        id: 'step-deck-dispatch-cost', title: 'Percentage or flat weekly fee for a step deck',
+        paragraphs: [
+          `${getEquipmentFeeStatement('step-deck')} The example below assumes a $2,000 agreed commission base. Your agreement states how tarp pay, stop pay and detention count toward that base.`,
+          flatFeeComparison('step-deck', 'step deck'),
+        ],
+        table: feeExampleTable('step-deck'),
+        links: [{ label: 'Truck dispatch fees: percentage and flat weekly pricing compared', href: '/resources/truck-dispatch-fees' }],
+      },
       {
         id: 'step-deck-versus-flatbed', title: 'Step deck versus flatbed: compare the usable loading plan',
         paragraphs: ['When a shipment is described as either flatbed or step deck freight, ask what the cargo actually needs. A step deck has distinct deck areas, so the total trailer length does not describe one uninterrupted loading surface. Share the usable upper and lower deck dimensions and explain where the carrier expects each piece to sit.', 'A lower deck can change the loaded height calculation, but cargo fit still depends on the actual trailer, piece dimensions, loading method and route. We collect the information for carrier review instead of treating the equipment name as a promise that the shipment will fit.'],
@@ -343,8 +425,14 @@ export const EQUIPMENT_SEARCH_ENHANCEMENTS: Record<string, {
     faqs: [
       { question: 'Why do you need both deck lengths for step deck dispatch?', answer: 'Cargo must fit the usable segment where it will be placed. Total trailer length alone does not show the uninterrupted space, height or loading access available for a particular piece.' },
       { question: 'Can a step deck carry machinery and separate crates on the same load?', answer: 'That requires review of every piece, placement, loading and unloading access, securement, capacity and the written shipment terms. The carrier must approve the complete arrangement.' },
+      { question: 'How do you find step deck loads?', answer: 'We start with a review of your trailer, the commodities you accept and your lanes. If we can support the operation, we search load boards and broker postings for step deck and drop deck freight that fits your deck profile, and screen each load for dimensions, loading method, tarps and securement before proposing it. You approve every load. Freight availability varies, so no lane or load count is guaranteed.' },
+      { question: 'How tall can freight be on a step deck?', answer: `It depends on your lower deck height and the route. Add the deck height, any dunnage and the freight height, then compare the total with the height limit in each state on the route and the clearances along it. States set height limits, and most fall between 13 feet 6 inches and 14 feet. On a hypothetical lower deck ${stepDeckExampleLowerDeckHeight} inches off the ground, a limit of ${feetAndInches(stepDeckExampleHeightLimit)} leaves ${stepDeckExampleRoomAboveLowerDeck} inches (${feetAndInches(stepDeckExampleRoomAboveLowerDeck)}) for freight and dunnage.` },
+      { question: 'How much weight can a step deck carry?', answer: `Subtract your scaled empty weight from the legal gross weight, then check the axle weights. Federal rules generally cap gross weight on the Interstate system at ${pounds(FEDERAL_INTERSTATE_GROSS_LIMIT)} pounds. A hypothetical tractor and step deck that scale ${pounds(stepDeckExampleEmptyWeight)} pounds empty have ${pounds(stepDeckExamplePayload)} pounds left under that limit. Where a heavy piece sits can still put one axle group over, so use your own scale tickets.` },
+      { question: 'Is a step deck the same as a drop deck?', answer: 'Yes. Both names describe a trailer with a short upper deck over the fifth wheel and a longer, lower main deck. Brokers use either name in postings. A double drop or lowboy trailer is a different design with a still lower well, and we review that equipment separately.' },
+      { question: 'Do step deck loads need tarps?', answer: 'It depends on the commodity and the shipper. We ask whether a tarp is required, which type and whether tarp pay is offered, so you can weigh it before you approve the load. Tarp terms belong on the rate confirmation. List the tarps you carry in your trailer profile.' },
+      { question: 'Is a percentage fee or a flat weekly fee cheaper for a step deck?', answer: flatFeeAnswer('step-deck', 'step deck', 'truck') },
     ],
-    related: [{ label: 'Open deck cargo and loading checklist', href: '/resources/flatbed-load-tarping-checklist' }, { label: 'Partial load planning and approval', href: '/resources/partial-truckload-vs-ltl' }],
+    related: [{ label: 'Open deck cargo and loading checklist', href: '/resources/flatbed-load-tarping-checklist' }, { label: 'Partial load planning and approval', href: '/resources/partial-truckload-vs-ltl' }, { label: 'Hotshot dispatch for smaller open deck loads', href: '/equipment/hotshot' }, { label: 'Truck dispatch fees compared', href: '/resources/truck-dispatch-fees' }],
   },
   hotshot: {
     leadSections: [

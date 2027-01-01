@@ -108,7 +108,7 @@ export const KEYWORD_GUIDES: CarrierGuide[] = [
       { question: 'What does Rai Dispatch charge for flatbed and step deck dispatch?', answer: `The published fees are ${getDispatchRateLabel('flatbed')} for flatbed and ${getDispatchRateLabel('step-deck')} for step deck, on the agreed revenue base for loads we book. ${DISPATCH_FEE_POLICY}` },
     ],
     related: [{ label: 'Flatbed dispatch services', href: '/equipment/flatbed' }, { label: 'Step deck dispatch services', href: '/equipment/step-deck' }, { label: 'Conestoga dispatch services', href: '/equipment/conestoga' }, { label: 'Flatbed load and tarping checklist', href: '/resources/flatbed-load-tarping-checklist' }, { label: 'How to find hotshot loads', href: '/resources/how-to-find-hotshot-loads' }, { label: 'Compare your flatbed load costs', href: '/tools/load-profit-calculator?equipment=flatbed' }],
-    sources: [SOURCE_SECUREMENT, { label: 'eCFR: 23 CFR 658.15, vehicle width', href: 'https://www.ecfr.gov/current/title-23/chapter-I/subchapter-G/part-658/section-658.15' }],
+    sources: [SOURCE_SECUREMENT, { label: 'eCFR: 23 CFR 658.15, vehicle width', href: 'https://www.ecfr.gov/current/title-23/chapter-I/subchapter-G/part-658/section-658.15' }, { label: 'FHWA: federal size regulations for commercial motor vehicles', href: 'https://ops.fhwa.dot.gov/Freight/publications/size_regs_final_rpt/index.htm' }],
   },
   {
     slug: 'how-to-find-hotshot-loads',

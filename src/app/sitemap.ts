@@ -99,11 +99,13 @@ const PAGE_REVISIONS: Record<string, string> = {
   '': '2027-01-01',
   // January 2, 2027: the Sprinter van, cargo van, hotshot and dump truck pages gained a step
   // by step section, load fit and payload arithmetic, licence and registration notes and new
-  // questions. The home page menu and footer now link to the full pages, and the About page
-  // states the founding year. Pages that only gained "Continue exploring" links keep their
-  // dates. Set this to the publishing day if that is later.
+  // questions. The step deck page gained a step by step section, loaded height, width and
+  // weight checks and new questions. The home page menu and footer now link to the full pages,
+  // and the About page states the founding year. Pages that only gained "Continue exploring"
+  // links or a reference keep their dates. Set this to the publishing day if that is later.
   ...Object.fromEntries([
     '', '/about', '/equipment/sprinter-van', '/equipment/cargo-van', '/equipment/hotshot', '/equipment/dump-truck',
+    '/equipment/step-deck',
   ].map(path => [path, '2027-01-02'])),
 };
 export default function sitemap(): MetadataRoute.Sitemap {
