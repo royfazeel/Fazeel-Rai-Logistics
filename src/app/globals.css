@@ -324,6 +324,19 @@ html:not(:has(.rh-root)) ::-webkit-scrollbar-thumb:hover {
     outline-offset: 3px;
     border-radius: 4px;
   }
+  /* A card whose heading holds the link (`rh-card-link`) shows keyboard focus
+     around the whole card, as it did when the card itself was the link. A
+     browser without :has() keeps the outline on the heading link instead. */
+  @supports selector(:has(*)) {
+    :where(.rh-scope .rh-card):has(:focus-visible) {
+      outline: 2px solid #f4545e;
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+    :where(.rh-scope) .rh-card-link:focus-visible {
+      outline: none;
+    }
+  }
 }
 
 @layer components {
@@ -462,6 +475,17 @@ html:not(:has(.rh-root)) ::-webkit-scrollbar-thumb:hover {
 }
 .rh-range:active::-webkit-slider-thumb {
   transform: scale(1.12);
+}
+
+/* Whole-card link. The link is the card's heading, so its link text stays
+   short for search engines and screen readers, and ::after stretches the click
+   target over the card (the `rh-card` element, which is `relative`). The
+   z-index keeps it above the card's positioned parts, such as the arrow. */
+.rh-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 
 /* Cursor-following glow. `PointerGlow` writes --mx / --my on the hovered element. */

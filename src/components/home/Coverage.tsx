@@ -47,27 +47,32 @@ export function Coverage() {
         >
           {carrierTypes.map((type) => (
             <StaggerItem as="li" key={type.title} className="bg-paper">
-              <a
-                href={type.href}
+              {/* The heading holds the link; `rh-card-link` stretches it over the card. */}
+              <div
                 data-spot
                 style={{ "--spot": "rgb(200 32 42 / 0.1)" } as React.CSSProperties}
-                className="group relative flex h-full flex-col p-7 transition-colors duration-300 rh-hover:bg-white focus-visible:bg-white"
+                className="rh-card group relative flex h-full flex-col p-7 transition-colors duration-300 rh-hover:bg-white has-[:focus-visible]:bg-white"
               >
                 <span
                   aria-hidden
-                  className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-brand transition-transform duration-500 ease-out rh-group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                  className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-brand transition-transform duration-500 ease-out rh-group-hover:scale-x-100 group-has-[:focus-visible]:scale-x-100"
                 />
                 <h3 className="font-display text-2xl font-bold uppercase leading-none">
-                  {type.title}
+                  <a href={type.href} className="rh-card-link">
+                    {type.title}
+                  </a>
                 </h3>
                 <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink/70">
                   {type.description}
                 </p>
-                <span className="mt-auto flex items-center gap-2 pt-6 text-sm font-semibold text-brand">
+                <span
+                  aria-hidden
+                  className="mt-auto flex items-center gap-2 pt-6 text-sm font-semibold text-brand"
+                >
                   Review service fit
                   <Arrow />
                 </span>
-              </a>
+              </div>
             </StaggerItem>
           ))}
         </Stagger>
