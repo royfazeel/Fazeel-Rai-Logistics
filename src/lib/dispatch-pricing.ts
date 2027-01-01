@@ -22,14 +22,12 @@ export type DispatchEquipment = keyof typeof DISPATCH_RATES;
 const publishedRates = Object.values(DISPATCH_RATES);
 export const DISPATCH_RATE_RANGE = `${Math.min(...publishedRates)} to ${Math.max(...publishedRates)}%`;
 export const DISPATCH_FEE_POLICY = 'Rai Dispatch uses percentage only pricing for every truck type. There are no setup fees, fixed weekly or monthly charges, or other Rai Dispatch fees.';
-// The schedule above took effect with the November 19, 2026 release, when the owner lowered every published fee by one
-// percentage point; the earlier dates below come from this repository's history.
-// Search engines and AI assistants still quote copies of earlier schedules, so every fee statement carries its date.
+// Keep the effective date independent of site edits and each carrier’s contract.
 export const DISPATCH_FEE_EFFECTIVE_DATE = '2026-11-19';
 export const DISPATCH_FEE_EFFECTIVE_LABEL = 'November 19, 2026';
 export const DISPATCH_FEE_EFFECTIVE_SENTENCE = `Fee schedule effective ${DISPATCH_FEE_EFFECTIVE_LABEL}.`;
-export const DISPATCH_FEE_HISTORY_SENTENCE = `The fee schedule published on this website changed on September 28, 2026 and October 30, 2026. On ${DISPATCH_FEE_EFFECTIVE_LABEL} every published fee was lowered by one percentage point and the current ${DISPATCH_RATE_RANGE} schedule took effect; copies of this website dated before ${DISPATCH_FEE_EFFECTIVE_LABEL} show percentages that no longer apply.`;
-// One short, dated statement of the November 19 reduction for prominent placements (pricing table, home page, fee guide, llms.txt).
+// The earlier dates are website revisions, not effective dates for carrier contracts.
+export const DISPATCH_FEE_HISTORY_SENTENCE = `The September 28 and October 30, 2026 revisions describe earlier versions of our online fee table. On ${DISPATCH_FEE_EFFECTIVE_LABEL}, we reduced each published rate by one percentage point. Your signed dispatch agreement sets your rate and billing terms.`;
 export const DISPATCH_FEE_REDUCTION_SENTENCE = `Every published dispatch fee was lowered by one percentage point on ${DISPATCH_FEE_EFFECTIVE_LABEL}, and a dedicated dispatcher is included for every truck type.`;
 // Verbatim carrier-protection sentences: shown on every equipment page, the pricing page, the FAQ and llms.txt.
 export const NO_FORCED_DISPATCH_SENTENCE = 'No forced dispatch: you approve every load before it is booked.';
@@ -78,6 +76,16 @@ export function getEquipmentFeeStatement(equipment: string): string {
   if (equipment === 'cargo-van') return `${opening} The separately listed Sprinter van dispatch service is priced at ${getDispatchRateLabel('sprinter-van')}. Confirm which service category applies to your vehicle before onboarding.`;
   if (equipment === 'sprinter-van') return `${opening} The separately listed cargo van dispatch service is priced at ${getDispatchRateLabel('cargo-van')}. Confirm which service category applies to your vehicle before onboarding.`;
   return `${opening} Confirm the billing base and service scope in writing before onboarding.`;
+}
+
+// A flat weekly plan is not a Rai Dispatch price. This hypothetical amount exists only so
+// carriers can see how to compare a percentage fee with flat weekly pricing; change the
+// amount here and every worked comparison on the site follows.
+export const HYPOTHETICAL_FLAT_WEEKLY_FEE = 300;
+
+/** Weekly gross on loads we book at which the hypothetical flat plan and the percentage fee cost the same. */
+export function getFlatFeeBreakEven(equipment: DispatchEquipment): number {
+  return Math.round(HYPOTHETICAL_FLAT_WEEKLY_FEE * 100 / DISPATCH_RATES[equipment]);
 }
 
 export function getEquipmentOfferDescription(equipment: string): string {

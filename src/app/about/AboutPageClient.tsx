@@ -379,7 +379,8 @@ export default function AboutPageClient() {
             Find Rai Dispatch online
           </h2>
           <p className="mt-3 max-w-3xl text-surface-700 leading-relaxed">
-            Read our company profiles on Brownbook, ensun and Crunchbase, or follow our social profiles for dispatch updates.
+            Look for raidispatch.com on Trustpilot and Brownbook to check for feedback from carriers or share your own experience.{' '}
+            <Link href="/what-to-expect" className="font-semibold text-primary-700 underline underline-offset-4">See how we check brokers and handle billing.</Link>
           </p>
           <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
             {[...BUSINESS.businessProfiles, ...BUSINESS.socialProfiles].map(profile => (

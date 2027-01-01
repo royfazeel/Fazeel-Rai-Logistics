@@ -23,7 +23,7 @@ const footerLinks = {
     { name: 'About Us', href: '/about' },
     { name: 'Pricing', href: '/pricing' },
     { name: 'Carrier Support', href: '/carriers' },
-    { name: 'What to expect', href: '/what-to-expect' },
+    { name: 'Carrier terms and reviews', href: '/what-to-expect' },
     { name: 'Service Areas', href: '/service-areas' },
     { name: 'Carrier Resources', href: '/resources' },
     { name: 'Load Cost Calculator', href: '/tools/load-profit-calculator' },
@@ -118,7 +118,7 @@ export default function Footer() {
               </a>
               <div className="flex items-start gap-3 text-surface-300">
                 <MapPin className="w-5 h-5 text-primary-400 flex-shrink-0 mt-0.5" />
-                <span>{BUSINESS.address.full}</span>
+                <span>{BUSINESS.address.full}<span className="mt-1 block text-sm">Mailing address only. Dispatch support is provided remotely.</span></span>
               </div>
               <div className="flex items-start gap-3 text-surface-300">
                 <Clock className="w-5 h-5 text-primary-400 flex-shrink-0 mt-0.5" />

@@ -4,7 +4,7 @@
  * Run: node scripts/optimize-static-photos.mjs
  *
  * Full-frame resizing preserves the existing CSS object-cover crops. Quality
- * matches the homepage HeroPhoto assets. No image is enlarged or fetched.
+ * matches the homepage hero assets (src/lib/hero-images.ts). No image is enlarged or fetched.
  * Increment VERSION when changing a master, encoding, or output dimensions.
  */
 import { mkdir, writeFile } from 'node:fs/promises';

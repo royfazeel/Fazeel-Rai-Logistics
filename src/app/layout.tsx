@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next';
 import { Barlow_Condensed, Inter } from 'next/font/google';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import ExceptHome from '@/components/ExceptHome';
 import { GoogleAdsTag } from '@/components/GoogleAdsTag';
 import { SiteAnalytics } from '@/components/SiteAnalytics';
 import StickyCallWidgets from '@/components/StickyCallWidgets';
@@ -113,8 +114,11 @@ export default function RootLayout({
         <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:p-4 focus:text-navy-950">Skip to main content</a>
           <Header />
           <main id="main-content" className="pt-20">{children}</main>
-          <Footer />
-          <StickyCallWidgets />
+          {/* The homepage renders its own footer and contact bar */}
+          <ExceptHome>
+            <Footer />
+            <StickyCallWidgets />
+          </ExceptHome>
           {/* Cookieless Vercel Web Analytics. It renders nothing and needs no
               consent prompt; the earlier Google Analytics dialog is removed. */}
           <SiteAnalytics />
@@ -127,7 +131,9 @@ export default function RootLayout({
               to switch it back on. The quote modal is unaffected: it only opens
               when someone clicks a "Get a free setup" / "Get Started" button. */}
         {/* Spacer for mobile sticky bar (14 = bar height; +safe-area for notched iOS) */}
-        <div className="h-14 mb-safe md:hidden" aria-hidden="true" />
+        <ExceptHome>
+          <div className="h-14 mb-safe md:hidden" aria-hidden="true" />
+        </ExceptHome>
       </body>
     </html>
   );

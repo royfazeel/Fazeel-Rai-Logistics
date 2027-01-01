@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Phone, Menu, X, MessageCircle } from 'lucide-react';
@@ -8,33 +9,28 @@ import { BUSINESS, NAVIGATION } from '@/lib/constants';
 import { track } from '@/lib/track';
 import BrandLogo from './BrandLogo';
 
+// The homepage has its own header, with links to the sections of that page.
+// Loaded separately so its code is only fetched there.
+const HomeHeader = dynamic(() => import('./home/HomeHeader'));
+
+/** The header for the page being viewed. */
+export default function Header() {
+  return usePathname() === '/' ? <HomeHeader /> : <SiteHeader />;
+}
+
 /**
- * Site header.
- *
- * On the homepage the header starts transparent so the hero photo runs
- * edge-to-edge behind it, then switches to solid white once the visitor
- * scrolls. Every other page gets the solid white header from the start.
+ * Site header for every page except the homepage: solid white, fixed at the top.
  *
  * Layout responsibilities:
  *   - Fixed at top; mobile/tablet (< xl) gets a hamburger + icon-only call button,
  *     desktop (≥ xl) gets full nav links + a "Call (xxx) xxx-xxxx" button.
  *   - All tap targets are ≥ 44px (Apple HIG).
  */
-export default function Header() {
+function SiteHeader() {
   const pathname = usePathname();
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   // Lock body scroll when mobile menu is open
   useEffect(() => {
@@ -92,20 +88,12 @@ export default function Header() {
     setIsMobileMenuOpen(false);
   }, [pathname]);
 
-  // Transparent-over-photo treatment only applies at the top of the homepage
-  // (and never while the mobile menu is open, which needs a solid backdrop).
-  const overHero = pathname === '/' && !isScrolled && !isMobileMenuOpen;
-
   return (
     <header
       ref={headerRef}
-      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 motion-reduce:transition-none ${
-        overHero
-          ? 'bg-navy-950/40 backdrop-blur-sm border-b border-white/10'
-          : 'bg-white shadow-soft border-b border-surface-200'
-      }`}
+      className="fixed top-0 left-0 right-0 z-50 transition-colors duration-300 motion-reduce:transition-none bg-white shadow-soft border-b border-surface-200"
     >
-      <nav className={`container-custom ${pathname === '/' ? 'photo-home-header' : ''}`} aria-label="Main navigation">
+      <nav className="container-custom" aria-label="Main navigation">
         <div className="flex items-center justify-between h-20 gap-4">
           {/* Logo */}
           <Link
@@ -115,7 +103,6 @@ export default function Header() {
             aria-label="Rai Dispatch: Home"
           >
             <BrandLogo
-              onDark={overHero}
               className="w-[166px] min-[375px]:w-[190px] sm:w-[260px] xl:w-[260px] 2xl:w-[280px]"
               priority
             />
@@ -134,23 +121,15 @@ export default function Header() {
                   key={item.name}
                   href={item.href}
                   className={`relative px-3 py-2 text-sm font-medium rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
-                    overHero
-                      ? isActive
-                        ? 'text-white'
-                        : 'text-white/80 hover:text-white hover:bg-white/10'
-                      : isActive
-                        ? 'text-primary-700'
-                        : 'text-navy-800 hover:text-primary-600 hover:bg-surface-100'
+                    isActive
+                      ? 'text-primary-700'
+                      : 'text-navy-800 hover:text-primary-600 hover:bg-surface-100'
                   }`}
                   aria-current={isActive ? 'page' : undefined}
                 >
                   {item.name}
                   {isActive && (
-                    <span
-                      className={`absolute inset-x-2 -bottom-0.5 h-0.5 rounded-full ${
-                        overHero ? 'bg-white' : 'bg-primary-600'
-                      }`}
-                    />
+                    <span className="absolute inset-x-2 -bottom-0.5 h-0.5 rounded-full bg-primary-600" />
                   )}
                 </Link>
               );
@@ -186,11 +165,7 @@ export default function Header() {
             <button
               ref={menuButtonRef}
               onClick={() => setIsMobileMenuOpen((v) => !v)}
-              className={`xl:hidden inline-flex items-center justify-center w-11 h-11 rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
-                overHero
-                  ? 'text-white hover:bg-white/10 active:bg-white/20'
-                  : 'text-navy-800 hover:bg-surface-100 active:bg-surface-200'
-              }`}
+              className="xl:hidden inline-flex items-center justify-center w-11 h-11 rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 text-navy-800 hover:bg-surface-100 active:bg-surface-200"
               aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-nav"

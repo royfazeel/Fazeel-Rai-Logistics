@@ -95,7 +95,8 @@ Environment changes require a new deployment. Public `NEXT_PUBLIC_*` values are 
 | `src/lib/dispatch-content.ts` | Distinct equipment/service detail content and carrier guides; slugs feed the corresponding dynamic routes |
 | `src/lib/expanded-content.ts`, `carrier-content.ts` | Operating-pattern services, additional educational guides, and carrier audience content |
 | `src/lib/seo.ts` | Canonical origin, site name, share image, and the shared page-metadata helper |
-| `src/app/page.tsx` / `HomePageClient.tsx` | Server homepage metadata and interactive homepage presentation |
+| `src/app/page.tsx`, `src/components/home/` | Homepage metadata and structured data; the homepage sections plus its own header and footer. Their styles are scoped with `.rh-scope` and `rh-` class names (see the last section of `globals.css` and the `rh-*` variants in `tailwind.config.ts`), so no other page is affected |
+| `src/lib/home-content.ts`, `home-faqs.ts` | Homepage wording, built from `constants.ts`, `dispatch-pricing.ts` and `dispatch-content.ts`; the homepage questions reuse existing site answers word for word |
 | `src/app/equipment/[slug]`, `services/[slug]`, `resources/[slug]`, `carriers/[slug]` | Static detail pages generated from content data |
 | `src/app/service-areas/page.tsx` | Actual nationwide service boundaries and lane-planning considerations |
 | `src/app/layout.tsx` | Shared layout, organization/website schema, and global UI |
@@ -156,11 +157,12 @@ Added **November 26, 2026** for Google Ads account **748-406-9019** (Rai Logisti
 | `lead_submit` (an inquiry form the lead API accepted) | Submit lead form | `AW-18340605512/-hqfCOHe7OccEMjcvalE` |
 | `call_click`, `sms_click`, `whatsapp_click`, `email_click` | Rai Logistics Contact | `AW-18340605512/8Ia-CN_v6-ccEMjcvalE` |
 
-- `GoogleAdsTag` is mounted once in `src/app/layout.tsx`. One inline script sets the consent defaults to **granted**, configures the tag and then requests `gtag.js`, in that order.
+- `GoogleAdsTag` is mounted once in `src/app/layout.tsx`. One inline script sets the consent defaults to **granted** and configures the tag, in that order, as soon as the page is interactive.
+- Since **December 23, 2026** that script requests `gtag.js` at the visitor's first action (tap, click, key press, scroll or mouse movement), or five seconds after the page has loaded if they do nothing, instead of with the page. The owner agreed to this to keep Google's library out of the page's loading time. Anything sent earlier, a conversion included, waits in `dataLayer` and is delivered when the library arrives. A visitor who leaves within five seconds without touching the page is not seen by Google Ads. A visitor arriving from an ad (the address carries `gclid`, `gbraid`, `wbraid` or another Google click parameter) is the exception: for them `gtag.js` is requested at once, as before, so the click identifier is read before a first tap can take them to another page.
 - **There is no consent prompt, and nothing waits for one.** Do not add a cookie banner or consent platform that defaults `ad_storage` or `ad_user_data` to denied, or that holds back the Google tag: Google Ads would stop recording conversions. Do not restore the `_gcl_*` cookie removal either.
 - `track()` in `src/lib/track.ts` sends the conversion right after the Vercel event. Only the conversion action is named; no form data, placement or page parameters are added. `quote_modal_open` is not a conversion. Enhanced conversions (hashed contact details) are not used.
 - The IDs are in the code, not in environment variables. To change an action, edit the constants in `src/lib/track.ts` and the expected values in `scripts/verify-analytics.mjs`.
-- To check a deployment: open the site with `?gclid=test` and confirm a `_gcl_aw` cookie is set and survives a reload; click a phone link or submit a form and look for a request to `googleadservices.com/pagead/conversion/18340605512/` carrying the label above.
+- To check a deployment: open the site with `?gclid=test` and confirm a `_gcl_aw` cookie is set and survives a reload (with that parameter the tag loads at once; without it, move the mouse, scroll or wait five seconds first); click a phone link or submit a form and look for a request to `googleadservices.com/pagead/conversion/18340605512/` carrying the label above.
 
 Hosting and security providers may still retain operational request/error logs. Contact forms, lead delivery, optional carrier acknowledgements and direct contact links remain separate and unchanged. The current disclosures are in `/privacy` and `/terms`, dated November 26, 2026.
 

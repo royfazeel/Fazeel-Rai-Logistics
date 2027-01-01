@@ -1,7 +1,8 @@
-import { ACTIVE_CARRIER_SUPPORT, BUSINESS, FAQS, SETUP_DESK_HOURS } from './constants';
+import { carrierQuestions } from './carrier-terms';
+import { ACTIVE_CARRIER_SUPPORT, BUSINESS, FAQS, REVIEW_PROFILES, SETUP_DESK_HOURS } from './constants';
 import { EQUIPMENT_CONTENT, GUIDES, SERVICE_CONTENT } from './dispatch-content';
 import type { CarrierGuide, DispatchContent } from './dispatch-content';
-import { CARRIER_AUTHORITY_SENTENCE, DISPATCH_FEES_ANSWER, DISPATCH_FEE_EFFECTIVE_SENTENCE, DISPATCH_FEE_HISTORY_SENTENCE, DISPATCH_FEE_POLICY, NO_FORCED_DISPATCH_SENTENCE, OTHER_EQUIPMENT_NOTICE, getDispatchRateLabel } from './dispatch-pricing';
+import { CARRIER_AUTHORITY_SENTENCE, DISPATCH_FEES_ANSWER, DISPATCH_FEE_EFFECTIVE_SENTENCE, DISPATCH_FEE_POLICY, NO_FORCED_DISPATCH_SENTENCE, OTHER_EQUIPMENT_NOTICE, getDispatchRateLabel } from './dispatch-pricing';
 import { SITE_URL } from './seo';
 import { CARRIER_CONTENT } from './carrier-content';
 
@@ -17,7 +18,7 @@ const sitePages = [
   ['/carriers/small-fleets', 'Small fleet dispatch'],
   ['/carriers/new-authorities', 'New authority dispatch review'],
   ['/service-areas', 'Lower 48 service area'],
-  ['/what-to-expect', 'What to expect from dispatch support'],
+  ['/what-to-expect', 'Load boards, broker checks, carrier agreements and review profiles'],
   ['/faq', 'Dispatch questions'],
   ['/resources', 'Carrier resources'],
   ['/resources/trucking-dispatch-glossary', 'Trucking and dispatch glossary'],
@@ -41,6 +42,25 @@ function introduction() {
     '',
     `${NO_FORCED_DISPATCH_SENTENCE} ${CARRIER_AUTHORITY_SENTENCE}`,
     '',
+    '## Load search and broker checks',
+    '',
+    `Source: ${url('/what-to-expect')}`,
+    '',
+    carrierQuestions.boards.answer,
+    '',
+    carrierQuestions.brokers.answer,
+    '',
+    '## Company identity and public feedback',
+    '',
+    `Source: ${url('/about')}`,
+    '',
+    `Rai Dispatch is the U.S. carrier dispatch service at raidispatch.com operated by ${BUSINESS.parentCompany}. The dispatcher training school in Ontario, Canada is a separate organization. The Casper, Wyoming address is for mail only.`,
+    '',
+    'These profiles identify the U.S. service. A profile listing alone does not establish carrier feedback.',
+    ...REVIEW_PROFILES.map(profile => `- [${profile.name}](${profile.url})`),
+    '',
+    '## Contact',
+    '',
     `Active carriers: ${ACTIVE_CARRIER_SUPPORT}. Use the dispatch contact and escalation process agreed during onboarding.`,
     `New carrier setup desk: ${SETUP_DESK_HOURS}. Phone: ${BUSINESS.phone}. Email: ${BUSINESS.email}.`,
     '',
@@ -57,7 +77,11 @@ function pricing() {
     '',
     DISPATCH_FEES_ANSWER,
     '',
-    `${DISPATCH_FEE_EFFECTIVE_SENTENCE} ${DISPATCH_FEE_HISTORY_SENTENCE}`,
+    DISPATCH_FEE_EFFECTIVE_SENTENCE,
+    '',
+    carrierQuestions.billing.answer,
+    '',
+    carrierQuestions.cancellations.answer,
     '',
     ...EQUIPMENT_CONTENT.map(content => `- ${link(content.title, `/equipment/${content.slug}`)}: ${getDispatchRateLabel(content.slug)} of gross revenue on loads we book.`),
     '',
@@ -133,7 +157,7 @@ export function getLlmsFull() {
   return [
     ...introduction(),
     ...pricing(),
-    '## Homepage questions and answers', '', `Source: ${url('/')}`, '',
+    '## Dispatch questions and answers', '', `Source: ${url('/faq')}`, '',
     ...FAQS.flatMap(faq => [`### ${faq.question}`, '', faq.answer, '']),
     ...EQUIPMENT_CONTENT.flatMap(content => contentText('equipment', content)),
     ...SERVICE_CONTENT.flatMap(content => contentText('services', content)),
