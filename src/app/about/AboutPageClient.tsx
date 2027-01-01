@@ -86,14 +86,13 @@ export default function AboutPageClient() {
               </p>
               <p className="text-white/70 leading-relaxed max-w-2xl mb-8 -mt-4">
                 Rai Dispatch (raidispatch.com) is a United States dispatch service for
-                motor carriers. It is not connected with Rai Dispatch Training, a
+                motor carriers, in business since {BUSINESS.foundingYear}. It is not connected with Rai Dispatch Training, a
                 dispatcher training school in Ontario, Canada, that uses a similar name.
               </p>
               <a
                 href={BUSINESS.phoneHref}
                 onClick={() => track('call_click', { location: 'about_hero' })}
                 className="btn-primary"
-                aria-label={`Call Rai Dispatch at ${BUSINESS.phone}`}
               >
                 <Phone className="w-5 h-5" aria-hidden="true" />
                 Call us: {BUSINESS.phone}
@@ -336,7 +335,7 @@ export default function AboutPageClient() {
                   <div>
                     <h3 className="font-semibold text-navy-900 mb-1">Registered business address</h3>
                     <p className="text-surface-700">{BUSINESS.address.full}</p>
-                    <p className="text-sm text-surface-600 mt-1">Mailing address only. Dispatch support is provided remotely.</p>
+                    <p className="text-sm text-surface-700 mt-1">Mailing address only. Dispatch support is provided remotely.</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -405,7 +404,7 @@ export default function AboutPageClient() {
           ============================================================ */}
       <section className="py-12 bg-surface-50 border-t border-surface-200">
         <div className="container-custom">
-          <p className="text-surface-600 text-sm max-w-3xl leading-relaxed">
+          <p className="text-surface-700 text-sm max-w-3xl leading-relaxed">
             <strong className="text-navy-900">Disclaimer:</strong> {BUSINESS.name} provides dispatch services.
             We are not a motor carrier or freight broker. Carriers remain responsible
             for compliance and maintaining operating authority.

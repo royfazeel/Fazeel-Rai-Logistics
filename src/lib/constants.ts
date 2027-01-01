@@ -11,6 +11,9 @@ export const REVIEW_PROFILES = [
 export const BUSINESS = {
   name: 'Rai Dispatch',
   parentCompany: 'Rai Technologies LLC',
+  // The year the business started, as stated by the owner. Shown on the About page and
+  // in the organization data; keep it the same as the year on the public business profiles.
+  foundingYear: '2020',
   phone: '(213) 371-6155',
   phoneHref: 'tel:+12133716155',
   // SMS uses sms: protocol with body= for prefilled message (works on iOS & Android)

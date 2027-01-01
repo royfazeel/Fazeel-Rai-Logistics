@@ -145,9 +145,9 @@ export default function Footer() {
                       target="_blank"
                       rel="me noopener noreferrer"
                       className="inline-flex min-h-11 items-center rounded-sm text-sm text-surface-300 underline underline-offset-4 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400"
-                      aria-label={`Rai Dispatch on ${profile.name} (opens in a new tab)`}
                     >
                       {profile.name} · {profile.handle}
+                      <span className="sr-only"> (opens in a new tab)</span>
                     </a>
                   </li>
                 ))}

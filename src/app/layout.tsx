@@ -64,6 +64,7 @@ const jsonLd = {
       '@type': 'Organization', '@id': `${SITE_URL}/#organization`,
       publishingPrinciples: `${SITE_URL}/editorial-standards`,
       name: BUSINESS.name, alternateName: 'Rai Logistics', legalName: BUSINESS.parentCompany,
+      foundingDate: BUSINESS.foundingYear,
       url: SITE_URL, logo: `${SITE_URL}/icon-512.png?v=rai-union-v1`,
       sameAs: [...BUSINESS.socialProfiles, ...BUSINESS.businessProfiles].map(profile => profile.url),
       description: BUSINESS.description, telephone: BUSINESS.phone, email: BUSINESS.email,

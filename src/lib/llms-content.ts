@@ -54,7 +54,7 @@ function introduction() {
     '',
     `Source: ${url('/about')}`,
     '',
-    `Rai Dispatch is the U.S. carrier dispatch service at raidispatch.com operated by ${BUSINESS.parentCompany}. The dispatcher training school in Ontario, Canada is a separate organization. The Casper, Wyoming address is for mail only.`,
+    `Rai Dispatch is the U.S. carrier dispatch service at raidispatch.com operated by ${BUSINESS.parentCompany}, in business since ${BUSINESS.foundingYear}. The dispatcher training school in Ontario, Canada is a separate organization. The Casper, Wyoming address is for mail only.`,
     '',
     'These profiles identify the U.S. service. A profile listing alone does not establish carrier feedback.',
     ...REVIEW_PROFILES.map(profile => `- [${profile.name}](${profile.url})`),
