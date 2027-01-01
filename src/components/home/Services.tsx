@@ -98,37 +98,43 @@ export function Services() {
             const Icon = icons[service.icon];
             return (
               <StaggerItem as="li" key={service.slug} className="bg-paper">
-                <a
-                  href={`/services/${service.slug}`}
+                {/* The heading holds the link, so the link text is the service
+                    name. `rh-card-link` stretches it over the whole card. */}
+                <div
                   data-spot
-                  className="group relative flex h-full flex-col overflow-hidden p-6 transition-colors duration-300 ease-out rh-hover:bg-ink focus-visible:bg-ink sm:min-h-[17rem] sm:p-8"
+                  className="rh-card group relative flex h-full flex-col overflow-hidden p-6 transition-colors duration-300 ease-out rh-hover:bg-ink has-[:focus-visible]:bg-ink sm:min-h-[17rem] sm:p-8"
                 >
                   {/* Red rule that runs along the bottom on hover */}
                   <span
                     aria-hidden
-                    className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-brand transition-transform duration-500 ease-out rh-group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                    className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-brand transition-transform duration-500 ease-out rh-group-hover:scale-x-100 group-has-[:focus-visible]:scale-x-100"
                   />
                   <div className="flex items-start justify-between">
-                    <span className="inline-flex size-12 items-center justify-center rounded-[1.05rem] bg-brand/10 text-brand transition-colors duration-500 ease-out rh-group-hover:bg-brand rh-group-hover:text-white group-focus-visible:bg-brand group-focus-visible:text-white">
+                    <span className="inline-flex size-12 items-center justify-center rounded-[1.05rem] bg-brand/10 text-brand transition-colors duration-500 ease-out rh-group-hover:bg-brand rh-group-hover:text-white group-has-[:focus-visible]:bg-brand group-has-[:focus-visible]:text-white">
                       <DrawIcon delay={0.25 + i * 0.08}>
                         <Icon aria-hidden className="size-[1.35rem]" strokeWidth={1.75} />
                       </DrawIcon>
                     </span>
-                    <span className="rh-eyebrow text-ink/40 transition-[color,transform] duration-300 rh-group-hover:-translate-x-1 rh-group-hover:text-white/50 group-focus-visible:text-white/50">
+                    <span className="rh-eyebrow text-ink/40 transition-[color,transform] duration-300 rh-group-hover:-translate-x-1 rh-group-hover:text-white/50 group-has-[:focus-visible]:text-white/50">
                       0{i + 1}
                     </span>
                   </div>
-                  <h3 className="mt-5 font-display text-[1.75rem] sm:mt-8 font-bold uppercase leading-none transition-colors duration-300 rh-group-hover:text-white group-focus-visible:text-white">
-                    {service.title}
+                  <h3 className="mt-5 font-display text-[1.75rem] sm:mt-8 font-bold uppercase leading-none transition-colors duration-300 rh-group-hover:text-white group-has-[:focus-visible]:text-white">
+                    <a href={`/services/${service.slug}`} className="rh-card-link">
+                      {service.title}
+                    </a>
                   </h3>
-                  <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink/70 transition-colors duration-300 rh-group-hover:text-white/75 group-focus-visible:text-white/75">
+                  <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink/70 transition-colors duration-300 rh-group-hover:text-white/75 group-has-[:focus-visible]:text-white/75">
                     {service.description}
                   </p>
-                  <span className="mt-auto flex items-center gap-2 pt-5 text-sm font-semibold text-brand sm:pt-7 transition-colors duration-300 rh-group-hover:text-brand-bright group-focus-visible:text-brand-bright">
+                  <span
+                    aria-hidden
+                    className="mt-auto flex items-center gap-2 pt-5 text-sm font-semibold text-brand sm:pt-7 transition-colors duration-300 rh-group-hover:text-brand-bright group-has-[:focus-visible]:text-brand-bright"
+                  >
                     {service.cta}
                     <Arrow />
                   </span>
-                </a>
+                </div>
               </StaggerItem>
             );
           })}
