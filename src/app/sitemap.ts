@@ -97,6 +97,14 @@ const PAGE_REVISIONS: Record<string, string> = {
   // January 1, 2027: the home page title now opens with the brand name and its
   // description was rewritten. Set this to the publishing day if that is later.
   '': '2027-01-01',
+  // January 2, 2027: the Sprinter van, cargo van, hotshot and dump truck pages gained a step
+  // by step section, load fit and payload arithmetic, licence and registration notes and new
+  // questions. The home page menu and footer now link to the full pages, and the About page
+  // states the founding year. Pages that only gained "Continue exploring" links keep their
+  // dates. Set this to the publishing day if that is later.
+  ...Object.fromEntries([
+    '', '/about', '/equipment/sprinter-van', '/equipment/cargo-van', '/equipment/hotshot', '/equipment/dump-truck',
+  ].map(path => [path, '2027-01-02'])),
 };
 export default function sitemap(): MetadataRoute.Sitemap {
   const revisions = { ...PAGE_REVISIONS };
