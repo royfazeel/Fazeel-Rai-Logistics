@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 import { MessageSquare, Phone } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { contact, nav } from "@/lib/home-content";
 import { cn } from "./cn";
 import { dataFont } from "./fonts";
@@ -13,6 +13,25 @@ import { LiveDot } from "./ui";
 const SPY_IDS = nav.map((item) => item.href.slice(1));
 
 type Pill = { left: number; width: number };
+
+/**
+ * Each menu link points at the full page on its subject, but an ordinary click
+ * jumps to that section of the homepage, exactly as a "#section" link would.
+ * A click with a modifier key or another mouse button is left alone, so "open
+ * in new tab" opens the full page. If the section is missing, the link is
+ * followed as written.
+ */
+function jumpToSection(event: MouseEvent<HTMLAnchorElement>, id: string) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const section = document.getElementById(id);
+  if (!section) return;
+  event.preventDefault();
+  // Setting the hash scrolls, adds a history entry and moves the reading position,
+  // the same as following a fragment link. It does nothing when the hash is already
+  // this section, so scroll back to it directly in that case.
+  if (window.location.hash === `#${id}`) section.scrollIntoView();
+  else window.location.hash = id;
+}
 
 /**
  * The homepage's own header: links jump to sections of the page and the one
@@ -34,7 +53,7 @@ export default function HomeHeader() {
   useEffect(() => {
     const measure = (id: string | null): Pill | null => {
       if (!id) return null;
-      const link = list.current?.querySelector<HTMLElement>(`a[href="#${id}"]`);
+      const link = list.current?.querySelector<HTMLElement>(`a[data-section="${id}"]`);
       const item = link?.parentElement;
       // offsetParent is null while the link (or the whole nav) is hidden
       if (!link || !item || link.offsetParent === null) return null;
@@ -172,7 +191,9 @@ export default function HomeHeader() {
                     className={item.label === "Resources" ? "hidden xl:block" : undefined}
                   >
                     <a
-                      href={item.href}
+                      href={item.page}
+                      data-section={id}
+                      onClick={(event) => jumpToSection(event, id)}
                       aria-current={isActive ? "location" : undefined}
                       className={cn(
                         "relative block whitespace-nowrap px-3 py-2 text-sm font-medium leading-[calc(1.25/0.875)] transition-colors duration-300 rh-hover:text-white xl:px-4 xl:text-[0.9375rem]",
@@ -252,8 +273,12 @@ export default function HomeHeader() {
                 {nav.map((item, i) => (
                   <li key={item.href} className="overflow-hidden border-b border-white/10">
                     <motion.a
-                      href={item.href}
-                      onClick={() => setOpen(false)}
+                      href={item.page}
+                      data-section={item.href.slice(1)}
+                      onClick={(event) => {
+                        jumpToSection(event, item.href.slice(1));
+                        setOpen(false);
+                      }}
                       initial={{ y: "105%" }}
                       animate={{ y: 0 }}
                       transition={{ duration: 0.7, ease: EASE, delay: 0.12 + 0.05 * i }}

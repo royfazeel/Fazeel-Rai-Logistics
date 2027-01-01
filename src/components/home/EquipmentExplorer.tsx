@@ -372,6 +372,13 @@ export function EquipmentExplorer() {
               Tell us your equipment and where you like to run. We&apos;ll review your capacity,
               lanes, and broker requirements together.
             </p>
+            <p className="mt-3 text-white/70">
+              Or{" "}
+              <a href="/equipment" className="text-white underline underline-offset-4">
+                compare all {equipment.length} equipment types and dispatch fees
+              </a>{" "}
+              on one page.
+            </p>
           </div>
           <div className="relative flex shrink-0 flex-wrap gap-3">
             <Btn href={contact.phoneHref} location="home_equipment_cta">

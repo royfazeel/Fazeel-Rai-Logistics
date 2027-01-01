@@ -37,14 +37,20 @@ export const contact = {
   quoteHref: "/contact#contact-form",
 };
 
+/**
+ * The header menu. `href` is the section of the homepage the link jumps to and
+ * `page` is the full page on the same subject. The link in the HTML points at
+ * the page, so search engines and "open in new tab" reach it; an ordinary click
+ * still jumps to the section (see HomeHeader).
+ */
 export const nav = [
-  { label: "Services", href: "#services" },
-  { label: "Equipment", href: "#equipment" },
-  { label: "Coverage", href: "#coverage" },
-  { label: "How it works", href: "#process" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "Resources", href: "#resources" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Services", href: "#services", page: "/services" },
+  { label: "Equipment", href: "#equipment", page: "/equipment" },
+  { label: "Coverage", href: "#coverage", page: "/service-areas" },
+  { label: "How it works", href: "#process", page: "/what-to-expect" },
+  { label: "Pricing", href: "#pricing", page: "/pricing" },
+  { label: "Resources", href: "#resources", page: "/resources" },
+  { label: "FAQ", href: "#faq", page: "/faq" },
 ];
 
 export const marquee = [
@@ -376,6 +382,7 @@ export const footerColumns = [
       { label: "Route Strategy", href: "/services/route-strategy" },
       { label: "Paperwork Support", href: "/services/paperwork-support" },
       { label: "Load Scheduling", href: "/services/scheduling" },
+      { label: "All Dispatch Services", href: "/services" },
     ],
   },
   {
@@ -386,6 +393,9 @@ export const footerColumns = [
       { label: "Carrier Support", href: "/carriers" },
       { label: "Carrier terms and reviews", href: "/what-to-expect" },
       { label: "Service Areas", href: "/service-areas" },
+      { label: "Carrier Resources", href: "/resources" },
+      { label: "Load Cost Calculator", href: "/tools/load-profit-calculator" },
+      { label: "Trucking Glossary", href: "/resources/trucking-dispatch-glossary" },
       { label: "FAQ", href: "/faq" },
       { label: "Contact", href: "/contact" },
     ],
