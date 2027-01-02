@@ -67,7 +67,9 @@ export default function HomePage() {
       <div aria-hidden="true" className="rh-intro">
         <div className="rh-intro-inner">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/rai-dispatch-logo-dark.svg" alt="" width={1330} height={200} className="h-10 w-auto sm:h-12" />
+          {/* The curtain is hidden from assistive technology, so this name is never announced.
+              It is there because Bing Webmaster Tools reports an empty alt as a missing one. */}
+          <img src="/brand/rai-dispatch-logo-dark.svg" alt="Rai Dispatch" width={1330} height={200} className="h-10 w-auto sm:h-12" />
           <span className="rh-intro-line" />
         </div>
       </div>

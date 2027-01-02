@@ -246,7 +246,7 @@ export const EQUIPMENT_CONTENT: DispatchContent[] = BASE_EQUIPMENT_CONTENT.map(c
     // Keep the approved fee answer exact and preserve useful equipment context beside it.
     intro: feeQuestion ? getEquipmentFeeStatement(content.slug) : content.intro,
     serviceSummary: feeQuestion ? content.intro : undefined,
-    sections: [...content.sections, ...(enhancement?.sections ?? [])],
+    sections: [...(enhancement?.leadSections ?? []), ...content.sections, ...(enhancement?.sections ?? [])],
     faqs: feeQuestion ? [{ question: feeQuestion, answer: getEquipmentFeeStatement(content.slug) }, ...faqs.filter(faq => faq.question !== feeQuestion)] : faqs,
     related: companion ? [companion, ...related.filter(link => link.href !== companion.href)] : related,
   };

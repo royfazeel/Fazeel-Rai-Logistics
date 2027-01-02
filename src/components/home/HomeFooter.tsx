@@ -100,6 +100,11 @@ export function HomeFooter() {
                     </a>
                   </li>
                 ))}
+                <li>
+                  <a href="/equipment" className={linkClass}>
+                    All Equipment Types
+                  </a>
+                </li>
               </ul>
             </StaggerItem>
             <StaggerItem>
@@ -121,10 +126,11 @@ export function HomeFooter() {
                     <a
                       href={social.href}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel="me noopener noreferrer"
                       className={linkClass}
                     >
                       {social.label} · {social.handle}
+                      <span className="sr-only"> (opens in a new tab)</span>
                     </a>
                   </li>
                 ))}
